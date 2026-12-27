@@ -244,8 +244,6 @@ html[data-theme="dark"] .blob{opacity:.34}
 .roles .r-bullets{grid-column:1/-1;display:grid;gap:5px;margin:7px 0 0;padding:0;list-style:none}
 .roles .r-bullets li{display:flex;gap:9px;color:var(--muted);font-size:.93rem;line-height:1.7;border:0;padding:0}
 .roles .r-bullets li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--brand);flex:none;margin-top:.62em}
-.roles .r-train .r-role{grid-column:1/-1}
-.roles .r-train .r-text{grid-column:1/-1;margin:6px 0 0;color:var(--muted);font-size:.93rem;line-height:1.78;max-width:80ch}
 @media (max-width:600px){
   .roles>li{grid-template-columns:1fr}
   .roles .r-when{grid-row:2;text-align:start;margin-top:2px}
@@ -269,6 +267,21 @@ html[data-theme="dark"] .blob{opacity:.34}
 .proj--shot .areas b{color:var(--text);font-weight:700}
 .proj--shot .chips{margin-top:auto}
 .btn-sm{padding:9px 16px;font-size:.88rem;border-radius:11px;margin-top:12px;align-self:flex-start}
+/* one width for every section, matching the header */
+@media (min-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr) auto;justify-content:stretch}}
+.hero .role,.hero .tagline,.hero .body,.lead,.note p{max-width:none}
+/* tighter rhythm between sections */
+.section{padding-block:clamp(17px,2.3vw,29px)}
+/* project images: whole image, never cropped, click to enlarge */
+.projects{align-items:start}
+.proj--shot .shot{aspect-ratio:auto;overflow:hidden;background:var(--bg-soft);border-bottom:1px solid var(--line);line-height:0}
+.proj--shot .shot img{width:100%;height:auto;object-fit:contain;object-position:center}
+.shot-btn{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;line-height:0}
+.zoom{border:0;padding:0;margin:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100vh;display:grid;place-items:center}
+.zoom:not([open]){display:none}
+.zoom::backdrop{background:rgba(7,12,22,.85)}
+.zoom-img{max-width:min(96vw,1400px);max-height:92vh;width:auto;height:auto;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.zoom-x{position:fixed;top:18px;inset-inline-end:18px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.5);color:#fff;font-size:1.05rem;line-height:1;cursor:pointer;display:grid;place-items:center}
 </style>
 </head>
 <body>
@@ -288,16 +301,16 @@ html[data-theme="dark"] .blob{opacity:.34}
       <a href="#about">نبذة</a>
       <a href="#numbers">الأرقام</a>
       <a href="#skills">المهارات</a>
-      <a href="#experience">الخبرات</a>
       <a href="#projects">المشاريع</a>
+      <a href="#experience">الخبرات</a>
       <a href="#contact">التواصل</a>
     </nav>
     <nav class="nav" data-only="en" aria-label="Page sections">
       <a href="#en-about">About</a>
       <a href="#en-numbers">Highlights</a>
       <a href="#en-skills">Skills</a>
-      <a href="#en-experience">Experience</a>
       <a href="#en-projects">Projects</a>
+      <a href="#en-experience">Experience</a>
       <a href="#en-contact">Contact</a>
     </nav>
     <div class="tools">
@@ -380,25 +393,11 @@ html[data-theme="dark"] .blob{opacity:.34}
       </div>
     </section>
 
-    <section class="section" id="experience">
-      <h2>الخبرات</h2>
-      <ul class="card roles">
-        <li><span class="r-role">محلل بيانات، عمل حر</span><span class="r-when">May 2023 – Present</span>
-          <ul class="r-bullets"><li>تصميم لوحات معلومات تفاعلية باستخدام Excel وPower BI وLooker Studio.</li><li>تنظيف البيانات ودمجها وتنظيمها لإعداد تقارير موثوقة.</li><li>تحويل متطلبات العملاء إلى مؤشرات أداء وحلول تحليلية عملية.</li></ul>
-        </li>
-        <li class="r-train"><span class="r-role">التدريب</span><p class="r-text">تقديم تدريب عملي على Excel، من الأساسيات والمعادلات وتنظيف البيانات حتى التحليل وبناء لوحات المعلومات التفاعلية.</p></li>
-        <li><span class="r-role">محلل بيانات ودعم بيانات</span><span class="r-when">Jul 2023 – Jan 2025</span><span class="r-org">Lavndry</span></li>
-        <li><span class="r-role">محلل بيانات</span><span class="r-when">Jun 2024 – Jul 2024</span><span class="r-org">AYEN</span></li>
-        <li><span class="r-role">إداري تخطيط</span><span class="r-when">Oct 2019 – Jun 2023</span><span class="r-org">El Haggar Misr</span></li>
-        <li><span class="r-role">دعم فني</span><span class="r-when">Dec 2018 – Oct 2019</span><span class="r-org">Xceed</span></li>
-      </ul>
-    </section>
-
     <section class="section" id="projects">
       <h2>المشاريع</h2>
       <div class="projects">
         <article class="card proj proj--shot">
-          <div class="shot"><picture><source type="image/webp" srcset="assets/projects/coffee-chain-sales-600.webp 600w, assets/projects/coffee-chain-sales-1200.webp 1200w" sizes="(min-width:760px) 45vw, 92vw"><img src="assets/projects/coffee-chain-sales.jpg" width="1200" height="651" alt="لوحة أداء سلسلة مقاهٍ: الإيراد والمصروف والربح وعدد المنافذ، والربح بحسب المنطقة والشهر، والمخزون والصلاحية وطلبات الصيانة والزيارات" loading="lazy" decoding="async"></picture></div>
+          <div class="shot"><button class="shot-btn" type="button" data-zoom><picture><source type="image/webp" srcset="assets/projects/coffee-chain-sales-600.webp 600w, assets/projects/coffee-chain-sales-1200.webp 1200w" sizes="(min-width:760px) 45vw, 92vw"><img src="assets/projects/coffee-chain-sales.jpg" width="1200" height="651" alt="لوحة أداء سلسلة مقاهٍ: الإيراد والمصروف والربح وعدد المنافذ، والربح بحسب المنطقة والشهر، والمخزون والصلاحية وطلبات الصيانة والزيارات" loading="lazy" decoding="async"></picture><span class="sr-only" data-only="ar">تكبير صورة المشروع</span><span class="sr-only" data-only="en">Enlarge project image</span></button></div>
           <div class="pbody">
             <h3>تحليل أداء سلسلة مقاهٍ</h3>
             <p>لوحة تفاعلية لمتابعة أداء 50 فرعًا في مكان واحد.</p>
@@ -408,7 +407,7 @@ html[data-theme="dark"] .blob{opacity:.34}
           </div>
         </article>
         <article class="card proj proj--shot">
-          <div class="shot"><picture><source type="image/webp" srcset="assets/projects/virtual-consultations-600.webp 600w, assets/projects/virtual-consultations-1200.webp 1200w" sizes="(min-width:760px) 45vw, 92vw"><img src="assets/projects/virtual-consultations.jpg" width="1200" height="1386" alt="لوحة استشارات طبية افتراضية: عدد الاستشاريين والأطباء والمراكز والساعات الممنوحة، وتصنيف الحالات بحسب التشخيص والتخصص والتوزيع الديموغرافي" loading="lazy" decoding="async"></picture></div>
+          <div class="shot"><button class="shot-btn" type="button" data-zoom><picture><source type="image/webp" srcset="assets/projects/virtual-consultations-600.webp 600w, assets/projects/virtual-consultations-1200.webp 1200w" sizes="(min-width:760px) 45vw, 92vw"><img src="assets/projects/virtual-consultations.jpg" width="1200" height="1386" alt="لوحة استشارات طبية افتراضية: عدد الاستشاريين والأطباء والمراكز والساعات الممنوحة، وتصنيف الحالات بحسب التشخيص والتخصص والتوزيع الديموغرافي" loading="lazy" decoding="async"></picture><span class="sr-only" data-only="ar">تكبير صورة المشروع</span><span class="sr-only" data-only="en">Enlarge project image</span></button></div>
           <div class="pbody">
             <h3>تحليلات الاستشارات الطبية الافتراضية</h3>
             <p>لوحة تعرض نشاط الاستشارات وتوزيعه لدعم متابعة الخدمة.</p>
@@ -418,7 +417,7 @@ html[data-theme="dark"] .blob{opacity:.34}
           </div>
         </article>
         <article class="card proj proj--shot">
-          <div class="shot"><picture><source type="image/webp" srcset="assets/projects/riders-performance-1-600.webp 600w, assets/projects/riders-performance-1-1200.webp 1200w" sizes="(min-width:760px) 45vw, 92vw"><img src="assets/projects/riders-performance-1.jpg" width="1200" height="677" alt="لوحة أداء والتزام مندوبي التوصيل: نسبة القبول وساعات العمل وزمن التوصيل وحالة الطلبات والتحويل والمخالفات" loading="lazy" decoding="async"></picture></div>
+          <div class="shot"><button class="shot-btn" type="button" data-zoom><picture><source type="image/webp" srcset="assets/projects/riders-performance-1-600.webp 600w, assets/projects/riders-performance-1-1200.webp 1200w" sizes="(min-width:760px) 45vw, 92vw"><img src="assets/projects/riders-performance-1.jpg" width="1200" height="677" alt="لوحة أداء والتزام مندوبي التوصيل: نسبة القبول وساعات العمل وزمن التوصيل وحالة الطلبات والتحويل والمخالفات" loading="lazy" decoding="async"></picture><span class="sr-only" data-only="ar">تكبير صورة المشروع</span><span class="sr-only" data-only="en">Enlarge project image</span></button></div>
           <div class="pbody">
             <h3>أداء والتزام مندوبي التوصيل</h3>
             <p>لوحة لمتابعة الأداء التشغيلي ومؤشرات الالتزام للمندوبين.</p>
@@ -428,7 +427,7 @@ html[data-theme="dark"] .blob{opacity:.34}
           </div>
         </article>
         <article class="card proj proj--shot">
-          <div class="shot"><picture><source type="image/webp" srcset="assets/projects/training-impact-600.webp 600w, assets/projects/training-impact-1200.webp 1200w" sizes="(min-width:760px) 45vw, 92vw"><img src="assets/projects/training-impact.jpg" width="1200" height="836" alt="لوحة أثر تدريب الموظفين: الدرجات قبل التدريب وبعده ونسبة التحسن ومقارنة المجموعات" loading="lazy" decoding="async"></picture></div>
+          <div class="shot"><button class="shot-btn" type="button" data-zoom><picture><source type="image/webp" srcset="assets/projects/training-impact-600.webp 600w, assets/projects/training-impact-1200.webp 1200w" sizes="(min-width:760px) 45vw, 92vw"><img src="assets/projects/training-impact.jpg" width="1200" height="836" alt="لوحة أثر تدريب الموظفين: الدرجات قبل التدريب وبعده ونسبة التحسن ومقارنة المجموعات" loading="lazy" decoding="async"></picture><span class="sr-only" data-only="ar">تكبير صورة المشروع</span><span class="sr-only" data-only="en">Enlarge project image</span></button></div>
           <div class="pbody">
             <h3>أثر تدريب الموظفين</h3>
             <p>مقارنة أداء 274 موظفًا في 8 مجموعات قبل التدريب وبعده.</p>
@@ -438,6 +437,24 @@ html[data-theme="dark"] .blob{opacity:.34}
           </div>
         </article>
       </div>
+    </section>
+
+    <section class="section" id="experience">
+      <h2>الخبرات</h2>
+      <ul class="card roles">
+        <li><span class="r-role">محلل بيانات، عمل حر</span><span class="r-when">May 2023 – Present</span>
+          <ul class="r-bullets"><li>تصميم لوحات معلومات تفاعلية باستخدام Excel وPower BI وLooker Studio.</li><li>تنظيف البيانات ودمجها وتنظيمها لإعداد تقارير موثوقة.</li><li>تحويل متطلبات العملاء إلى مؤشرات أداء وحلول تحليلية عملية.</li></ul>
+        </li>
+        <li><span class="r-role">محلل بيانات ودعم بيانات</span><span class="r-when">Jul 2023 – Jan 2025</span><span class="r-org">Lavndry</span></li>
+        <li><span class="r-role">محلل بيانات</span><span class="r-when">Jun 2024 – Jul 2024</span><span class="r-org">AYEN</span></li>
+        <li><span class="r-role">إداري تخطيط</span><span class="r-when">Oct 2019 – Jun 2023</span><span class="r-org">El Haggar Misr</span></li>
+        <li><span class="r-role">دعم فني</span><span class="r-when">Dec 2018 – Oct 2019</span><span class="r-org">Xceed</span></li>
+      </ul>
+    </section>
+
+    <section class="section" id="training">
+      <h2>التدريب</h2>
+      <div class="card note"><p>تقديم تدريب عملي على Excel، من الأساسيات والمعادلات وتنظيف البيانات حتى التحليل وبناء لوحات المعلومات التفاعلية.</p></div>
     </section>
 
     <section class="section" id="education">
@@ -552,25 +569,11 @@ html[data-theme="dark"] .blob{opacity:.34}
       </div>
     </section>
 
-    <section class="section" id="en-experience">
-      <h2>Experience</h2>
-      <ul class="card roles">
-        <li><span class="r-role">Freelance Data Analyst</span><span class="r-when">May 2023 – Present</span>
-          <ul class="r-bullets"><li>Designed interactive dashboards in Excel, Power BI, and Looker Studio.</li><li>Cleaned, consolidated, and structured datasets for reliable reporting.</li><li>Translated client requirements into KPIs and practical analytical solutions.</li></ul>
-        </li>
-        <li class="r-train"><span class="r-role">Excel Training &amp; Knowledge Sharing</span><p class="r-text">Delivered practical Excel training, from fundamentals, formulas, and data cleaning to analysis and interactive dashboard development.</p></li>
-        <li><span class="r-role">Data Analyst &amp; Data Support Specialist</span><span class="r-when">Jul 2023 – Jan 2025</span><span class="r-org">Lavndry</span></li>
-        <li><span class="r-role">Data Analyst</span><span class="r-when">Jun 2024 – Jul 2024</span><span class="r-org">AYEN</span></li>
-        <li><span class="r-role">Planning Administrator</span><span class="r-when">Oct 2019 – Jun 2023</span><span class="r-org">El Haggar Misr</span></li>
-        <li><span class="r-role">Technical Support Agent</span><span class="r-when">Dec 2018 – Oct 2019</span><span class="r-org">Xceed</span></li>
-      </ul>
-    </section>
-
     <section class="section" id="en-projects">
       <h2>Projects</h2>
       <div class="projects">
         <article class="card proj proj--shot">
-          <div class="shot"><picture><source type="image/webp" srcset="assets/projects/coffee-chain-sales-600.webp 600w, assets/projects/coffee-chain-sales-1200.webp 1200w" sizes="(min-width:760px) 45vw, 92vw"><img src="assets/projects/coffee-chain-sales.jpg" width="1200" height="651" alt="Coffee chain performance dashboard: revenue, expenses, profit and store count, profit by region and month, stock, expiry, maintenance requests and visits" loading="lazy" decoding="async"></picture></div>
+          <div class="shot"><button class="shot-btn" type="button" data-zoom><picture><source type="image/webp" srcset="assets/projects/coffee-chain-sales-600.webp 600w, assets/projects/coffee-chain-sales-1200.webp 1200w" sizes="(min-width:760px) 45vw, 92vw"><img src="assets/projects/coffee-chain-sales.jpg" width="1200" height="651" alt="Coffee chain performance dashboard: revenue, expenses, profit and store count, profit by region and month, stock, expiry, maintenance requests and visits" loading="lazy" decoding="async"></picture><span class="sr-only" data-only="ar">تكبير صورة المشروع</span><span class="sr-only" data-only="en">Enlarge project image</span></button></div>
           <div class="pbody">
             <h3>Coffee Chain Sales Performance</h3>
             <p>An interactive dashboard giving one view of performance across 50 branches.</p>
@@ -580,7 +583,7 @@ html[data-theme="dark"] .blob{opacity:.34}
           </div>
         </article>
         <article class="card proj proj--shot">
-          <div class="shot"><picture><source type="image/webp" srcset="assets/projects/virtual-consultations-600.webp 600w, assets/projects/virtual-consultations-1200.webp 1200w" sizes="(min-width:760px) 45vw, 92vw"><img src="assets/projects/virtual-consultations.jpg" width="1200" height="1386" alt="Virtual medical consultation dashboard: consultants, doctors, centres and granted hours, cases by diagnosis and specialty, and demographics" loading="lazy" decoding="async"></picture></div>
+          <div class="shot"><button class="shot-btn" type="button" data-zoom><picture><source type="image/webp" srcset="assets/projects/virtual-consultations-600.webp 600w, assets/projects/virtual-consultations-1200.webp 1200w" sizes="(min-width:760px) 45vw, 92vw"><img src="assets/projects/virtual-consultations.jpg" width="1200" height="1386" alt="Virtual medical consultation dashboard: consultants, doctors, centres and granted hours, cases by diagnosis and specialty, and demographics" loading="lazy" decoding="async"></picture><span class="sr-only" data-only="ar">تكبير صورة المشروع</span><span class="sr-only" data-only="en">Enlarge project image</span></button></div>
           <div class="pbody">
             <h3>Virtual Medical Consultation Analytics</h3>
             <p>A dashboard showing consultation activity and distribution to support service monitoring.</p>
@@ -590,7 +593,7 @@ html[data-theme="dark"] .blob{opacity:.34}
           </div>
         </article>
         <article class="card proj proj--shot">
-          <div class="shot"><picture><source type="image/webp" srcset="assets/projects/riders-performance-1-600.webp 600w, assets/projects/riders-performance-1-1200.webp 1200w" sizes="(min-width:760px) 45vw, 92vw"><img src="assets/projects/riders-performance-1.jpg" width="1200" height="677" alt="Delivery riders performance and compliance dashboard: acceptance rate, working hours, delivery time, order status, conversion and violations" loading="lazy" decoding="async"></picture></div>
+          <div class="shot"><button class="shot-btn" type="button" data-zoom><picture><source type="image/webp" srcset="assets/projects/riders-performance-1-600.webp 600w, assets/projects/riders-performance-1-1200.webp 1200w" sizes="(min-width:760px) 45vw, 92vw"><img src="assets/projects/riders-performance-1.jpg" width="1200" height="677" alt="Delivery riders performance and compliance dashboard: acceptance rate, working hours, delivery time, order status, conversion and violations" loading="lazy" decoding="async"></picture><span class="sr-only" data-only="ar">تكبير صورة المشروع</span><span class="sr-only" data-only="en">Enlarge project image</span></button></div>
           <div class="pbody">
             <h3>Delivery Riders Performance & Compliance</h3>
             <p>A dashboard monitoring riders' operational performance and compliance.</p>
@@ -600,7 +603,7 @@ html[data-theme="dark"] .blob{opacity:.34}
           </div>
         </article>
         <article class="card proj proj--shot">
-          <div class="shot"><picture><source type="image/webp" srcset="assets/projects/training-impact-600.webp 600w, assets/projects/training-impact-1200.webp 1200w" sizes="(min-width:760px) 45vw, 92vw"><img src="assets/projects/training-impact.jpg" width="1200" height="836" alt="Employee training impact dashboard: pre and post scores, improvement rate and group comparison" loading="lazy" decoding="async"></picture></div>
+          <div class="shot"><button class="shot-btn" type="button" data-zoom><picture><source type="image/webp" srcset="assets/projects/training-impact-600.webp 600w, assets/projects/training-impact-1200.webp 1200w" sizes="(min-width:760px) 45vw, 92vw"><img src="assets/projects/training-impact.jpg" width="1200" height="836" alt="Employee training impact dashboard: pre and post scores, improvement rate and group comparison" loading="lazy" decoding="async"></picture><span class="sr-only" data-only="ar">تكبير صورة المشروع</span><span class="sr-only" data-only="en">Enlarge project image</span></button></div>
           <div class="pbody">
             <h3>Employee Training Impact</h3>
             <p>Before-and-after performance comparison of 274 employees across 8 groups.</p>
@@ -610,6 +613,24 @@ html[data-theme="dark"] .blob{opacity:.34}
           </div>
         </article>
       </div>
+    </section>
+
+    <section class="section" id="en-experience">
+      <h2>Experience</h2>
+      <ul class="card roles">
+        <li><span class="r-role">Freelance Data Analyst</span><span class="r-when">May 2023 – Present</span>
+          <ul class="r-bullets"><li>Designed interactive dashboards in Excel, Power BI, and Looker Studio.</li><li>Cleaned, consolidated, and structured datasets for reliable reporting.</li><li>Translated client requirements into KPIs and practical analytical solutions.</li></ul>
+        </li>
+        <li><span class="r-role">Data Analyst &amp; Data Support Specialist</span><span class="r-when">Jul 2023 – Jan 2025</span><span class="r-org">Lavndry</span></li>
+        <li><span class="r-role">Data Analyst</span><span class="r-when">Jun 2024 – Jul 2024</span><span class="r-org">AYEN</span></li>
+        <li><span class="r-role">Planning Administrator</span><span class="r-when">Oct 2019 – Jun 2023</span><span class="r-org">El Haggar Misr</span></li>
+        <li><span class="r-role">Technical Support Agent</span><span class="r-when">Dec 2018 – Oct 2019</span><span class="r-org">Xceed</span></li>
+      </ul>
+    </section>
+
+    <section class="section" id="en-training">
+      <h2>Excel Training &amp; Knowledge Sharing</h2>
+      <div class="card note"><p>Delivered practical Excel training, from fundamentals, formulas, and data cleaning to analysis and interactive dashboard development.</p></div>
     </section>
 
     <section class="section" id="en-education">
@@ -728,6 +749,29 @@ html[data-theme="dark"] .blob{opacity:.34}
     Object.keys(map).forEach(function(id){ io.observe(document.getElementById(id)); });
   }
   spy();
+})();
+</script>
+<dialog class="zoom" id="zoom">
+  <button class="zoom-x" type="button" data-zoom-close aria-label="إغلاق">✕<span class="sr-only" data-only="ar">إغلاق</span><span class="sr-only" data-only="en">Close</span></button>
+  <img class="zoom-img" alt="">
+</dialog>
+<script>
+(function(){
+  var dlg = document.getElementById('zoom');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  var big = dlg.querySelector('.zoom-img');
+  document.addEventListener('click', function(e){
+    var btn = e.target.closest('[data-zoom]');
+    if (btn){
+      var im = btn.querySelector('img');
+      if (!im) return;
+      big.src = im.currentSrc || im.src;
+      big.alt = im.alt || '';
+      dlg.showModal();
+      return;
+    }
+    if (e.target.closest('[data-zoom-close]') || e.target === dlg) dlg.close();
+  });
 })();
 </script>
 </body>
