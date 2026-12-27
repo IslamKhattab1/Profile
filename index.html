@@ -239,6 +239,32 @@ section{scroll-margin-top:64px}
   white-space:nowrap;
 }
 .ph-sep{color:#a9b6c4;font-size:.8rem}
+.ptags{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line)}
+.tag{
+  display:inline-block;
+  font-size:.78rem;
+  line-height:1.7;
+  font-weight:600;
+  color:var(--navy);
+  background:var(--navy-soft);
+  border-radius:7px;
+  padding:1px 9px;
+}
+.project--draft h3{font-size:1rem}
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;
+}
+.foot-link{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;
+  border-radius:9px;
+  background:var(--navy-soft);
+  color:var(--navy);
+  transition:background-color .2s ease,color .2s ease,transform .2s ease;
+}
+.foot-link:hover{background:var(--navy);color:#fff;text-decoration:none;transform:translateY(-1px)}
+.foot-link svg{width:17px;height:17px}
 
 /* ---------- experience ---------- */
 .exp{
@@ -443,6 +469,151 @@ section{scroll-margin-top:64px}
           </div>
         </article>
 
+
+        <article class="card project project--draft">
+          <h3>لوحة التحصيل والمالية</h3>
+          <p>لوحة تحصيل لشركة تعمل على ملفات <span class="lat">Excel</span>، تجمع المحصّل والمستحق والمتأخر في شاشة واحدة.</p>
+          <div class="ptags"><span class="tag">Excel</span></div>
+        </article>
+
+        <article class="card project project--draft">
+          <h3>لوحة أداء المبيعات وتحليلات الأعمال</h3>
+          <p>لوحة واحدة تجمع الإيراد وأداء الفريق وقنوات الإعلان بدل تقارير منفصلة.</p>
+          <div class="ptags"><span class="tag">Excel</span></div>
+        </article>
+
+        <article class="card project project--draft">
+          <h3>لوحة سجل المخاطر وتحليل المخاطر</h3>
+          <p>سجل مخاطر المشاريع في صورة تُقرأ سريعًا، بدل جدول طويل يُفتح عند الحاجة فقط.</p>
+          <div class="ptags"><span class="tag">Excel</span></div>
+        </article>
+
+        <article class="card project project--draft">
+          <h3>لوحة تحليل المبيعات والتحصيل العقاري</h3>
+          <p>لوحة لإدارة المبيعات والتحصيل في شركة عقارية، بمرشّحات حسب المشروع والسنة والشهر والربع.</p>
+          <div class="ptags"><span class="tag">Excel</span></div>
+        </article>
+
+        <article class="card project project--draft">
+          <h3>لوحة الإشغال وإدارة العقارات</h3>
+          <p>لوحة تحليلية لمجمع سكني يضم 640 وحدة عقارية، تتابع الإشغال والإيراد والعقود.</p>
+          <div class="ptags"><span class="tag">Excel</span></div>
+        </article>
+
+        <article class="card project project--draft">
+          <h3>نظام متابعة المعاملات اليومية</h3>
+          <p>نظام على <span class="lat">Excel</span> لعميل في السعودية: سجل يومي لكل معاملة، وتذكرة متابعة تُنشأ لكل واحدة، ولوحة تجمع الحالة والأهمية ودرجة السريّة وجهة الورود.</p>
+          <div class="ptags"><span class="tag">Excel</span></div>
+        </article>
+
+        <article class="card project project--draft">
+          <h3>لوحة قرارات استيراد المنتجات الغذائية</h3>
+          <p>لوحة على <span class="lat">Looker Studio</span> تقرأ عشرين سنة من قرارات الاستيراد: الأسباب، والمنتجات، والجهة التي أصدرت القرار، والدول، مع خريطة عالمية بحجم القرارات.</p>
+          <div class="ptags"><span class="tag">Looker Studio</span></div>
+        </article>
+
+        <article class="card project project--draft">
+          <h3>تقرير مالي ومبيعات على <span class="lat">Power BI</span></h3>
+          <p>تقرير مالي على <span class="lat">Power BI</span> يجمع المبيعات والتكلفة والربح في شاشة واحدة، مع المنتجات والقطاعات والخصومات وحركة الشهر.</p>
+          <div class="ptags"><span class="tag">Power BI</span></div>
+        </article>
+
+        <article class="card project project--draft">
+          <h3>تقرير مبيعات خدمة غسيل</h3>
+          <p>تقرير على <span class="lat">Looker Studio</span> يقرأ مبيعات خدمة غسيل: الطلبات والإيراد والكمية لكل خدمة، وتوزيع الطلبات على الأيام والشهور والسنوات.</p>
+          <div class="ptags"><span class="tag">Looker Studio</span></div>
+        </article>
+
+        <article class="card project project--draft">
+          <h3>لوحة متابعة أوامر الصيانة</h3>
+          <p>لوحة على <span class="lat">Looker Studio</span> لمتابعة أوامر الصيانة: الأوامر المفتوحة والفني المسؤول ونوع الصيانة والموقع، ونسبة الإنجاز، والزمن الفعلي مقابل الزمن المتوقع.</p>
+          <div class="ptags"><span class="tag">Looker Studio</span></div>
+        </article>
+
+        <article class="card project project--draft">
+          <h3>لوحة شحنات ومبيعات على <span class="lat">Excel</span></h3>
+          <p>لوحة على <span class="lat">Excel</span> لشركة شحن: الشهر الحالي مقابل السابق في المبيعات والدفع عند الاستلام والشحنات، مع سجلات العملاء وتكاليفهم، وتوزيع الدفع والحالة، وتكلفة الشحنة يومًا بيوم.</p>
+          <div class="ptags"><span class="tag">Excel</span></div>
+        </article>
+
+        <article class="card project project--draft">
+          <h3>لوحة مبيعات شهرية على <span class="lat">Excel</span></h3>
+          <p>لوحة على <span class="lat">Excel</span> تقرأ مبيعات متجر شهرًا بشهر: المبيعات والكميات والزيارات ومتوسط السلة، هذا العام مقابل العام الماضي، مع النمو على كل مستوى.</p>
+          <div class="ptags"><span class="tag">Excel</span></div>
+        </article>
+
+        <article class="card project project--draft">
+          <h3>لوحة تقارير الحوادث والانحرافات على <span class="lat">Excel</span></h3>
+          <p>لوحة على <span class="lat">Excel</span> مع <span class="lat">Power Pivot</span> لمجمع النور الطبي تقرأ تقارير الحوادث والانحرافات: عددها ونوع الضرر وحالة الخطر والأقسام المبلّغة، وحالة كل تقرير وتصنيفه، والمستهدف مقابل المتحقق.</p>
+          <div class="ptags"><span class="tag">Excel</span></div>
+        </article>
+
+        <article class="card project project--draft">
+          <h3>لوحة أدلة التركيز للمرحلة الابتدائية على <span class="lat">Excel</span></h3>
+          <p>لوحة على <span class="lat">Excel</span> تقرأ نموذج أدلة التركيز للمرحلة الابتدائية: عدد المقررات والوحدات والدروس والحصص والأهداف، وتوزيعها على الصفوف والفصول الدراسية والمواد.</p>
+          <div class="ptags"><span class="tag">Excel</span></div>
+        </article>
+
+        <article class="card project project--draft">
+          <h3>لوحة جدوى مالية لتطبيق جوال على <span class="lat">Excel</span></h3>
+          <p>لوحة على <span class="lat">Excel</span> تقرأ جدوى مشروع تطبيق جوال: رأس المال الثابت والتكاليف والرواتب، والإيراد المتوقع للسنوات الثلاث الأولى، وفترة الاسترداد والعائد على الاستثمار.</p>
+          <div class="ptags"><span class="tag">Excel</span></div>
+        </article>
+
+        <article class="card project project--draft">
+          <h3>تقرير قياس أداء المبيعات على <span class="lat">Excel</span></h3>
+          <p>تقرير على <span class="lat">Excel</span> لقياس أداء المبيعات: إجمالي المبيعات والأرباح وعدد المشاريع، وأعلى الشركات والمدن، وحالة المشاريع، والتحصيل مقابل المتأخر، بنسختين من التصميم، فاتحة وداكنة.</p>
+          <div class="ptags"><span class="tag">Excel</span></div>
+        </article>
+
+        <article class="card project project--draft">
+          <h3>تقرير شكاوى خدمة العملاء على <span class="lat">Excel</span></h3>
+          <p>تقرير على <span class="lat">Excel</span> لشكاوى خدمة العملاء: إجمالي الشكاوى والتكاليف لكل منطقة، ونسبة الشكاوى وأيام الحل ونسبة الرضا، وأكثر عشر فئات للشكاوى.</p>
+          <div class="ptags"><span class="tag">Excel</span></div>
+        </article>
+
+        <article class="card project project--draft">
+          <h3>لوحة أداء مبيعات على <span class="lat">Excel</span></h3>
+          <p>لوحة على <span class="lat">Excel</span> لأداء مبيعات خدمات: إجمالي المبيعات والأرباح والعمولة وعدد الخدمات، وأفضل شهر وأقل شهر، والطلبات والأرباح بحسب المصدر ونوع الخدمة، ومتوسط أيام الإنجاز.</p>
+          <div class="ptags"><span class="tag">Excel</span></div>
+        </article>
+
+        <article class="card project project--draft">
+          <h3>لوحة متابعة مهام على <span class="lat">Excel</span></h3>
+          <p>لوحة على <span class="lat">Excel</span> لمتابعة مهام فريق: عدد المهام المكتملة وقيد التنفيذ ولم تبدأ، وتوزيعها على الأقسام، وحالة المهام داخل كل قسم.</p>
+          <div class="ptags"><span class="tag">Excel</span></div>
+        </article>
+
+        <article class="card project project--draft">
+          <h3>لوحة متابعة المواد الخام على <span class="lat">Excel</span></h3>
+          <p>لوحة على <span class="lat">Excel</span> لمتابعة المواد الخام: عدد السجلات وحالة الانحراف لكل شحنة، والكميات الواردة والمستلمة والمتاحة، والسجلات بحسب النوع والحالة، والشحنات بحسب الوجهة والمورد وخط الشحن.</p>
+          <div class="ptags"><span class="tag">Excel</span></div>
+        </article>
+
+        <article class="card project project--draft">
+          <h3>التقرير السنوي لإدارة عامة على <span class="lat">Excel</span></h3>
+          <p>تقرير سنوي على <span class="lat">Excel</span> لإدارة عامة: الإنجازات والمشاريع ونسب إنجازها، والأنظمة الإلكترونية وعدد الطلبات عليها، والبرامج التطويرية والمبادرات، والمتعاملون والمخرجات العلمية والمناسبات.</p>
+          <div class="ptags"><span class="tag">Excel</span></div>
+        </article>
+
+        <article class="card project project--draft">
+          <h3>لوحة عمليات مندوبي التوصيل على <span class="lat">Power BI</span></h3>
+          <p>لوحة على <span class="lat">Power BI</span> لعمليات مندوبي توصيل: نسبة القبول والطلبات المسلّمة وغير المسلّمة، وأرباح التشغيل مقابل تكلفة المندوبين، والمكافآت والمدفوعات المستهدفة، وحركة الطلبات والمدفوعات على الشهور.</p>
+          <div class="ptags"><span class="tag">Power BI</span></div>
+        </article>
+
+        <article class="card project project--draft">
+          <h3>لوحة استراتيجية الابتكار والشراكة على <span class="lat">Looker Studio</span></h3>
+          <p>تقرير على <span class="lat">Looker Studio</span> في ثلاث صفحات لإدارة استراتيجية الابتكار والشراكة: نتائج استبيان الموظفين حول بيئة الابتكار، وخريطة محاور الاستراتيجية، ومتابعة المشاريع بعددها ونسب الإنجاز المتوقعة والفعلية وحالتها وتوزيعها على المستشفيات والمناطق.</p>
+          <div class="ptags"><span class="tag">Looker Studio</span></div>
+        </article>
+
+        <article class="card project project--draft">
+          <h3>تقرير المدفوعات والعمولات على <span class="lat">Looker Studio</span></h3>
+          <p>تقرير على <span class="lat">Looker Studio</span> لمتابعة المدفوعات والعمولات: إجمالي السجلات والمبالغ، ونصيب كل طرف، وجدول الشبكات الست بعدد السجلات وقيمة كل شبكة وأعلى قيمة وأدناها ومتوسطها، والمبالغ على الشهور والأرباع والأيام والسنوات.</p>
+          <div class="ptags"><span class="tag">Looker Studio</span></div>
+        </article>
+
       </div>
     </section>
 
@@ -481,7 +652,10 @@ section{scroll-margin-top:64px}
 
   <footer class="foot">
     <div class="wrap">
-      <p>خدمات العمل الحر: <a href="https://islamkhattab1.github.io/Portfolio/" target="_blank" rel="noopener" dir="ltr">https://islamkhattab1.github.io/Portfolio/</a></p>
+      <a class="foot-link" href="https://islamkhattab1.github.io/Portfolio/" target="_blank" rel="noopener" title="خدمات العمل الحر">
+        <span class="sr-only">خدمات العمل الحر</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="13" rx="2.5"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7"/><path d="M2.5 12.5h19"/></svg>
+      </a>
     </div>
   </footer>
 </main>
