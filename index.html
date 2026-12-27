@@ -229,11 +229,13 @@ html[data-theme="dark"] .blob{opacity:.34}
 .hero .tagline{margin-top:14px;font-weight:700;font-size:clamp(1.1rem,2.7vw,1.4rem);line-height:1.5;max-width:32ch}
 .hero .body{margin-top:10px;color:var(--muted);font-size:.97rem;line-height:1.85;max-width:54ch}
 .hero .place{margin-top:10px;color:var(--muted);font-size:.88rem;line-height:1.7}
-.skills--block .skill{display:block}
-.skills--block .skill h3{margin:0 0 4px}
-.skills--block .skill p{max-width:80ch;line-height:1.9}
-.skills--block .skill-list{display:flex;flex-wrap:wrap;gap:4px 16px}
-.skills--block .skill-list span{white-space:nowrap}
+.skills-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+.skill-table{padding:16px 18px 18px;border-radius:var(--r);display:flex;flex-direction:column;min-width:0}
+.skill-table h3{font-size:.95rem;font-weight:700;line-height:1.5;margin:0 0 10px;padding-bottom:9px;border-bottom:1px solid var(--line-soft)}
+.skill-items{list-style:none;margin:0;padding:0;display:block}
+.skill-items li{font-size:.9rem;color:var(--muted);line-height:1.8;overflow-wrap:normal;hyphens:none;word-break:keep-all}
+@media (min-width:1024px){.skills-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.skill-table h3{min-height:3em}}
+@media (max-width:559px){.skills-grid{grid-template-columns:1fr;gap:12px}}
 .roles>li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:baseline;padding:16px 20px;border-bottom:1px solid var(--line-soft)}
 .roles>li:last-child{border-bottom:0}
 .roles .r-role{font-weight:700;font-size:.99rem}
@@ -242,6 +244,8 @@ html[data-theme="dark"] .blob{opacity:.34}
 .roles .r-bullets{grid-column:1/-1;display:grid;gap:5px;margin:7px 0 0;padding:0;list-style:none}
 .roles .r-bullets li{display:flex;gap:9px;color:var(--muted);font-size:.93rem;line-height:1.7;border:0;padding:0}
 .roles .r-bullets li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--brand);flex:none;margin-top:.62em}
+.roles .r-train .r-role{grid-column:1/-1}
+.roles .r-train .r-text{grid-column:1/-1;margin:6px 0 0;color:var(--muted);font-size:.93rem;line-height:1.78;max-width:80ch}
 @media (max-width:600px){
   .roles>li{grid-template-columns:1fr}
   .roles .r-when{grid-row:2;text-align:start;margin-top:2px}
@@ -354,22 +358,22 @@ html[data-theme="dark"] .blob{opacity:.34}
 
     <section class="section" id="skills">
       <h2>المهارات</h2>
-      <div class="card skills skills--block">
-        <div class="skill">
+      <div class="skills-grid">
+        <div class="card skill-table">
           <h3>الأدوات</h3>
-          <p class="skill-list"><span>Microsoft Excel</span><span>Power Query</span><span>Power Pivot</span><span>DAX</span><span>Power BI</span><span>Looker Studio</span><span>Google Sheets</span><span>Google Forms</span><span>SQL (Basic)</span></p>
+          <ul class="skill-items"><li>Microsoft Excel</li><li>Power Query</li><li>Power Pivot</li><li>DAX</li><li>Power BI</li><li>Looker Studio</li><li>Google Sheets</li><li>Google Forms</li><li>SQL (Basic)</li></ul>
         </div>
-        <div class="skill">
+        <div class="card skill-table">
           <h3>التحليل وذكاء الأعمال</h3>
-          <p class="skill-list"><span>Business Analysis</span><span>KPI Development</span><span>Performance Measurement</span><span>Data Visualization</span><span>Interactive Dashboards</span></p>
+          <ul class="skill-items"><li>Business Analysis</li><li>KPI Development</li><li>Performance Measurement</li><li>Data Visualization</li><li>Interactive Dashboards</li></ul>
         </div>
-        <div class="skill">
+        <div class="card skill-table">
           <h3>تجهيز البيانات</h3>
-          <p class="skill-list"><span>Data Cleaning</span><span>Data Extraction</span><span>Data Consolidation</span></p>
+          <ul class="skill-items"><li>Data Cleaning</li><li>Data Extraction</li><li>Data Consolidation</li></ul>
         </div>
-        <div class="skill">
+        <div class="card skill-table">
           <h3>التقارير وإدارة البيانات</h3>
-          <p class="skill-list"><span>Sales Reporting</span><span>Operational Reporting</span><span>Reporting Automation</span><span>Master Data Management</span><span>Catalog Management</span></p>
+          <ul class="skill-items"><li>Sales Reporting</li><li>Operational Reporting</li><li>Reporting Automation</li><li>Master Data Management</li><li>Catalog Management</li></ul>
         </div>
       </div>
     </section>
@@ -380,6 +384,7 @@ html[data-theme="dark"] .blob{opacity:.34}
         <li><span class="r-role">محلل بيانات، عمل حر</span><span class="r-when">May 2023 – Present</span>
           <ul class="r-bullets"><li>تصميم لوحات معلومات تفاعلية باستخدام Excel وPower BI وLooker Studio.</li><li>تنظيف البيانات ودمجها وتنظيمها لإعداد تقارير موثوقة.</li><li>تحويل متطلبات العملاء إلى مؤشرات أداء وحلول تحليلية عملية.</li></ul>
         </li>
+        <li class="r-train"><span class="r-role">التدريب</span><p class="r-text">تقديم تدريب عملي على Excel، من الأساسيات والمعادلات وتنظيف البيانات حتى التحليل وبناء لوحات المعلومات التفاعلية.</p></li>
         <li><span class="r-role">محلل بيانات ودعم بيانات</span><span class="r-when">Jul 2023 – Jan 2025</span><span class="r-org">Lavndry</span></li>
         <li><span class="r-role">محلل بيانات</span><span class="r-when">Jun 2024 – Jul 2024</span><span class="r-org">AYEN</span></li>
         <li><span class="r-role">إداري تخطيط</span><span class="r-when">Oct 2019 – Jun 2023</span><span class="r-org">El Haggar Misr</span></li>
@@ -431,11 +436,6 @@ html[data-theme="dark"] .blob{opacity:.34}
           </div>
         </article>
       </div>
-    </section>
-
-    <section class="section" id="training">
-      <h2>التدريب</h2>
-      <div class="card note"><p>تقديم تدريب عملي على Excel، من الأساسيات والمعادلات وتنظيف البيانات حتى التحليل وبناء لوحات المعلومات التفاعلية.</p></div>
     </section>
 
     <section class="section" id="education">
@@ -530,22 +530,22 @@ html[data-theme="dark"] .blob{opacity:.34}
 
     <section class="section" id="en-skills">
       <h2>Skills</h2>
-      <div class="card skills skills--block">
-        <div class="skill">
+      <div class="skills-grid">
+        <div class="card skill-table">
           <h3>Tools</h3>
-          <p class="skill-list"><span>Microsoft Excel</span><span>Power Query</span><span>Power Pivot</span><span>DAX</span><span>Power BI</span><span>Looker Studio</span><span>Google Sheets</span><span>Google Forms</span><span>SQL (Basic)</span></p>
+          <ul class="skill-items"><li>Microsoft Excel</li><li>Power Query</li><li>Power Pivot</li><li>DAX</li><li>Power BI</li><li>Looker Studio</li><li>Google Sheets</li><li>Google Forms</li><li>SQL (Basic)</li></ul>
         </div>
-        <div class="skill">
+        <div class="card skill-table">
           <h3>Analysis &amp; BI</h3>
-          <p class="skill-list"><span>Business Analysis</span><span>KPI Development</span><span>Performance Measurement</span><span>Data Visualization</span><span>Interactive Dashboards</span></p>
+          <ul class="skill-items"><li>Business Analysis</li><li>KPI Development</li><li>Performance Measurement</li><li>Data Visualization</li><li>Interactive Dashboards</li></ul>
         </div>
-        <div class="skill">
+        <div class="card skill-table">
           <h3>Data Preparation</h3>
-          <p class="skill-list"><span>Data Cleaning</span><span>Data Extraction</span><span>Data Consolidation</span></p>
+          <ul class="skill-items"><li>Data Cleaning</li><li>Data Extraction</li><li>Data Consolidation</li></ul>
         </div>
-        <div class="skill">
+        <div class="card skill-table">
           <h3>Reporting &amp; Data Management</h3>
-          <p class="skill-list"><span>Sales Reporting</span><span>Operational Reporting</span><span>Reporting Automation</span><span>Master Data Management</span><span>Catalog Management</span></p>
+          <ul class="skill-items"><li>Sales Reporting</li><li>Operational Reporting</li><li>Reporting Automation</li><li>Master Data Management</li><li>Catalog Management</li></ul>
         </div>
       </div>
     </section>
@@ -556,6 +556,7 @@ html[data-theme="dark"] .blob{opacity:.34}
         <li><span class="r-role">Freelance Data Analyst</span><span class="r-when">May 2023 – Present</span>
           <ul class="r-bullets"><li>Designed interactive dashboards in Excel, Power BI, and Looker Studio.</li><li>Cleaned, consolidated, and structured datasets for reliable reporting.</li><li>Translated client requirements into KPIs and practical analytical solutions.</li></ul>
         </li>
+        <li class="r-train"><span class="r-role">Excel Training &amp; Knowledge Sharing</span><p class="r-text">Delivered practical Excel training, from fundamentals, formulas, and data cleaning to analysis and interactive dashboard development.</p></li>
         <li><span class="r-role">Data Analyst &amp; Data Support Specialist</span><span class="r-when">Jul 2023 – Jan 2025</span><span class="r-org">Lavndry</span></li>
         <li><span class="r-role">Data Analyst</span><span class="r-when">Jun 2024 – Jul 2024</span><span class="r-org">AYEN</span></li>
         <li><span class="r-role">Planning Administrator</span><span class="r-when">Oct 2019 – Jun 2023</span><span class="r-org">El Haggar Misr</span></li>
@@ -607,11 +608,6 @@ html[data-theme="dark"] .blob{opacity:.34}
           </div>
         </article>
       </div>
-    </section>
-
-    <section class="section" id="en-training">
-      <h2>Excel Training &amp; Knowledge Sharing</h2>
-      <div class="card note"><p>Delivered practical Excel training, from fundamentals, formulas, and data cleaning to analysis and interactive dashboard development.</p></div>
     </section>
 
     <section class="section" id="en-education">
