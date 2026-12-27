@@ -270,7 +270,7 @@ html[data-theme="dark"] .blob{opacity:.34}
 .proj--shot .pbody h3 a{color:inherit;text-decoration:none}
 .proj--shot .pbody h3 a::after{content:"";position:absolute;inset:0;z-index:1;border-radius:inherit}
 .proj--shot:hover .pbody h3 a{color:var(--brand-ink)}
-.proj--shot .chips{margin-top:auto;padding-top:14px}
+.proj--shot .chips{margin-top:auto;padding-top:0;border-top:0}
 .btn-sm{padding:9px 16px;font-size:.88rem;border-radius:11px;margin-top:12px;align-self:flex-start}
 /* one width for every section, matching the header */
 @media (min-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr) auto;justify-content:stretch}}
@@ -281,7 +281,9 @@ html[data-theme="dark"] .blob{opacity:.34}
 .section{padding-block:clamp(17px,2.3vw,29px)}
 /* project images: whole image, never cropped, click to enlarge */
 .projects{align-items:stretch}
-.proj--shot .shot{overflow:hidden;background:var(--bg-soft);border-bottom:1px solid var(--line);line-height:0;aspect-ratio:16/9}
+.proj--shot{overflow:hidden}
+.proj--shot .shot{overflow:hidden;background:var(--bg-soft);border-bottom:1px solid var(--line);line-height:0;aspect-ratio:16/9;border-radius:var(--r-lg) var(--r-lg) 0 0}
+.proj--shot .shot picture,.proj--shot .shot img{border-radius:var(--r-lg) var(--r-lg) 0 0}
 .proj--shot .shot-btn{position:relative;z-index:2;display:block;width:100%;height:100%}
 .proj--shot .shot picture{display:block;width:100%;height:100%}
 .proj--shot .shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
@@ -453,6 +455,7 @@ html[data-theme="dark"] .stat{box-shadow:var(--shadow-sm),inset 0 1px 0 rgba(255
   html[data-menu="open"] .nav{animation:menuIn .22s var(--ease) both}
   @keyframes menuIn{from{opacity:0;transform:translateY(-6px) scale(.98)}to{opacity:1;transform:none}}
   .card,.stat,.proj,.skill-table{border-radius:18px}
+  .proj--shot .shot,.proj--shot .shot picture,.proj--shot .shot img{border-radius:18px 18px 0 0}
   .proj:hover,.stat:hover,.skill-table:hover{transform:none;box-shadow:var(--shadow-sm)}
   .contact a.row{padding:14px 16px}
   .hero .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
