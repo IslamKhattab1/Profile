@@ -234,6 +234,30 @@ html[data-theme="dark"] .blob{opacity:.34}
 .case-facts .f b{font-weight:700}
 .case-facts .f span{color:var(--muted)}
 .case-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.case-top .res{margin-top:12px;font-weight:700;color:var(--brand-ink);font-size:1.02rem;line-height:1.7}
+
+/* mobile: one compact header row with a dropdown menu */
+.menu-btn{display:none}
+@media (max-width:860px){
+  .head-in{flex-wrap:nowrap;min-height:0;gap:6px;padding-block:6px}
+  .brand{font-size:.9rem;gap:8px;min-width:0}
+  .brand-mark{width:26px;height:26px;border-radius:8px}
+  .brand-mark svg{width:15px;height:15px}
+  .brand small{display:none}
+  .menu-btn{display:grid;place-items:center;order:3}
+  .tools{margin-inline-start:auto;gap:6px}
+  .icon-btn{width:36px;height:36px;border-radius:10px}
+  .lang-btn{padding-inline:10px}
+  .nav{position:absolute;top:calc(100% + 6px);right:10px;left:auto;width:min(230px,calc(100vw - 20px));
+       display:none;flex-direction:column;align-items:stretch;gap:2px;margin:0;padding:6px;overflow:visible;
+       background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);z-index:60}
+  html[data-lang="ar"] .nav{left:10px;right:auto}
+  html[data-menu="open"] .nav{display:flex}
+  .nav a{font-size:.92rem;padding:9px 12px;border-radius:9px;text-align:start}
+  .nav a::after{display:none}
+  .nav a.is-active{background:color-mix(in srgb,var(--brand) 10%,transparent)}
+  .section{scroll-margin-top:64px}
+}
 </style>
 <style>
 /* case study page */
@@ -279,19 +303,20 @@ html[data-theme="dark"] .blob{opacity:.34}
       <a href="index.html#about">نبذة</a>
       <a href="index.html#numbers">الأرقام</a>
       <a href="index.html#skills">المهارات</a>
-      <a href="index.html#experience">الخبرات</a>
       <a href="index.html#projects">المشاريع</a>
+      <a href="index.html#experience">الخبرات</a>
       <a href="index.html#contact">التواصل</a>
     </nav>
     <nav class="nav" data-only="en" aria-label="Page sections">
       <a href="index.html#en-about">About</a>
       <a href="index.html#en-numbers">Highlights</a>
       <a href="index.html#en-skills">Skills</a>
-      <a href="index.html#en-experience">Experience</a>
       <a href="index.html#en-projects">Projects</a>
+      <a href="index.html#en-experience">Experience</a>
       <a href="index.html#en-contact">Contact</a>
     </nav>
     <div class="tools">
+      <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="sr-only" data-only="ar">قائمة الأقسام</span><span class="sr-only" data-only="en">Section menu</span></button>
       <button class="icon-btn" type="button" data-theme-toggle aria-label="تبديل الوضع الليلي">
         <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1111.2 3a6.6 6.6 0 009.8 9.8z"/></svg>
         <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
@@ -308,6 +333,7 @@ html[data-theme="dark"] .blob{opacity:.34}
 <a class="crumb" data-back href="index.html#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6"/></svg><span>المشاريع</span></a>
 <h1>أداء والتزام مندوبي التوصيل</h1>
 <p class="lead">لوحة لمتابعة الأداء التشغيلي ومؤشرات الالتزام للمندوبين.</p>
+
 <div class="case-facts">
   <p class="f"><b>محاور التحليل:</b> <span>قبول الطلبات، ساعات العمل وزمن التوصيل، حالة الطلبات، التحويل، المخالفات</span></p>
   <p class="f"><b>الأدوات:</b> <span class="tag">Power BI</span></p>
@@ -327,6 +353,7 @@ html[data-theme="dark"] .blob{opacity:.34}
 <a class="crumb" data-back href="index.html#en-projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6"/></svg><span>Projects</span></a>
 <h1>Delivery Riders Performance & Compliance</h1>
 <p class="lead">A dashboard monitoring riders' operational performance and compliance.</p>
+
 <div class="case-facts">
   <p class="f"><b>Areas:</b> <span>acceptance rate; working hours and delivery time; order status; conversion; violations</span></p>
   <p class="f"><b>Tools:</b> <span class="tag">Power BI</span></p>
@@ -417,6 +444,26 @@ html[data-theme="dark"] .blob{opacity:.34}
   back();
   var lb=document.querySelector('[data-lang-toggle]');
   if(lb) lb.addEventListener('click',function(){setTimeout(back,0);});
+})();
+</script>
+<script>
+(function(){
+  var btn = document.querySelector('[data-menu-toggle]');
+  var root = document.documentElement;
+  if (!btn) return;
+  function close(){ root.removeAttribute('data-menu'); btn.setAttribute('aria-expanded','false'); }
+  function open(){ root.setAttribute('data-menu','open'); btn.setAttribute('aria-expanded','true'); }
+  btn.addEventListener('click', function(e){
+    e.stopPropagation();
+    if (root.getAttribute('data-menu') === 'open') close(); else open();
+  });
+  document.addEventListener('click', function(e){
+    if (root.getAttribute('data-menu') !== 'open') return;
+    if (e.target.closest('.nav') || e.target.closest('[data-menu-toggle]')) return;
+    close();
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
+  [].forEach.call(document.querySelectorAll('.nav a'), function(a){ a.addEventListener('click', close); });
 })();
 </script>
 </body>

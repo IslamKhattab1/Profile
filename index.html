@@ -235,7 +235,12 @@ html[data-theme="dark"] .blob{opacity:.34}
 .skill-items{list-style:none;margin:0;padding:0;display:block}
 .skill-items li{font-size:.9rem;color:var(--muted);line-height:1.8;overflow-wrap:normal;hyphens:none;word-break:keep-all}
 @media (min-width:1024px){.skills-grid{grid-template-columns:repeat(4,minmax(0,1fr))}.skill-table h3{min-height:3em}}
-@media (max-width:559px){.skills-grid{grid-template-columns:1fr;gap:12px}}
+@media (max-width:559px){
+  .skills-grid{grid-template-columns:1fr;gap:10px}
+  .skill-table{padding:14px 14px 16px}
+  .skill-items{display:flex;flex-wrap:wrap;gap:6px}
+  .skill-items li{font-size:.83rem;line-height:1.5;padding:4px 11px;border-radius:999px;background:color-mix(in srgb,var(--brand) 9%,transparent);border:1px solid color-mix(in srgb,var(--brand) 20%,transparent);color:var(--text)}
+}
 .roles>li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:baseline;padding:16px 20px;border-bottom:1px solid var(--line-soft)}
 .roles>li:last-child{border-bottom:0}
 .roles .r-role{font-weight:700;font-size:.99rem}
@@ -263,6 +268,7 @@ html[data-theme="dark"] .blob{opacity:.34}
 .proj--shot .pbody{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
 .proj--shot .pbody h3{font-size:1.02rem;line-height:1.45}
 .proj--shot .pbody p{margin-top:8px;color:var(--muted);font-size:.93rem}
+.proj--shot .pbody .res{margin-top:9px;font-weight:700;color:var(--brand-ink);font-size:.92rem;line-height:1.7}
 .proj--shot .areas{margin-top:8px;font-size:.9rem;color:var(--muted)}
 .proj--shot .areas b{color:var(--text);font-weight:700}
 .proj--shot .chips{margin-top:auto}
@@ -270,6 +276,8 @@ html[data-theme="dark"] .blob{opacity:.34}
 /* one width for every section, matching the header */
 @media (min-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr) auto;justify-content:stretch}}
 .hero .role,.hero .tagline,.hero .body,.lead,.note p{max-width:none}
+@media (max-width:860px){.hero{padding-block:26px 34px}}
+@media (max-width:899px){.portrait{width:140px}}
 /* tighter rhythm between sections */
 .section{padding-block:clamp(17px,2.3vw,29px)}
 /* project images: whole image, never cropped, click to enlarge */
@@ -282,6 +290,29 @@ html[data-theme="dark"] .blob{opacity:.34}
 .zoom::backdrop{background:rgba(7,12,22,.85)}
 .zoom-img{max-width:min(96vw,1400px);max-height:92vh;width:auto;height:auto;border-radius:12px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
 .zoom-x{position:fixed;top:18px;inset-inline-end:18px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(0,0,0,.5);color:#fff;font-size:1.05rem;line-height:1;cursor:pointer;display:grid;place-items:center}
+
+/* mobile: one compact header row with a dropdown menu */
+.menu-btn{display:none}
+@media (max-width:860px){
+  .head-in{flex-wrap:nowrap;min-height:0;gap:6px;padding-block:6px}
+  .brand{font-size:.9rem;gap:8px;min-width:0}
+  .brand-mark{width:26px;height:26px;border-radius:8px}
+  .brand-mark svg{width:15px;height:15px}
+  .brand small{display:none}
+  .menu-btn{display:grid;place-items:center;order:3}
+  .tools{margin-inline-start:auto;gap:6px}
+  .icon-btn{width:36px;height:36px;border-radius:10px}
+  .lang-btn{padding-inline:10px}
+  .nav{position:absolute;top:calc(100% + 6px);right:10px;left:auto;width:min(230px,calc(100vw - 20px));
+       display:none;flex-direction:column;align-items:stretch;gap:2px;margin:0;padding:6px;overflow:visible;
+       background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);z-index:60}
+  html[data-lang="ar"] .nav{left:10px;right:auto}
+  html[data-menu="open"] .nav{display:flex}
+  .nav a{font-size:.92rem;padding:9px 12px;border-radius:9px;text-align:start}
+  .nav a::after{display:none}
+  .nav a.is-active{background:color-mix(in srgb,var(--brand) 10%,transparent)}
+  .section{scroll-margin-top:64px}
+}
 </style>
 </head>
 <body>
@@ -314,6 +345,7 @@ html[data-theme="dark"] .blob{opacity:.34}
       <a href="#en-contact">Contact</a>
     </nav>
     <div class="tools">
+      <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="sr-only" data-only="ar">قائمة الأقسام</span><span class="sr-only" data-only="en">Section menu</span></button>
       <button class="icon-btn" type="button" data-theme-toggle aria-label="تبديل الوضع الليلي">
         <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A8.5 8.5 0 1111.2 3a6.6 6.6 0 009.8 9.8z"/></svg>
         <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
@@ -401,6 +433,7 @@ html[data-theme="dark"] .blob{opacity:.34}
           <div class="pbody">
             <h3>تحليل أداء سلسلة مقاهٍ</h3>
             <p>لوحة تفاعلية لمتابعة أداء 50 فرعًا في مكان واحد.</p>
+            
             <p class="areas"><b>محاور التحليل:</b> الإيراد والمصروف والربح، المناطق، الشهور، المخزون والصلاحية، الصيانة والزيارات</p>
             <div class="chips"><span class="tag">Microsoft Excel</span></div>
             <a class="btn btn-ghost btn-sm" href="project-coffee-chain-sales.html">التفاصيل</a>
@@ -411,6 +444,7 @@ html[data-theme="dark"] .blob{opacity:.34}
           <div class="pbody">
             <h3>تحليلات الاستشارات الطبية الافتراضية</h3>
             <p>لوحة تعرض نشاط الاستشارات وتوزيعه لدعم متابعة الخدمة.</p>
+            
             <p class="areas"><b>محاور التحليل:</b> الاستشاريون والأطباء والمراكز والساعات الممنوحة، التشخيص والتخصص، التوزيع الديموغرافي</p>
             <div class="chips"><span class="tag">Looker Studio</span></div>
             <a class="btn btn-ghost btn-sm" href="project-virtual-consultations.html">التفاصيل</a>
@@ -421,6 +455,7 @@ html[data-theme="dark"] .blob{opacity:.34}
           <div class="pbody">
             <h3>أداء والتزام مندوبي التوصيل</h3>
             <p>لوحة لمتابعة الأداء التشغيلي ومؤشرات الالتزام للمندوبين.</p>
+            
             <p class="areas"><b>محاور التحليل:</b> قبول الطلبات، ساعات العمل وزمن التوصيل، حالة الطلبات، التحويل، المخالفات</p>
             <div class="chips"><span class="tag">Power BI</span></div>
             <a class="btn btn-ghost btn-sm" href="project-riders-performance.html">التفاصيل</a>
@@ -431,6 +466,7 @@ html[data-theme="dark"] .blob{opacity:.34}
           <div class="pbody">
             <h3>أثر تدريب الموظفين</h3>
             <p>مقارنة أداء 274 موظفًا في 8 مجموعات قبل التدريب وبعده.</p>
+            <p class="res">ارتفعت الدرجات من <bdi dir="ltr">48%</bdi> قبل التدريب إلى <bdi dir="ltr">92%</bdi> بعده.</p>
             <p class="areas"><b>محاور التحليل:</b> الدرجات قبل وبعد، نسبة التحسن، مقارنة المجموعات</p>
             <div class="chips"><span class="tag">Microsoft Excel</span></div>
             <a class="btn btn-ghost btn-sm" href="project-training-impact.html">التفاصيل</a>
@@ -577,6 +613,7 @@ html[data-theme="dark"] .blob{opacity:.34}
           <div class="pbody">
             <h3>Coffee Chain Sales Performance</h3>
             <p>An interactive dashboard giving one view of performance across 50 branches.</p>
+            
             <p class="areas"><b>Areas:</b> revenue, expenses and profit; regions; monthly trends; inventory and expiry; maintenance and visits</p>
             <div class="chips"><span class="tag">Microsoft Excel</span></div>
             <a class="btn btn-ghost btn-sm" href="project-coffee-chain-sales.html">Details</a>
@@ -587,6 +624,7 @@ html[data-theme="dark"] .blob{opacity:.34}
           <div class="pbody">
             <h3>Virtual Medical Consultation Analytics</h3>
             <p>A dashboard showing consultation activity and distribution to support service monitoring.</p>
+            
             <p class="areas"><b>Areas:</b> consultants, doctors, centres and granted hours; diagnosis and specialty; demographics</p>
             <div class="chips"><span class="tag">Looker Studio</span></div>
             <a class="btn btn-ghost btn-sm" href="project-virtual-consultations.html">Details</a>
@@ -597,6 +635,7 @@ html[data-theme="dark"] .blob{opacity:.34}
           <div class="pbody">
             <h3>Delivery Riders Performance & Compliance</h3>
             <p>A dashboard monitoring riders' operational performance and compliance.</p>
+            
             <p class="areas"><b>Areas:</b> acceptance rate; working hours and delivery time; order status; conversion; violations</p>
             <div class="chips"><span class="tag">Power BI</span></div>
             <a class="btn btn-ghost btn-sm" href="project-riders-performance.html">Details</a>
@@ -607,6 +646,7 @@ html[data-theme="dark"] .blob{opacity:.34}
           <div class="pbody">
             <h3>Employee Training Impact</h3>
             <p>Before-and-after performance comparison of 274 employees across 8 groups.</p>
+            <p class="res">Scores rose from 48% before training to 92% after.</p>
             <p class="areas"><b>Areas:</b> pre/post scores; improvement rate; group comparison</p>
             <div class="chips"><span class="tag">Microsoft Excel</span></div>
             <a class="btn btn-ghost btn-sm" href="project-training-impact.html">Details</a>
@@ -772,6 +812,26 @@ html[data-theme="dark"] .blob{opacity:.34}
     }
     if (e.target.closest('[data-zoom-close]') || e.target === dlg) dlg.close();
   });
+})();
+</script>
+<script>
+(function(){
+  var btn = document.querySelector('[data-menu-toggle]');
+  var root = document.documentElement;
+  if (!btn) return;
+  function close(){ root.removeAttribute('data-menu'); btn.setAttribute('aria-expanded','false'); }
+  function open(){ root.setAttribute('data-menu','open'); btn.setAttribute('aria-expanded','true'); }
+  btn.addEventListener('click', function(e){
+    e.stopPropagation();
+    if (root.getAttribute('data-menu') === 'open') close(); else open();
+  });
+  document.addEventListener('click', function(e){
+    if (root.getAttribute('data-menu') !== 'open') return;
+    if (e.target.closest('.nav') || e.target.closest('[data-menu-toggle]')) return;
+    close();
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape') close(); });
+  [].forEach.call(document.querySelectorAll('.nav a'), function(a){ a.addEventListener('click', close); });
 })();
 </script>
 </body>
