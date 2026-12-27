@@ -196,8 +196,8 @@ html[data-theme="dark"] .blob{opacity:.34}
 .contact .ico{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--brand) 12%,transparent);color:var(--brand-ink);border:1px solid color-mix(in srgb,var(--brand) 20%,transparent);transition:background .3s var(--ease),color .3s var(--ease),transform .3s var(--ease)}
 .contact a.row:hover .ico{background:var(--grad);color:#fff;transform:rotate(-6deg)}
 .contact .ico svg{width:19px;height:19px}
-.contact .label{color:var(--muted);font-size:.88rem;font-weight:500;min-width:60px;flex:none}
-.contact .val{margin-inline-start:auto;font-weight:700;font-size:.97rem;text-align:end;overflow-wrap:anywhere}
+.contact .label{color:var(--muted);font-size:.88rem;font-weight:500;min-width:60px;flex:none;margin-inline-end:auto}
+.contact .val{font-weight:700;font-size:.97rem;text-align:end;overflow-wrap:anywhere}
 .contact .val.num{direction:ltr;unicode-bidi:isolate}
 
 /* footer */
@@ -254,6 +254,7 @@ html[data-theme="dark"] .blob{opacity:.34}
 .note{padding:20px 22px}
 .note p{color:var(--muted);font-size:.96rem;max-width:76ch}
 .lang-line{padding:20px 22px;color:var(--text);font-size:1rem}
+.lang-line .lang-item{display:block;line-height:1.9}
 .proj--shot{padding:0;overflow:hidden;display:flex;flex-direction:column}
 .proj--shot .pbody{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
 .proj--shot .pbody h3{font-size:1.02rem;line-height:1.45}
@@ -451,7 +452,7 @@ html[data-theme="dark"] .blob{opacity:.34}
 
     <section class="section" id="languages">
       <h2>اللغات</h2>
-      <div class="card lang-line">العربية: اللغة الأم · الإنجليزية: مستوى المحادثة</div>
+      <div class="card lang-line"><span class="lang-item">العربية: اللغة الأم</span><span class="lang-item">الإنجليزية: مستوى المحادثة</span></div>
     </section>
 
     <section class="section" id="contact">
@@ -627,7 +628,7 @@ html[data-theme="dark"] .blob{opacity:.34}
 
     <section class="section" id="en-languages">
       <h2>Languages</h2>
-      <div class="card lang-line">Arabic: Native · English: Conversational</div>
+      <div class="card lang-line"><span class="lang-item">Arabic: Native</span><span class="lang-item">English: Conversational</span></div>
     </section>
 
     <section class="section" id="en-contact">
