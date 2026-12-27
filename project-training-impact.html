@@ -1,10 +1,25 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-lang="ar" data-title-ar="لوحة استشارات تخصصية افتراضية على Looker Studio — إسلام خطاب" data-title-en="Virtual specialist consultations dashboard in Looker Studio — Islam Khattab">
+<html lang="ar" dir="rtl" data-lang="ar" data-title-ar="أثر تدريب الموظفين — إسلام خطاب" data-title-en="Employee Training Impact Analysis — Islam Khattab">
 <head>
 <meta charset="utf-8">
 <script>(function(){try{var r=document.documentElement;var p=new URLSearchParams(location.search);var t=p.get('theme')||localStorage.getItem('pf-theme')||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(t==='dark')r.setAttribute('data-theme','dark');var l=p.get('lang')||localStorage.getItem('profile-lang');if(l!=='ar'&&l!=='en')l='ar';r.setAttribute('data-lang',l);r.setAttribute('lang',l);r.setAttribute('dir',l==='ar'?'rtl':'ltr');}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أثر تدريب الموظفين — إسلام خطاب</title>
+<meta name="description" content="إنشاء لوحة تقارن أداء 274 موظفًا في 8 مجموعات قبل التدريب وبعده لتقييم نتائجه.">
 <meta name="theme-color" content="#f5f7fb">
+<link rel="canonical" href="https://islamkhattab1.github.io/Profile/project-training-impact.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="إسلام خطاب — Islam Khattab">
+<meta property="og:title" content="أثر تدريب الموظفين — إسلام خطاب">
+<meta property="og:description" content="إنشاء لوحة تقارن أداء 274 موظفًا في 8 مجموعات قبل التدريب وبعده لتقييم نتائجه.">
+<meta property="og:url" content="https://islamkhattab1.github.io/Profile/project-training-impact.html">
+<meta property="og:image" content="https://islamkhattab1.github.io/Profile/assets/projects/training-impact.jpg">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="أثر تدريب الموظفين — إسلام خطاب">
+<meta name="twitter:description" content="إنشاء لوحة تقارن أداء 274 موظفًا في 8 مجموعات قبل التدريب وبعده لتقييم نتائجه.">
+<meta name="twitter:image" content="https://islamkhattab1.github.io/Profile/assets/projects/training-impact.jpg">
 <link rel="preload" href="assets/fonts/tajawal-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/tajawal-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -203,6 +218,12 @@ html[data-theme="dark"] .blob{opacity:.34}
   html{scroll-behavior:auto}
   *{transition:none!important}
 }
+
+.case-hero{margin:0;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--bg-soft);box-shadow:var(--shadow-sm);line-height:0}
+.case-hero img{width:100%;height:auto;display:block}
+.case-shots{display:grid;gap:16px;margin-top:16px}
+.case-shots figure{margin:0;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--bg-soft);box-shadow:var(--shadow-sm);line-height:0}
+.case-shots img{width:100%;height:auto;display:block}
 </style>
 <style>
 /* case study page */
@@ -229,8 +250,8 @@ html[data-theme="dark"] .blob{opacity:.34}
 .case-gallery figcaption{margin-top:9px;font-size:.86rem;color:var(--muted)}
 .case-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 </style>
-<title>لوحة استشارات تخصصية افتراضية على Looker Studio — إسلام خطاب</title>
-<meta name="description" content="لوحة على Looker Studio لخدمة استشارات تخصصية افتراضية في تجمع صحي: عدد الاستشاريين والأطباء والمراكز والساعات الممنوحة،  وتصنيف الحالات بالتشخيص والتخ">
+<title>لوحة متابعة أثر التدريب على أداء الموظفين — إسلام خطاب</title>
+<meta name="description" content="مبادرة تدريب شملت 274 موظفًا في ثماني مجموعات، ولوحة واحدة تجمع درجاتهم قبل التدريب وبعده وتقيس نسبة التحسن لكل مجموعة.">
 </head>
 <body>
 <a class="skip" href="#main"><span data-only="ar">تخطَّ إلى المحتوى</span><span data-only="en">Skip to content</span></a>
@@ -246,18 +267,18 @@ html[data-theme="dark"] .blob{opacity:.34}
     </a>
     <nav class="nav" data-only="ar" aria-label="أقسام الصفحة">
       <a href="index.html#about">نبذة</a>
-      <a href="index.html#numbers">الأرقام</a>
       <a href="index.html#skills">المهارات</a>
       <a href="index.html#projects">المشاريع</a>
       <a href="index.html#experience">الخبرات</a>
+      <a href="index.html#certs">الشهادات</a>
       <a href="index.html#contact">التواصل</a>
     </nav>
     <nav class="nav" data-only="en" aria-label="Page sections">
       <a href="index.html#en-about">About</a>
-      <a href="index.html#en-numbers">Numbers</a>
       <a href="index.html#en-skills">Skills</a>
       <a href="index.html#en-projects">Projects</a>
       <a href="index.html#en-experience">Experience</a>
+      <a href="index.html#en-certs">Certifications</a>
       <a href="index.html#en-contact">Contact</a>
     </nav>
     <div class="tools">
@@ -276,38 +297,32 @@ html[data-theme="dark"] .blob{opacity:.34}
 <section class="section case-top"><div class="wrap">
 <a class="crumb" data-back href="index.html#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6"/></svg><span>المشاريع</span></a>
 <p class="eyebrow">دراسة حالة</p>
-<h1>لوحة استشارات تخصصية افتراضية على Looker Studio</h1>
-<p class="lead">لوحة على Looker Studio لخدمة استشارات تخصصية افتراضية في تجمع صحي: عدد الاستشاريين والأطباء والمراكز والساعات الممنوحة،  وتصنيف الحالات بالتشخيص والتخصص،  وتوزيعها على الجنسية والفئة العمرية والجنس،  وأكثر المراكز والقطاعات طلبًا.</p>
-<div class="chips"><span class="tag">Looker Studio</span><span class="tag tag--sector">الصحة</span></div>
+<h1>أثر تدريب الموظفين</h1>
+<p class="lead">إنشاء لوحة تقارن أداء 274 موظفًا في 8 مجموعات قبل التدريب وبعده لتقييم نتائجه.</p>
+<div class="chips"><span class="tag">Excel</span></div>
 </div></section>
 <section class="section" style="padding-top:0"><div class="wrap">
-<figure class="case-hero"><picture><source type="image/webp" srcset="assets/projects/looker-virtual-consultations-600.webp 600w, assets/projects/looker-virtual-consultations-1200.webp 1200w" sizes="(min-width:1140px) 1040px, 92vw"><img src="assets/projects/looker-virtual-consultations.jpg" width="1200" height="1386" alt="اللوحة: عدد الاستشاريين والأطباء والمراكز والساعات الممنوحة، وتصنيف الحالات بالتشخيص والتخصص، والحالات بحسب الجنسية والعمر والجنس ونوع التدخل، وأكثر المراكز والقطاعات طلبًا" loading="eager" decoding="async"></picture></figure>
-<div class="case-grid">
-<div class="case-item"><h3>ما تتابعه اللوحة</h3><p>عدد الاستشاريين والأطباء المستفيدين والمراكز المستفيدة والساعات الممنوحة، وتصنيف الحالات بحسب التشخيص العام والفرعي والتخصص، وعدد الحالات بحسب الجنسية والفئة العمرية والجنس، والحالات بحسب نوع التدخل، وأكثر المراكز والقطاعات طلبًا، والعدد اليومي للحالات.</p></div>
-<div class="case-item"><h3>البيانات التي تبدأ منها</h3><p>سجل الحالات: التاريخ والمركز والقطاع والتشخيص والتخصص والعمر والجنسية ونوع التدخل وساعات الاستشارة.</p></div>
-<div class="case-item"><h3>الأدوات</h3><p><bdi>Looker Studio</bdi> مع دونات وأعمدة وخط يومي،  وتصنيف على ثلاثة مستويات: التشخيص العام والفرعي والتخصص.</p></div>
-<div class="case-item"><h3>القرارات التي تدعمها</h3><p>أي التخصصات والتشخيصات تستهلك أكبر عدد من الحالات، وأي المراكز والقطاعات تطلب أكثر، وهل يتوازن الطلب على الأيام.</p></div>
-</div>
+<figure class="case-hero"><picture><source type="image/webp" srcset="assets/projects/training-impact-600.webp 600w, assets/projects/training-impact-1200.webp 1200w" sizes="(min-width:1140px) 1040px, 92vw"><img src="assets/projects/training-impact.jpg" width="1200" height="836" alt="لوحة أثر تدريب الموظفين: عدد المستهدفين والدرجات قبل التدريب وبعده ونسبة التحسن، وترتيب المجموعات" loading="eager" decoding="async"></picture></figure>
+  <div class="case-shots">
+    <figure><picture><source type="image/webp" srcset="assets/projects/training-impact-data-600.webp 600w, assets/projects/training-impact-data-1200.webp 1200w" sizes="(min-width:1140px) 1040px, 92vw"><img src="assets/projects/training-impact-data.jpg" width="1200" height="781" alt="لوحة أثر تدريب الموظفين: عدد المستهدفين والدرجات قبل التدريب وبعده ونسبة التحسن، وترتيب المجموعات" loading="lazy" decoding="async"></picture></figure>
+  </div>
 <div class="case-cta"><a class="btn btn-primary" href="index.html#contact">تواصل معي</a><a class="btn btn-ghost" data-back href="index.html#projects">كل المشاريع</a></div>
 </div></section>
 </div>
 <div data-only="en" lang="en" dir="ltr">
 <section class="section case-top"><div class="wrap">
-<a class="crumb" data-back href="index.html#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6"/></svg><span>Projects</span></a>
+<a class="crumb" data-back href="index.html#en-projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6"/></svg><span>Projects</span></a>
 <p class="eyebrow">Case study</p>
-<h1>Virtual specialist consultations dashboard in Looker Studio</h1>
-<p class="lead">A Looker Studio dashboard for a virtual specialist-consultation service at a health cluster: consultants, doctors served, centres and hours granted, the case mix by diagnosis and specialty, cases by nationality, age group and gender, and the centres and sectors with the most demand.</p>
-<div class="chips"><span class="tag">Looker Studio</span><span class="tag tag--sector">Health</span></div>
+<h1>Employee Training Impact Analysis</h1>
+<p class="lead">Built an Excel dashboard comparing the performance of 274 employees across 8 groups before and after training.</p>
+<div class="chips"><span class="tag">Excel</span></div>
 </div></section>
 <section class="section" style="padding-top:0"><div class="wrap">
-<figure class="case-hero"><picture><source type="image/webp" srcset="assets/projects/looker-virtual-consultations-600.webp 600w, assets/projects/looker-virtual-consultations-1200.webp 1200w" sizes="(min-width:1140px) 1040px, 92vw"><img src="assets/projects/looker-virtual-consultations.jpg" width="1200" height="1386" alt="The dashboard: consultants, doctors, centres and hours granted, the case mix by diagnosis and specialty, cases by nationality, age and gender and type of intervention, and the centres and sectors with the most demand" loading="eager" decoding="async"></picture></figure>
-<div class="case-grid">
-<div class="case-item"><h3>What the dashboard tracks</h3><p>Consultants, doctors served, centres served and hours granted, the case mix by main diagnosis, sub-diagnosis and specialty, cases by nationality, age group and gender, cases by type of intervention, the centres and sectors with the most demand, and the daily case count.</p></div>
-<div class="case-item"><h3>The data it starts from</h3><p>The case record: date, centre, sector, diagnosis, specialty, age, nationality, type of intervention and consultation hours.</p></div>
-<div class="case-item"><h3>Tools</h3><p>Looker Studio with donuts, bars and a daily line, and the case mix at three levels: main diagnosis, sub-diagnosis and specialty.</p></div>
-<div class="case-item"><h3>Decisions it supports</h3><p>Which specialties and diagnoses take the largest share of cases, which centres and sectors ask the most, and whether demand balances across the days.</p></div>
-</div>
-<div class="case-cta"><a class="btn btn-primary" href="index.html#contact">Get in touch</a><a class="btn btn-ghost" data-back href="index.html#projects">All projects</a></div>
+<figure class="case-hero"><picture><source type="image/webp" srcset="assets/projects/training-impact-600.webp 600w, assets/projects/training-impact-1200.webp 1200w" sizes="(min-width:1140px) 1040px, 92vw"><img src="assets/projects/training-impact.jpg" width="1200" height="836" alt="Employee training impact dashboard: participants, scores before and after training, improvement rate and each group ranked" loading="eager" decoding="async"></picture></figure>
+  <div class="case-shots">
+    <figure><picture><source type="image/webp" srcset="assets/projects/training-impact-data-600.webp 600w, assets/projects/training-impact-data-1200.webp 1200w" sizes="(min-width:1140px) 1040px, 92vw"><img src="assets/projects/training-impact-data.jpg" width="1200" height="781" alt="Employee training impact dashboard: participants, scores before and after training, improvement rate and each group ranked" loading="lazy" decoding="async"></picture></figure>
+  </div>
+<div class="case-cta"><a class="btn btn-primary" href="index.html#en-contact">Get in touch</a><a class="btn btn-ghost" data-back href="index.html#en-projects">All projects</a></div>
 </div></section>
 </div>
 </main>

@@ -1,10 +1,25 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-lang="ar" data-title-ar="لوحة متابعة أثر التدريب على أداء الموظفين — إسلام خطاب" data-title-en="Employee performance dashboard for a training initiative — Islam Khattab">
+<html lang="ar" dir="rtl" data-lang="ar" data-title-ar="تحليلات الاستشارات الطبية الافتراضية — إسلام خطاب" data-title-en="Virtual Medical Consultation Analytics — Islam Khattab">
 <head>
 <meta charset="utf-8">
 <script>(function(){try{var r=document.documentElement;var p=new URLSearchParams(location.search);var t=p.get('theme')||localStorage.getItem('pf-theme')||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(t==='dark')r.setAttribute('data-theme','dark');var l=p.get('lang')||localStorage.getItem('profile-lang');if(l!=='ar'&&l!=='en')l='ar';r.setAttribute('data-lang',l);r.setAttribute('lang',l);r.setAttribute('dir',l==='ar'?'rtl':'ltr');}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحليلات الاستشارات الطبية الافتراضية — إسلام خطاب</title>
+<meta name="description" content="تصميم لوحة تحوّل بيانات الاستشارات إلى تقارير تفاعلية لمتابعة الأنشطة وفهم الاتجاهات التشغيلية.">
 <meta name="theme-color" content="#f5f7fb">
+<link rel="canonical" href="https://islamkhattab1.github.io/Profile/project-virtual-consultations.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="إسلام خطاب — Islam Khattab">
+<meta property="og:title" content="تحليلات الاستشارات الطبية الافتراضية — إسلام خطاب">
+<meta property="og:description" content="تصميم لوحة تحوّل بيانات الاستشارات إلى تقارير تفاعلية لمتابعة الأنشطة وفهم الاتجاهات التشغيلية.">
+<meta property="og:url" content="https://islamkhattab1.github.io/Profile/project-virtual-consultations.html">
+<meta property="og:image" content="https://islamkhattab1.github.io/Profile/assets/projects/virtual-consultations.jpg">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="تحليلات الاستشارات الطبية الافتراضية — إسلام خطاب">
+<meta name="twitter:description" content="تصميم لوحة تحوّل بيانات الاستشارات إلى تقارير تفاعلية لمتابعة الأنشطة وفهم الاتجاهات التشغيلية.">
+<meta name="twitter:image" content="https://islamkhattab1.github.io/Profile/assets/projects/virtual-consultations.jpg">
 <link rel="preload" href="assets/fonts/tajawal-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/tajawal-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -203,6 +218,12 @@ html[data-theme="dark"] .blob{opacity:.34}
   html{scroll-behavior:auto}
   *{transition:none!important}
 }
+
+.case-hero{margin:0;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--bg-soft);box-shadow:var(--shadow-sm);line-height:0}
+.case-hero img{width:100%;height:auto;display:block}
+.case-shots{display:grid;gap:16px;margin-top:16px}
+.case-shots figure{margin:0;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--bg-soft);box-shadow:var(--shadow-sm);line-height:0}
+.case-shots img{width:100%;height:auto;display:block}
 </style>
 <style>
 /* case study page */
@@ -229,8 +250,8 @@ html[data-theme="dark"] .blob{opacity:.34}
 .case-gallery figcaption{margin-top:9px;font-size:.86rem;color:var(--muted)}
 .case-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 </style>
-<title>لوحة متابعة أثر التدريب على أداء الموظفين — إسلام خطاب</title>
-<meta name="description" content="مبادرة تدريب شملت 274 موظفًا في ثماني مجموعات، ولوحة واحدة تجمع درجاتهم قبل التدريب وبعده وتقيس نسبة التحسن لكل مجموعة.">
+<title>لوحة استشارات تخصصية افتراضية على Looker Studio — إسلام خطاب</title>
+<meta name="description" content="لوحة على Looker Studio لخدمة استشارات تخصصية افتراضية في تجمع صحي: عدد الاستشاريين والأطباء والمراكز والساعات الممنوحة،  وتصنيف الحالات بالتشخيص والتخ">
 </head>
 <body>
 <a class="skip" href="#main"><span data-only="ar">تخطَّ إلى المحتوى</span><span data-only="en">Skip to content</span></a>
@@ -246,18 +267,18 @@ html[data-theme="dark"] .blob{opacity:.34}
     </a>
     <nav class="nav" data-only="ar" aria-label="أقسام الصفحة">
       <a href="index.html#about">نبذة</a>
-      <a href="index.html#numbers">الأرقام</a>
       <a href="index.html#skills">المهارات</a>
       <a href="index.html#projects">المشاريع</a>
       <a href="index.html#experience">الخبرات</a>
+      <a href="index.html#certs">الشهادات</a>
       <a href="index.html#contact">التواصل</a>
     </nav>
     <nav class="nav" data-only="en" aria-label="Page sections">
       <a href="index.html#en-about">About</a>
-      <a href="index.html#en-numbers">Numbers</a>
       <a href="index.html#en-skills">Skills</a>
       <a href="index.html#en-projects">Projects</a>
       <a href="index.html#en-experience">Experience</a>
+      <a href="index.html#en-certs">Certifications</a>
       <a href="index.html#en-contact">Contact</a>
     </nav>
     <div class="tools">
@@ -276,40 +297,26 @@ html[data-theme="dark"] .blob{opacity:.34}
 <section class="section case-top"><div class="wrap">
 <a class="crumb" data-back href="index.html#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6"/></svg><span>المشاريع</span></a>
 <p class="eyebrow">دراسة حالة</p>
-<h1>لوحة متابعة أثر التدريب على أداء الموظفين</h1>
-<p class="lead">مبادرة تدريب شملت 274 موظفًا في ثماني مجموعات، ولوحة واحدة تجمع درجاتهم قبل التدريب وبعده وتقيس نسبة التحسن لكل مجموعة.</p>
-<div class="chips"><span class="tag">Excel</span><span class="tag tag--sector">الموارد البشرية</span></div>
+<h1>تحليلات الاستشارات الطبية الافتراضية</h1>
+<p class="lead">تصميم لوحة تحوّل بيانات الاستشارات إلى تقارير تفاعلية لمتابعة الأنشطة وفهم الاتجاهات التشغيلية.</p>
+<div class="chips"><span class="tag">Looker Studio</span></div>
 </div></section>
 <section class="section" style="padding-top:0"><div class="wrap">
-<figure class="case-hero"><picture><source type="image/webp" srcset="assets/projects/training-impact-dashboard-600.webp 600w, assets/projects/training-impact-dashboard-1200.webp 1200w" sizes="(min-width:1140px) 1040px, 92vw"><img src="assets/projects/training-impact-dashboard.jpg" width="1200" height="836" alt="لوحة متابعة أثر التدريب: المستهدفون والدرجات قبل التدريب وبعده ونسبة التحسن، وترتيب المجموعات" loading="eager" decoding="async"></picture></figure>
-<div class="case-grid">
-<div class="case-item"><h3>ما تتابعه اللوحة</h3><p>عدد المستهدفين وإجمالي الدرجات، ودرجات ما قبل التدريب وما بعده ونسبة التحسن الإجمالية، وترتيب المجموعات في الثلاثة، والعلاقة بين عدد المستفيدين ونسبة التحسن.</p></div>
-<div class="case-item"><h3>البيانات التي تبدأ منها</h3><p>سجل لكل مجموعة: التاريخ، وعدد المستفيدين، وإجمالي الدرجات، ودرجات ما قبل التدريب وما بعده.</p></div>
-<div class="case-item"><h3>الأدوات</h3><p><bdi>Excel</bdi>: جدول واحد للبيانات،  تنسيق شرطي بأسهم للصعود والهبوط،  ورسوم بيانية مرتبة ومخطط تشتت.</p></div>
-<div class="case-item"><h3>القرارات التي تدعمها</h3><p>أي مجموعة تحتاج جلسة إضافية، وأين كان أثر التدريب أضعف، ومقارنة المجموعات قبل الجلسة التالية.</p></div>
-</div>
-<div class="case-gallery"><figure class=""><picture><source type="image/webp" srcset="assets/projects/training-impact-groups-600.webp 600w, assets/projects/training-impact-groups-1200.webp 1200w" sizes="(min-width:820px) 500px, 92vw"><img src="assets/projects/training-impact-groups.jpg" width="1200" height="781" alt="البيانات خلف اللوحة: صف لكل مجموعة بالتاريخ وعدد المستفيدين وإجمالي الدرجات ودرجات ما قبل التدريب وما بعده" loading="lazy" decoding="async"></picture><figcaption>البيانات خلف اللوحة: صف لكل مجموعة بالتاريخ وعدد المستفيدين وإجمالي الدرجات ودرجات ما قبل التدريب وما بعده</figcaption></figure></div>
+<figure class="case-hero"><picture><source type="image/webp" srcset="assets/projects/virtual-consultations-600.webp 600w, assets/projects/virtual-consultations-1200.webp 1200w" sizes="(min-width:1140px) 1040px, 92vw"><img src="assets/projects/virtual-consultations.jpg" width="1200" height="1386" alt="لوحة استشارات طبية افتراضية: عدد الاستشاريين والأطباء والمراكز والساعات الممنوحة، وتصنيف الحالات بحسب التشخيص والتخصص والجنسية والعمر والجنس ونوع التدخل، وأكثر المراكز والقطاعات طلبًا" loading="eager" decoding="async"></picture></figure>
 <div class="case-cta"><a class="btn btn-primary" href="index.html#contact">تواصل معي</a><a class="btn btn-ghost" data-back href="index.html#projects">كل المشاريع</a></div>
 </div></section>
 </div>
 <div data-only="en" lang="en" dir="ltr">
 <section class="section case-top"><div class="wrap">
-<a class="crumb" data-back href="index.html#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6"/></svg><span>Projects</span></a>
+<a class="crumb" data-back href="index.html#en-projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H6M11 6l-6 6 6 6"/></svg><span>Projects</span></a>
 <p class="eyebrow">Case study</p>
-<h1>Employee performance dashboard for a training initiative</h1>
-<p class="lead">A training initiative covering 274 employees in eight groups, and one dashboard that brings their scores before and after training together and measures how much each group improved.</p>
-<div class="chips"><span class="tag">Excel</span><span class="tag tag--sector">Human resources</span></div>
+<h1>Virtual Medical Consultation Analytics</h1>
+<p class="lead">Designed a Looker Studio dashboard turning consultation data into interactive reports to monitor activity and understand operational trends.</p>
+<div class="chips"><span class="tag">Looker Studio</span></div>
 </div></section>
 <section class="section" style="padding-top:0"><div class="wrap">
-<figure class="case-hero"><picture><source type="image/webp" srcset="assets/projects/training-impact-dashboard-600.webp 600w, assets/projects/training-impact-dashboard-1200.webp 1200w" sizes="(min-width:1140px) 1040px, 92vw"><img src="assets/projects/training-impact-dashboard.jpg" width="1200" height="836" alt="Training impact dashboard: targets, scores before and after training, the improvement and each group ranked" loading="eager" decoding="async"></picture></figure>
-<div class="case-grid">
-<div class="case-item"><h3>What the dashboard tracks</h3><p>The number of people targeted and the total marks, the scores before and after training with the overall improvement, each group ranked on all three, and the relationship between the number of beneficiaries and the improvement.</p></div>
-<div class="case-item"><h3>The data it starts from</h3><p>One row per group: the date, the number of beneficiaries, the total marks, and the marks before and after training.</p></div>
-<div class="case-item"><h3>Tools</h3><p>Excel with one data table, conditional formatting with up and down arrows, ranked bar charts and a scatter chart.</p></div>
-<div class="case-item"><h3>Decisions it supports</h3><p>Which group needs another session, where the training had the weakest effect, and comparing groups before the next one.</p></div>
-</div>
-<div class="case-gallery"><figure class=""><picture><source type="image/webp" srcset="assets/projects/training-impact-groups-600.webp 600w, assets/projects/training-impact-groups-1200.webp 1200w" sizes="(min-width:820px) 500px, 92vw"><img src="assets/projects/training-impact-groups.jpg" width="1200" height="781" alt="The data behind the dashboard: one row per group with the date, beneficiaries, total marks and the before and after scores" loading="lazy" decoding="async"></picture><figcaption>The data behind the dashboard: one row per group with the date, beneficiaries, total marks and the before and after scores</figcaption></figure></div>
-<div class="case-cta"><a class="btn btn-primary" href="index.html#contact">Get in touch</a><a class="btn btn-ghost" data-back href="index.html#projects">All projects</a></div>
+<figure class="case-hero"><picture><source type="image/webp" srcset="assets/projects/virtual-consultations-600.webp 600w, assets/projects/virtual-consultations-1200.webp 1200w" sizes="(min-width:1140px) 1040px, 92vw"><img src="assets/projects/virtual-consultations.jpg" width="1200" height="1386" alt="Virtual medical consultation dashboard: consultants, doctors, centres and hours granted, cases by diagnosis, specialty, nationality, age, gender and intervention type, and the centres and sectors with the most demand" loading="eager" decoding="async"></picture></figure>
+<div class="case-cta"><a class="btn btn-primary" href="index.html#en-contact">Get in touch</a><a class="btn btn-ghost" data-back href="index.html#en-projects">All projects</a></div>
 </div></section>
 </div>
 </main>

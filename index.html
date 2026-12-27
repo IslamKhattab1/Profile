@@ -1,12 +1,25 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-lang="ar" data-title-ar="إسلام خطاب — محلل بيانات ومستشار ذكاء أعمال" data-title-en="Islam Khattab — Data Analyst &amp; Business Intelligence Consultant">
+<html lang="ar" dir="rtl" data-lang="ar" data-title-ar="إسلام خطاب — محلل بيانات وذكاء أعمال" data-title-en="Islam Khattab — Data Analyst | Business Intelligence Specialist">
 <head>
 <meta charset="utf-8">
 <script>(function(){try{var r=document.documentElement;var p=new URLSearchParams(location.search);var t=p.get('theme')||localStorage.getItem('pf-theme')||(window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');if(t==='dark')r.setAttribute('data-theme','dark');var l=p.get('lang')||localStorage.getItem('profile-lang');if(l!=='ar'&&l!=='en')l='ar';r.setAttribute('data-lang',l);r.setAttribute('lang',l);r.setAttribute('dir',l==='ar'?'rtl':'ltr');}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>إسلام خطاب — محلل بيانات ومستشار ذكاء أعمال</title>
-<meta name="description" content="محلل بيانات ومستشار ذكاء أعمال، القاهرة (وأعمل عن بُعد).">
+<title>إسلام خطاب — محلل بيانات وذكاء أعمال</title>
+<meta name="description" content="إسلام خطاب · محلل بيانات وذكاء أعمال · الجيزة، مصر · أعمل عن بُعد">
 <meta name="theme-color" content="#f5f7fb">
+<link rel="canonical" href="https://islamkhattab1.github.io/Profile/">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="إسلام خطاب — Islam Khattab">
+<meta property="og:title" content="إسلام خطاب — محلل بيانات وذكاء أعمال">
+<meta property="og:description" content="إسلام خطاب · محلل بيانات وذكاء أعمال · الجيزة، مصر · أعمل عن بُعد">
+<meta property="og:url" content="https://islamkhattab1.github.io/Profile/">
+<meta property="og:image" content="https://islamkhattab1.github.io/Profile/assets/img/islam-khattab.jpg">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="إسلام خطاب — محلل بيانات وذكاء أعمال">
+<meta name="twitter:description" content="إسلام خطاب · محلل بيانات وذكاء أعمال · الجيزة، مصر · أعمل عن بُعد">
+<meta name="twitter:image" content="https://islamkhattab1.github.io/Profile/assets/img/islam-khattab.jpg">
 <link rel="preload" href="assets/fonts/tajawal-arabic-700.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/tajawal-arabic-400.woff2" as="font" type="font/woff2" crossorigin>
 <style>
@@ -205,6 +218,31 @@ html[data-theme="dark"] .blob{opacity:.34}
   html{scroll-behavior:auto}
   *{transition:none!important}
 }
+
+/* brief additions: skills block, roles, certifications, note card */
+.skills--block .skill{display:block}
+.skills--block .skill h3{margin:0 0 4px}
+.skills--block .skill p{max-width:78ch;line-height:1.9}
+.skills--block .tools-line{display:block}
+.roles{overflow:hidden}
+.roles li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;align-items:baseline;padding:14px 20px;border-bottom:1px solid var(--line-soft)}
+.roles li:last-child{border-bottom:0}
+.roles .r-role{font-weight:700;font-size:.99rem}
+.roles .r-org{color:var(--muted);font-size:.92rem}
+.roles .r-when{color:var(--muted);font-size:.85rem;white-space:nowrap;text-align:end;font-variant-numeric:tabular-nums}
+@media (max-width:600px){
+  .roles li{grid-template-columns:1fr}
+  .roles .r-when{grid-row:3;text-align:start;margin-top:2px}
+}
+.certs{overflow:hidden}
+.certs li{padding:13px 20px;border-bottom:1px solid var(--line-soft)}
+.certs li:last-child{border-bottom:0}
+.certs .c-name{display:block;font-weight:700;font-size:.97rem;line-height:1.5}
+.certs .c-meta{display:block;color:var(--muted);font-size:.86rem;margin-top:2px}
+.note{padding:20px 22px}
+.note h3{font-size:.99rem;font-weight:700;margin-bottom:6px}
+.note p{color:var(--muted);font-size:.96rem;max-width:74ch}
+.hero .role{max-width:48ch}
 </style>
 </head>
 <body>
@@ -222,18 +260,18 @@ html[data-theme="dark"] .blob{opacity:.34}
     </a>
     <nav class="nav" data-only="ar" aria-label="أقسام الصفحة">
       <a href="#about">نبذة</a>
-      <a href="#numbers">الأرقام</a>
       <a href="#skills">المهارات</a>
       <a href="#projects">المشاريع</a>
       <a href="#experience">الخبرات</a>
+      <a href="#certs">الشهادات</a>
       <a href="#contact">التواصل</a>
     </nav>
     <nav class="nav" data-only="en" aria-label="Page sections">
       <a href="#en-about">About</a>
-      <a href="#en-numbers">Numbers</a>
       <a href="#en-skills">Skills</a>
       <a href="#en-projects">Projects</a>
       <a href="#en-experience">Experience</a>
+      <a href="#en-certs">Certifications</a>
       <a href="#en-contact">Contact</a>
     </nav>
     <div class="tools">
@@ -258,7 +296,7 @@ html[data-theme="dark"] .blob{opacity:.34}
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <h1>إسلام خطاب</h1>
-        <p class="role">محلل بيانات ومستشار ذكاء أعمال، القاهرة (وأعمل عن بُعد)</p>
+        <p class="role">محلل بيانات وذكاء أعمال · الجيزة، مصر · أعمل عن بُعد</p>
         <div class="actions">
           <a class="btn btn-primary" href="https://islamkhattab1.github.io/Portfolio/assets/cv/Islam-Khattab-CV.pdf" target="_blank" rel="noopener">ملف الـCV<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
           <a class="btn btn-ghost" href="#contact">تواصل معي</a>
@@ -277,73 +315,73 @@ html[data-theme="dark"] .blob{opacity:.34}
 
     <section class="section" id="about">
       <h2>نبذة</h2>
-      <p class="lead">أحوّل بيانات الشركات المبعثرة إلى تقارير ولوحات معلومات تساعد على القرار. أعمل مع الشركات وأصحاب الأعمال باستخدام <bdi>Excel</bdi> و<bdi>Power BI</bdi> و<bdi>Looker Studio</bdi>، وأسلّم ملفات يستطيع الفريق تحديثها بنفسه.</p>
+      <p class="lead">أعمل في تحليل البيانات منذ سبتمبر 2022. أحوّل بيانات الشركات إلى تقارير ولوحات معلومات تفاعلية تدعم القرار.</p>
     </section>
 
     <section class="section" id="numbers">
       <h2>الأرقام</h2>
       <div class="stats">
-        <div class="stat"><span class="num">341</span><span class="lab">مشروعًا</span></div>
-        <div class="stat"><span class="num">156</span><span class="lab">عميلًا</span></div>
+        <div class="stat"><span class="num"><bdi dir="ltr">+330</bdi></span><span class="lab">مشروعًا</span></div>
+        <div class="stat"><span class="num"><bdi dir="ltr">+150</bdi></span><span class="lab">عميلًا</span></div>
+        <div class="stat"><span class="pre">تقييم</span><span class="num">5.0</span><span class="lab">من 5</span></div>
         <div class="stat"><span class="num">12</span><span class="lab">دولة</span></div>
-        <div class="stat"><span class="pre">تقييم</span><span class="num">5.0</span><span class="lab">من 65 تقييمًا</span></div>
       </div>
     </section>
 
     <section class="section" id="skills">
       <h2>المهارات</h2>
-      <div class="card skills">
+      <div class="card skills skills--block">
         <div class="skill">
-          <h3>التقارير ولوحات المعلومات</h3>
-          <p class="tools-line"><span><bdi>Excel</bdi><span class="cm">،</span></span><span><bdi>Power BI</bdi><span class="cm">،</span></span><bdi>Looker Studio</bdi></p>
+          <h3>Tools</h3>
+          <p class="tools-line">Microsoft Excel <span class="cm">·</span> Power BI <span class="cm">·</span> Power Query <span class="cm">·</span> Power Pivot <span class="cm">·</span> DAX <span class="cm">·</span> Looker Studio <span class="cm">·</span> Google Sheets <span class="cm">·</span> Google Forms <span class="cm">·</span> SQL (Basic)</p>
         </div>
         <div class="skill">
-          <h3>تجهيز البيانات</h3>
-          <p class="tools-line"><span><bdi>Power Query</bdi><span class="cm">،</span></span><bdi>PivotTables</bdi></p>
+          <h3>Analytics &amp; BI</h3>
+          <p class="tools-line">Data Cleaning <span class="cm">·</span> Data Extraction <span class="cm">·</span> Data Consolidation <span class="cm">·</span> Data Visualization <span class="cm">·</span> KPI Development <span class="cm">·</span> Performance Measurement <span class="cm">·</span> Business Analysis <span class="cm">·</span> Sales Reporting <span class="cm">·</span> Operational Reporting <span class="cm">·</span> Reporting Automation <span class="cm">·</span> Interactive Dashboards</p>
         </div>
         <div class="skill">
-          <h3>إدارة البيانات</h3>
-          <p class="tools-line"><span><bdi>Master Data Management</bdi><span class="cm">،</span></span><bdi>Catalog Management</bdi></p>
+          <h3>Data Management</h3>
+          <p class="tools-line">Master Data Management <span class="cm">·</span> Catalog Management</p>
         </div>
       </div>
     </section>
 
     <section class="section" id="projects">
-      <h2>مشاريع مختارة</h2>
+      <h2>المشاريع</h2>
       <div class="projects">
-        <a class="card proj proj--shot proj--link" href="project-yamam-sales-dashboard.html">
-          <div class="shot"><picture><source type="image/webp" srcset="assets/projects/yamam-sales-dashboard-600.webp 600w, assets/projects/yamam-sales-dashboard-1200.webp 1200w" sizes="(min-width:760px) 45vw, 92vw"><img src="assets/projects/yamam-sales-dashboard.jpg" width="1200" height="651" alt="لوحة مبيعات السلسلة: الربح والإيراد والمصروف وعدد المتاجر، وتوزيع الربح على المناطق والشهور" loading="lazy" decoding="async"></picture></div>
+        <a class="card proj proj--shot proj--link" href="project-coffee-chain-sales.html">
+          <div class="shot"><picture><source type="image/webp" srcset="assets/projects/coffee-chain-sales-600.webp 600w, assets/projects/coffee-chain-sales-1200.webp 1200w" sizes="(min-width:760px) 45vw, 92vw"><img src="assets/projects/coffee-chain-sales.jpg" width="1200" height="651" alt="لوحة مبيعات سلسلة مقاهٍ: إجمالي الأرباح والإيرادات والمصروفات وعدد منافذ البيع، والربح بحسب المنطقة والشهر، والمخزون والصلاحية وطلبات الصيانة ونسب الزيارات الدورية وأنظمة الدفع" loading="lazy" decoding="async"></picture></div>
           <div class="pbody">
-            <h3>لوحة مبيعات سلسلة مقاهٍ</h3>
-            <p>خمسون فرعًا في السعودية، ولوحة واحدة تجمع الإيراد والمصروف والربح وتوزّعه على المناطق، مع المخزون والصلاحية وطلبات الصيانة والزيارات الدورية.</p>
-            <div class="chips"><span class="tag">Excel</span><span class="tag tag--sector">المبيعات</span></div>
+            <h3>تحليل مبيعات سلسلة مقاهٍ</h3>
+            <p>تطوير لوحة معلومات تفاعلية لتحليل أداء المبيعات عبر خمسين فرعًا، لمتابعة الإيرادات ومقارنة الأداء واكتشاف الأنماط.</p>
+            <div class="chips"><span class="tag">Excel</span></div>
             <span class="more">تفاصيل المشروع <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
           </div>
         </a>
-        <a class="card proj proj--shot proj--link" href="project-looker-virtual-consultations.html">
-          <div class="shot"><picture><source type="image/webp" srcset="assets/projects/looker-virtual-consultations-600.webp 600w, assets/projects/looker-virtual-consultations-1200.webp 1200w" sizes="(min-width:760px) 45vw, 92vw"><img src="assets/projects/looker-virtual-consultations.jpg" width="1200" height="1386" alt="اللوحة: عدد الاستشاريين والأطباء والمراكز والساعات الممنوحة، وتصنيف الحالات بالتشخيص والتخصص، والحالات بحسب الجنسية والعمر والجنس ونوع التدخل، وأكثر المراكز والقطاعات طلبًا" loading="lazy" decoding="async"></picture></div>
+        <a class="card proj proj--shot proj--link" href="project-virtual-consultations.html">
+          <div class="shot"><picture><source type="image/webp" srcset="assets/projects/virtual-consultations-600.webp 600w, assets/projects/virtual-consultations-1200.webp 1200w" sizes="(min-width:760px) 45vw, 92vw"><img src="assets/projects/virtual-consultations.jpg" width="1200" height="1386" alt="لوحة استشارات طبية افتراضية: عدد الاستشاريين والأطباء والمراكز والساعات الممنوحة، وتصنيف الحالات بحسب التشخيص والتخصص والجنسية والعمر والجنس ونوع التدخل، وأكثر المراكز والقطاعات طلبًا" loading="lazy" decoding="async"></picture></div>
           <div class="pbody">
-            <h3>لوحة استشارات تخصصية افتراضية على Looker Studio</h3>
-            <p>لوحة على <bdi>Looker Studio</bdi> لخدمة استشارات تخصصية افتراضية في تجمع صحي: عدد الاستشاريين والأطباء والمراكز والساعات الممنوحة، وتصنيف الحالات بالتشخيص والتخصص، وتوزيعها على الجنسية والفئة العمرية والجنس، وأكثر المراكز والقطاعات طلبًا.</p>
-            <div class="chips"><span class="tag">Looker Studio</span><span class="tag tag--sector">الصحة</span></div>
+            <h3>تحليلات الاستشارات الطبية الافتراضية</h3>
+            <p>تصميم لوحة تحوّل بيانات الاستشارات إلى تقارير تفاعلية لمتابعة الأنشطة وفهم الاتجاهات التشغيلية.</p>
+            <div class="chips"><span class="tag">Looker Studio</span></div>
             <span class="more">تفاصيل المشروع <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
           </div>
         </a>
-        <a class="card proj proj--shot proj--link" href="project-powerbi-ajwal-compliance.html">
-          <div class="shot"><picture><source type="image/webp" srcset="assets/projects/powerbi-ajwal-1-600.webp 600w, assets/projects/powerbi-ajwal-1-1200.webp 1200w" sizes="(min-width:760px) 45vw, 92vw"><img src="assets/projects/powerbi-ajwal-1.jpg" width="1200" height="677" alt="الصفحة الأولى: نسبة القبول وساعات العمل وزمن التوصيل والطلبات المقبولة والمرفوضة، والمندوبون النشطون وغير النشطون يومًا بيوم، ومعدل التحويل من الإشعار إلى الإكمال، وحالة الطلبات، والطلبات المسلّمة مقابل المقبولة، وجدول المندوبين" loading="lazy" decoding="async"></picture></div>
+        <a class="card proj proj--shot proj--link" href="project-riders-performance.html">
+          <div class="shot"><picture><source type="image/webp" srcset="assets/projects/riders-performance-1-600.webp 600w, assets/projects/riders-performance-1-1200.webp 1200w" sizes="(min-width:760px) 45vw, 92vw"><img src="assets/projects/riders-performance-1.jpg" width="1200" height="677" alt="لوحة أداء والتزام مندوبي التوصيل: نسبة القبول وساعات العمل وزمن التوصيل والطلبات المقبولة والمرفوضة، ومعدل التحويل وحالة الطلبات، ومخالفات الالتزام بحسب النوع والتاريخ" loading="lazy" decoding="async"></picture></div>
           <div class="pbody">
-            <h3>لوحة التزام مندوبي التوصيل على Power BI</h3>
-            <p>لوحة على <bdi>Power BI</bdi> لمتابعة التزام مندوبي توصيل: نسبة القبول وساعات العمل وزمن التوصيل، والطلبات المقبولة والمكتملة والمرفوضة، ومعدل التحويل من الإشعار إلى الإكمال، ومخالفات الالتزام بحسب نوعها وتاريخها.</p>
-            <div class="chips"><span class="tag">Power BI</span><span class="tag tag--sector">العمليات</span></div>
+            <h3>أداء والتزام مندوبي التوصيل</h3>
+            <p>تطوير لوحة لتحليل أداء المندوبين ومؤشرات الالتزام، وتحديد الجوانب التي تحتاج إلى تحسين.</p>
+            <div class="chips"><span class="tag">Power BI</span></div>
             <span class="more">تفاصيل المشروع <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
           </div>
         </a>
-        <a class="card proj proj--shot proj--link" href="project-training-impact-dashboard.html">
-          <div class="shot"><picture><source type="image/webp" srcset="assets/projects/training-impact-dashboard-600.webp 600w, assets/projects/training-impact-dashboard-1200.webp 1200w" sizes="(min-width:760px) 45vw, 92vw"><img src="assets/projects/training-impact-dashboard.jpg" width="1200" height="836" alt="لوحة متابعة أثر التدريب: المستهدفون والدرجات قبل التدريب وبعده ونسبة التحسن، وترتيب المجموعات" loading="lazy" decoding="async"></picture></div>
+        <a class="card proj proj--shot proj--link" href="project-training-impact.html">
+          <div class="shot"><picture><source type="image/webp" srcset="assets/projects/training-impact-600.webp 600w, assets/projects/training-impact-1200.webp 1200w" sizes="(min-width:760px) 45vw, 92vw"><img src="assets/projects/training-impact.jpg" width="1200" height="836" alt="لوحة أثر تدريب الموظفين: عدد المستهدفين والدرجات قبل التدريب وبعده ونسبة التحسن، وترتيب المجموعات" loading="lazy" decoding="async"></picture></div>
           <div class="pbody">
-            <h3>لوحة متابعة أثر التدريب على أداء الموظفين</h3>
-            <p>مبادرة تدريب شملت 274 موظفًا في ثماني مجموعات، ولوحة واحدة تجمع درجاتهم قبل التدريب وبعده وتقيس نسبة التحسن لكل مجموعة.</p>
-            <div class="chips"><span class="tag">Excel</span><span class="tag tag--sector">الموارد البشرية</span></div>
+            <h3>أثر تدريب الموظفين</h3>
+            <p>إنشاء لوحة تقارن أداء 274 موظفًا في 8 مجموعات قبل التدريب وبعده لتقييم نتائجه.</p>
+            <div class="chips"><span class="tag">Excel</span></div>
             <span class="more">تفاصيل المشروع <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
           </div>
         </a>
@@ -351,12 +389,32 @@ html[data-theme="dark"] .blob{opacity:.34}
     </section>
 
     <section class="section" id="experience">
-      <h2>الخبرات والتعليم</h2>
-      <ul class="card exp">
-        <li>محلل بيانات، عمل حر: <span class="ph">[تاريخ البداية]</span></li>
-        <li><span class="ph">[الخبرات الأخرى بتواريخها]</span></li>
-        <li>تقديم دورات أونلاين في البيانات و<bdi>Excel</bdi></li>
-        <li>ليسانس حقوق</li>
+      <h2>الخبرات</h2>
+      <ul class="card roles">
+        <li><span class="r-role">Freelance Data Analyst</span><span class="r-when">May 2023 – Present</span><span class="r-org">Khamsat</span></li>
+        <li><span class="r-role">Data Analyst &amp; Data Support Specialist</span><span class="r-when">Jul 2023 – Jan 2025</span><span class="r-org">Lavndry</span></li>
+        <li><span class="r-role">Data Analyst</span><span class="r-when">Jun 2024 – Jul 2024</span><span class="r-org">AYEN</span></li>
+        <li><span class="r-role">Planning Administrator</span><span class="r-when">Oct 2019 – Jun 2023</span><span class="r-org">El Haggar Misr</span></li>
+        <li><span class="r-role">Technical Support Agent</span><span class="r-when">Dec 2018 – Oct 2019</span><span class="r-org">Xceed</span></li>
+      </ul>
+      <div class="note card" style="margin-top:16px">
+        <h3>تدريب Excel</h3>
+        <p>تقديم تدريب عملي يغطي الأساسيات والتعامل مع البيانات والمعادلات وبناء لوحات المعلومات التفاعلية.</p>
+      </div>
+      <div class="note card" style="margin-top:16px">
+        <h3>التعليم</h3>
+        <p>ليسانس حقوق، جامعة حلوان، 2011–2016</p>
+      </div>
+    </section>
+
+    <section class="section" id="certs">
+      <h2>الشهادات</h2>
+      <ul class="card certs">
+        <li><span class="c-name">McKinsey Forward Program</span><span class="c-meta">McKinsey &amp; Company · Dec 2022</span></li>
+        <li><span class="c-name">Data Visualization and Dashboards with Excel and Cognos</span><span class="c-meta">IBM (Coursera) · Aug 2022</span></li>
+        <li><span class="c-name">Excel Basics for Data Analysis</span><span class="c-meta">IBM (Coursera) · Aug 2022</span></li>
+        <li><span class="c-name">Business English: Networking</span><span class="c-meta">University of Washington (Coursera) · Aug 2022</span></li>
+        <li><span class="c-name">Data Challenger Track Nanodegree</span><span class="c-meta">Udacity · Jun 2022</span></li>
       </ul>
     </section>
 
@@ -391,7 +449,7 @@ html[data-theme="dark"] .blob{opacity:.34}
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <h1>Islam Khattab</h1>
-        <p class="role">Data Analyst &amp; Business Intelligence Consultant, Cairo (working remotely)</p>
+        <p class="role">Data Analyst | Business Intelligence Specialist · Giza, Egypt · Available remotely</p>
         <div class="actions">
           <a class="btn btn-primary" href="https://islamkhattab1.github.io/Portfolio/assets/cv/Islam-Khattab-CV.pdf" target="_blank" rel="noopener">CV<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
           <a class="btn btn-ghost" href="#en-contact">Get in touch</a>
@@ -410,73 +468,73 @@ html[data-theme="dark"] .blob{opacity:.34}
 
     <section class="section" id="en-about">
       <h2>About</h2>
-      <p class="lead">I turn scattered company data into reports and dashboards that support decisions. I work with companies and business owners using <bdi>Excel</bdi>, <bdi>Power BI</bdi> and <bdi>Looker Studio</bdi>, and I hand over files the team can update itself.</p>
+      <p class="lead">Working in data analytics since September 2022. I turn business data into interactive reports and dashboards that support decisions.</p>
     </section>
 
     <section class="section" id="en-numbers">
       <h2>Numbers</h2>
       <div class="stats">
-        <div class="stat"><span class="num">341</span><span class="lab">projects</span></div>
-        <div class="stat"><span class="num">156</span><span class="lab">clients</span></div>
-        <div class="stat"><span class="num">12</span><span class="lab">countries</span></div>
-        <div class="stat"><span class="pre">rating</span><span class="num">5.0</span><span class="lab">from 65 reviews</span></div>
+        <div class="stat"><span class="num">330+</span><span class="lab">Projects</span></div>
+        <div class="stat"><span class="num">150+</span><span class="lab">Clients</span></div>
+        <div class="stat"><span class="pre">rating</span><span class="num">5.0</span><span class="lab">out of 5</span></div>
+        <div class="stat"><span class="num">12</span><span class="lab">Countries</span></div>
       </div>
     </section>
 
     <section class="section" id="en-skills">
       <h2>Skills</h2>
-      <div class="card skills">
+      <div class="card skills skills--block">
         <div class="skill">
-          <h3>Reports and dashboards</h3>
-          <p class="tools-line"><span><bdi>Excel</bdi><span class="cm">,</span></span><span><bdi>Power BI</bdi><span class="cm">,</span></span><bdi>Looker Studio</bdi></p>
+          <h3>Tools</h3>
+          <p class="tools-line">Microsoft Excel <span class="cm">·</span> Power BI <span class="cm">·</span> Power Query <span class="cm">·</span> Power Pivot <span class="cm">·</span> DAX <span class="cm">·</span> Looker Studio <span class="cm">·</span> Google Sheets <span class="cm">·</span> Google Forms <span class="cm">·</span> SQL (Basic)</p>
         </div>
         <div class="skill">
-          <h3>Data preparation</h3>
-          <p class="tools-line"><span><bdi>Power Query</bdi><span class="cm">,</span></span><bdi>PivotTables</bdi></p>
+          <h3>Analytics &amp; BI</h3>
+          <p class="tools-line">Data Cleaning <span class="cm">·</span> Data Extraction <span class="cm">·</span> Data Consolidation <span class="cm">·</span> Data Visualization <span class="cm">·</span> KPI Development <span class="cm">·</span> Performance Measurement <span class="cm">·</span> Business Analysis <span class="cm">·</span> Sales Reporting <span class="cm">·</span> Operational Reporting <span class="cm">·</span> Reporting Automation <span class="cm">·</span> Interactive Dashboards</p>
         </div>
         <div class="skill">
-          <h3>Data management</h3>
-          <p class="tools-line"><span><bdi>Master Data Management</bdi><span class="cm">,</span></span><bdi>Catalog Management</bdi></p>
+          <h3>Data Management</h3>
+          <p class="tools-line">Master Data Management <span class="cm">·</span> Catalog Management</p>
         </div>
       </div>
     </section>
 
     <section class="section" id="en-projects">
-      <h2>Selected projects</h2>
+      <h2>Projects</h2>
       <div class="projects">
-        <a class="card proj proj--shot proj--link" href="project-yamam-sales-dashboard.html">
-          <div class="shot"><picture><source type="image/webp" srcset="assets/projects/yamam-sales-dashboard-600.webp 600w, assets/projects/yamam-sales-dashboard-1200.webp 1200w" sizes="(min-width:760px) 45vw, 92vw"><img src="assets/projects/yamam-sales-dashboard.jpg" width="1200" height="651" alt="The chain sales dashboard: profit, revenue, expenses and stores, with profit by region and by month" loading="lazy" decoding="async"></picture></div>
+        <a class="card proj proj--shot proj--link" href="project-coffee-chain-sales.html">
+          <div class="shot"><picture><source type="image/webp" srcset="assets/projects/coffee-chain-sales-600.webp 600w, assets/projects/coffee-chain-sales-1200.webp 1200w" sizes="(min-width:760px) 45vw, 92vw"><img src="assets/projects/coffee-chain-sales.jpg" width="1200" height="651" alt="Coffee chain sales dashboard: total profit, revenue, expenses and store count, profit by region and by month, plus stock, expiry, maintenance requests, periodic visits and payment systems" loading="lazy" decoding="async"></picture></div>
           <div class="pbody">
-            <h3>Sales dashboard for a coffee-shop chain</h3>
-            <p>Fifty stores across Saudi Arabia, and one dashboard that brings revenue, expenses and profit together by region, alongside stock, expiry, maintenance requests and periodic visits.</p>
-            <div class="chips"><span class="tag">Excel</span><span class="tag tag--sector">Sales</span></div>
+            <h3>Coffee Chain Sales Dashboard</h3>
+            <p>Developed an interactive Excel dashboard analyzing sales performance across 50 branches, to monitor revenue, compare performance, and identify patterns.</p>
+            <div class="chips"><span class="tag">Excel</span></div>
             <span class="more">Project details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
           </div>
         </a>
-        <a class="card proj proj--shot proj--link" href="project-looker-virtual-consultations.html">
-          <div class="shot"><picture><source type="image/webp" srcset="assets/projects/looker-virtual-consultations-600.webp 600w, assets/projects/looker-virtual-consultations-1200.webp 1200w" sizes="(min-width:760px) 45vw, 92vw"><img src="assets/projects/looker-virtual-consultations.jpg" width="1200" height="1386" alt="The dashboard: consultants, doctors, centres and hours granted, the case mix by diagnosis and specialty, cases by nationality, age and gender and type of intervention, and the centres and sectors with the most demand" loading="lazy" decoding="async"></picture></div>
+        <a class="card proj proj--shot proj--link" href="project-virtual-consultations.html">
+          <div class="shot"><picture><source type="image/webp" srcset="assets/projects/virtual-consultations-600.webp 600w, assets/projects/virtual-consultations-1200.webp 1200w" sizes="(min-width:760px) 45vw, 92vw"><img src="assets/projects/virtual-consultations.jpg" width="1200" height="1386" alt="Virtual medical consultation dashboard: consultants, doctors, centres and hours granted, cases by diagnosis, specialty, nationality, age, gender and intervention type, and the centres and sectors with the most demand" loading="lazy" decoding="async"></picture></div>
           <div class="pbody">
-            <h3>Virtual specialist consultations dashboard in Looker Studio</h3>
-            <p>A Looker Studio dashboard for a virtual specialist-consultation service at a health cluster: consultants, doctors served, centres and hours granted, the case mix by diagnosis and specialty, cases by nationality, age group and gender, and the centres and sectors with the most demand.</p>
-            <div class="chips"><span class="tag">Looker Studio</span><span class="tag tag--sector">Health</span></div>
+            <h3>Virtual Medical Consultation Analytics</h3>
+            <p>Designed a Looker Studio dashboard turning consultation data into interactive reports to monitor activity and understand operational trends.</p>
+            <div class="chips"><span class="tag">Looker Studio</span></div>
             <span class="more">Project details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
           </div>
         </a>
-        <a class="card proj proj--shot proj--link" href="project-powerbi-ajwal-compliance.html">
-          <div class="shot"><picture><source type="image/webp" srcset="assets/projects/powerbi-ajwal-1-600.webp 600w, assets/projects/powerbi-ajwal-1-1200.webp 1200w" sizes="(min-width:760px) 45vw, 92vw"><img src="assets/projects/powerbi-ajwal-1.jpg" width="1200" height="677" alt="Page one: the acceptance rate, working hours and delivery time, accepted and declined orders, active against inactive riders day by day, the conversion from notified to completed, the order status mix, notified against accepted, and the rider table" loading="lazy" decoding="async"></picture></div>
+        <a class="card proj proj--shot proj--link" href="project-riders-performance.html">
+          <div class="shot"><picture><source type="image/webp" srcset="assets/projects/riders-performance-1-600.webp 600w, assets/projects/riders-performance-1-1200.webp 1200w" sizes="(min-width:760px) 45vw, 92vw"><img src="assets/projects/riders-performance-1.jpg" width="1200" height="677" alt="Delivery riders performance and compliance dashboard: acceptance rate, working hours, delivery time, accepted and declined orders, conversion rate and order status, and compliance cases by type and date" loading="lazy" decoding="async"></picture></div>
           <div class="pbody">
-            <h3>Rider compliance dashboard in Power BI</h3>
-            <p>A Power BI dashboard for rider compliance: acceptance rate, working hours and delivery time, accepted, completed and declined orders, the conversion from notified to completed, and compliance cases by type and date.</p>
-            <div class="chips"><span class="tag">Power BI</span><span class="tag tag--sector">Operations</span></div>
+            <h3>Delivery Riders Performance & Compliance</h3>
+            <p>Developed a Power BI dashboard analyzing riders' performance and compliance indicators and highlighting areas for improvement.</p>
+            <div class="chips"><span class="tag">Power BI</span></div>
             <span class="more">Project details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
           </div>
         </a>
-        <a class="card proj proj--shot proj--link" href="project-training-impact-dashboard.html">
-          <div class="shot"><picture><source type="image/webp" srcset="assets/projects/training-impact-dashboard-600.webp 600w, assets/projects/training-impact-dashboard-1200.webp 1200w" sizes="(min-width:760px) 45vw, 92vw"><img src="assets/projects/training-impact-dashboard.jpg" width="1200" height="836" alt="Training impact dashboard: targets, scores before and after training, the improvement and each group ranked" loading="lazy" decoding="async"></picture></div>
+        <a class="card proj proj--shot proj--link" href="project-training-impact.html">
+          <div class="shot"><picture><source type="image/webp" srcset="assets/projects/training-impact-600.webp 600w, assets/projects/training-impact-1200.webp 1200w" sizes="(min-width:760px) 45vw, 92vw"><img src="assets/projects/training-impact.jpg" width="1200" height="836" alt="Employee training impact dashboard: participants, scores before and after training, improvement rate and each group ranked" loading="lazy" decoding="async"></picture></div>
           <div class="pbody">
-            <h3>Employee performance dashboard for a training initiative</h3>
-            <p>A training initiative covering 274 employees in eight groups, and one dashboard that brings their scores before and after training together and measures how much each group improved.</p>
-            <div class="chips"><span class="tag">Excel</span><span class="tag tag--sector">Human resources</span></div>
+            <h3>Employee Training Impact Analysis</h3>
+            <p>Built an Excel dashboard comparing the performance of 274 employees across 8 groups before and after training.</p>
+            <div class="chips"><span class="tag">Excel</span></div>
             <span class="more">Project details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
           </div>
         </a>
@@ -484,12 +542,32 @@ html[data-theme="dark"] .blob{opacity:.34}
     </section>
 
     <section class="section" id="en-experience">
-      <h2>Experience and education</h2>
-      <ul class="card exp">
-        <li>Data analyst, freelance: <span class="ph">[Start date]</span></li>
-        <li><span class="ph">[Other experience with dates]</span></li>
-        <li>Delivering online courses in data and <bdi>Excel</bdi></li>
-        <li>LLB (Bachelor of Law)</li>
+      <h2>Experience</h2>
+      <ul class="card roles">
+        <li><span class="r-role">Freelance Data Analyst</span><span class="r-when">May 2023 – Present</span><span class="r-org">Khamsat</span></li>
+        <li><span class="r-role">Data Analyst &amp; Data Support Specialist</span><span class="r-when">Jul 2023 – Jan 2025</span><span class="r-org">Lavndry</span></li>
+        <li><span class="r-role">Data Analyst</span><span class="r-when">Jun 2024 – Jul 2024</span><span class="r-org">AYEN</span></li>
+        <li><span class="r-role">Planning Administrator</span><span class="r-when">Oct 2019 – Jun 2023</span><span class="r-org">El Haggar Misr</span></li>
+        <li><span class="r-role">Technical Support Agent</span><span class="r-when">Dec 2018 – Oct 2019</span><span class="r-org">Xceed</span></li>
+      </ul>
+      <div class="note card" style="margin-top:16px">
+        <h3>Excel Training</h3>
+        <p>Delivered practical Excel training covering foundational concepts, data handling, formulas, and the development of interactive dashboards.</p>
+      </div>
+      <div class="note card" style="margin-top:16px">
+        <h3>Education</h3>
+        <p>Bachelor of Laws (LLB), Helwan University, 2011–2016</p>
+      </div>
+    </section>
+
+    <section class="section" id="en-certs">
+      <h2>Certifications</h2>
+      <ul class="card certs">
+        <li><span class="c-name">McKinsey Forward Program</span><span class="c-meta">McKinsey &amp; Company · Dec 2022</span></li>
+        <li><span class="c-name">Data Visualization and Dashboards with Excel and Cognos</span><span class="c-meta">IBM (Coursera) · Aug 2022</span></li>
+        <li><span class="c-name">Excel Basics for Data Analysis</span><span class="c-meta">IBM (Coursera) · Aug 2022</span></li>
+        <li><span class="c-name">Business English: Networking</span><span class="c-meta">University of Washington (Coursera) · Aug 2022</span></li>
+        <li><span class="c-name">Data Challenger Track Nanodegree</span><span class="c-meta">Udacity · Jun 2022</span></li>
       </ul>
     </section>
 
