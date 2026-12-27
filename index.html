@@ -142,11 +142,8 @@ html[data-theme="dark"] .blob{opacity:.34}
 .ph{font-size:.8rem;font-weight:600;color:var(--muted);background:var(--bg-soft);border:1px dashed color-mix(in srgb,var(--brand) 28%,var(--line));border-radius:7px;padding:1px 9px;white-space:nowrap}
 .chip-sep{color:color-mix(in srgb,var(--muted) 55%,transparent);font-size:.8rem}
 .tag{font-size:.76rem;font-weight:700;color:var(--brand-ink);background:color-mix(in srgb,var(--brand) 12%,transparent);border:1px solid color-mix(in srgb,var(--brand) 22%,transparent);border-radius:999px;padding:2px 11px;line-height:1.6}
-.proj-sub{margin:30px 0 16px;display:flex;align-items:center;gap:12px;font-size:.86rem;font-weight:700;color:var(--muted)}
-.proj-sub::after{content:"";flex:1;height:1px;background:var(--line)}
-.projects--feat{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
-@media (min-width:760px){.projects--feat{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
-@media (min-width:1080px){.projects--feat{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:760px){}
+@media (min-width:1080px){}
 .proj--shot{padding:0;overflow:hidden;display:flex;flex-direction:column}
 .proj--shot .shot{background:var(--bg-soft);border-bottom:1px solid var(--line);line-height:0;aspect-ratio:16/9;overflow:hidden}
 .proj--shot .shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
@@ -154,6 +151,16 @@ html[data-theme="dark"] .blob{opacity:.34}
 .proj--shot h3{font-size:.99rem}
 .proj--shot p{font-size:.92rem}
 .proj--shot .chips{margin-top:auto}
+
+
+.proj--link{padding:0;overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit}
+.proj--link .pbody{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.proj--link .more{margin-top:14px;display:inline-flex;align-items:center;gap:7px;font-size:.86rem;font-weight:700;color:var(--brand-ink)}
+.proj--link .more svg{width:15px;height:15px;transition:transform .3s var(--ease)}
+.proj--link:hover .more svg{transform:translateX(4px)}
+[dir="rtl"] .proj--link:hover .more svg{transform:translateX(-4px)}
+.tag--sector{color:var(--muted);background:var(--bg-soft);border-color:var(--line)}
+.proj--shot .shot{aspect-ratio:16/10}
 
 /* experience */
 .exp{overflow:hidden}
@@ -304,59 +311,42 @@ html[data-theme="dark"] .blob{opacity:.34}
     <section class="section" id="projects">
       <h2>مشاريع مختارة</h2>
       <div class="projects">
-
-        <article class="card proj">
-          <h3>1. مبيعات سلسلة مقاهٍ (<bdi>Excel</bdi>)</h3>
-          <p>خمسون فرعًا في السعودية، ولوحة تجمع الإيراد والمصروف والربح على المناطق، مع المخزون والصلاحية وطلبات الصيانة والزيارات.</p>
-          <div class="chips"><span class="ph">[المشكلة]</span><span class="chip-sep">·</span><span class="ph">[دوري]</span><span class="chip-sep">·</span><span class="ph">[النتيجة]</span></div>
-        </article>
-
-        <article class="card proj">
-          <h3>2. الاستشارات التخصصية الافتراضية (<bdi>Looker Studio</bdi>، صحة)</h3>
-          <p>لوحة لتجمع صحي تعرض الاستشاريين والأطباء والمراكز، وتصنف الحالات بالتشخيص والتخصص.</p>
-          <div class="chips"><span class="ph">[المشكلة]</span><span class="chip-sep">·</span><span class="ph">[دوري]</span><span class="chip-sep">·</span><span class="ph">[النتيجة]</span></div>
-        </article>
-
-        <article class="card proj">
-          <h3>3. التزام مندوبي التوصيل (<bdi>Power BI</bdi>)</h3>
-          <p>متابعة نسبة القبول وساعات العمل وزمن التوصيل ومخالفات الالتزام.</p>
-          <div class="chips"><span class="ph">[المشكلة]</span><span class="chip-sep">·</span><span class="ph">[دوري]</span><span class="chip-sep">·</span><span class="ph">[النتيجة]</span></div>
-        </article>
-
-        <article class="card proj">
-          <h3>4. أثر التدريب (<bdi>Excel</bdi>، موارد بشرية)</h3>
-          <p>274 موظفًا في ثماني مجموعات، ومقارنة الدرجات قبل التدريب وبعده ونسبة التحسن.</p>
-          <div class="chips"><span class="ph">[المشكلة]</span><span class="chip-sep">·</span><span class="ph">[دوري]</span><span class="chip-sep">·</span><span class="ph">[النتيجة]</span></div>
-        </article>
-
-      </div>
-
-      <p class="proj-sub">أعمال أخرى</p>
-      <div class="projects projects--feat">
-      <article class="card proj proj--shot">
-        <div class="shot"><picture><source type="image/webp" srcset="assets/projects/sales-performance-600.webp 600w, assets/projects/sales-performance-1200.webp 1200w" sizes="(min-width:1080px) 30vw, (min-width:760px) 46vw, 92vw"><img src="assets/projects/sales-performance.jpg" width="1200" height="615" alt="لوحة أداء المبيعات والتحليلات: الإيراد وأداء المستشارين وقنوات الإعلان" loading="lazy" decoding="async"></picture></div>
-        <div class="pbody">
-          <h3>لوحة أداء المبيعات وتحليلات الأعمال</h3>
-          <p>لوحة واحدة تجمع الإيراد وأداء الفريق وقنوات الإعلان بدل تقارير منفصلة.</p>
-          <div class="chips"><span class="tag">Excel</span></div>
-        </div>
-      </article>
-      <article class="card proj proj--shot">
-        <div class="shot"><picture><source type="image/webp" srcset="assets/projects/powerbi-financial-sales-report-600.webp 600w, assets/projects/powerbi-financial-sales-report-1200.webp 1200w" sizes="(min-width:1080px) 30vw, (min-width:760px) 46vw, 92vw"><img src="assets/projects/powerbi-financial-sales-report.jpg" width="1200" height="677" alt="تقرير مالي ومبيعات: الوحدات والمبيعات والتكلفة والربح، والخصومات، والمبيعات بحسب المنتج والقطاع، والحركة الشهرية" loading="lazy" decoding="async"></picture></div>
-        <div class="pbody">
-          <h3>تقرير مالي ومبيعات على <bdi>Power BI</bdi></h3>
-          <p>تقرير مالي على <bdi>Power BI</bdi> يجمع المبيعات والتكلفة والربح في شاشة واحدة، مع المنتجات والقطاعات والخصومات وحركة الشهر.</p>
-          <div class="chips"><span class="tag">Power BI</span></div>
-        </div>
-      </article>
-      <article class="card proj proj--shot">
-        <div class="shot"><picture><source type="image/webp" srcset="assets/projects/laundry-sales-report-600.webp 600w, assets/projects/laundry-sales-report-1200.webp 1200w" sizes="(min-width:1080px) 30vw, (min-width:760px) 46vw, 92vw"><img src="assets/projects/laundry-sales-report.jpg" width="1200" height="751" alt="تقرير مبيعات خدمة غسيل: الطلبات والإيراد والكمية لكل خدمة، وتوزيع الطلبات على الأيام والشهور والسنوات" loading="lazy" decoding="async"></picture></div>
-        <div class="pbody">
-          <h3>تقرير مبيعات خدمة غسيل</h3>
-          <p>تقرير على <bdi>Looker Studio</bdi> يقرأ مبيعات خدمة غسيل: الطلبات والإيراد والكمية لكل خدمة، وتوزيع الطلبات على الأيام والشهور والسنوات.</p>
-          <div class="chips"><span class="tag">Looker Studio</span></div>
-        </div>
-      </article>
+        <a class="card proj proj--shot proj--link" href="project-yamam-sales-dashboard.html">
+          <div class="shot"><picture><source type="image/webp" srcset="assets/projects/yamam-sales-dashboard-600.webp 600w, assets/projects/yamam-sales-dashboard-1200.webp 1200w" sizes="(min-width:760px) 45vw, 92vw"><img src="assets/projects/yamam-sales-dashboard.jpg" width="1200" height="651" alt="لوحة مبيعات السلسلة: الربح والإيراد والمصروف وعدد المتاجر، وتوزيع الربح على المناطق والشهور" loading="lazy" decoding="async"></picture></div>
+          <div class="pbody">
+            <h3>لوحة مبيعات سلسلة مقاهٍ</h3>
+            <p>خمسون فرعًا في السعودية، ولوحة واحدة تجمع الإيراد والمصروف والربح وتوزّعه على المناطق، مع المخزون والصلاحية وطلبات الصيانة والزيارات الدورية.</p>
+            <div class="chips"><span class="tag">Excel</span><span class="tag tag--sector">المبيعات</span></div>
+            <span class="more">تفاصيل المشروع <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+        <a class="card proj proj--shot proj--link" href="project-looker-virtual-consultations.html">
+          <div class="shot"><picture><source type="image/webp" srcset="assets/projects/looker-virtual-consultations-600.webp 600w, assets/projects/looker-virtual-consultations-1200.webp 1200w" sizes="(min-width:760px) 45vw, 92vw"><img src="assets/projects/looker-virtual-consultations.jpg" width="1200" height="1386" alt="اللوحة: عدد الاستشاريين والأطباء والمراكز والساعات الممنوحة، وتصنيف الحالات بالتشخيص والتخصص، والحالات بحسب الجنسية والعمر والجنس ونوع التدخل، وأكثر المراكز والقطاعات طلبًا" loading="lazy" decoding="async"></picture></div>
+          <div class="pbody">
+            <h3>لوحة استشارات تخصصية افتراضية على Looker Studio</h3>
+            <p>لوحة على <bdi>Looker Studio</bdi> لخدمة استشارات تخصصية افتراضية في تجمع صحي: عدد الاستشاريين والأطباء والمراكز والساعات الممنوحة، وتصنيف الحالات بالتشخيص والتخصص، وتوزيعها على الجنسية والفئة العمرية والجنس، وأكثر المراكز والقطاعات طلبًا.</p>
+            <div class="chips"><span class="tag">Looker Studio</span><span class="tag tag--sector">الصحة</span></div>
+            <span class="more">تفاصيل المشروع <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+        <a class="card proj proj--shot proj--link" href="project-powerbi-ajwal-compliance.html">
+          <div class="shot"><picture><source type="image/webp" srcset="assets/projects/powerbi-ajwal-1-600.webp 600w, assets/projects/powerbi-ajwal-1-1200.webp 1200w" sizes="(min-width:760px) 45vw, 92vw"><img src="assets/projects/powerbi-ajwal-1.jpg" width="1200" height="677" alt="الصفحة الأولى: نسبة القبول وساعات العمل وزمن التوصيل والطلبات المقبولة والمرفوضة، والمندوبون النشطون وغير النشطون يومًا بيوم، ومعدل التحويل من الإشعار إلى الإكمال، وحالة الطلبات، والطلبات المسلّمة مقابل المقبولة، وجدول المندوبين" loading="lazy" decoding="async"></picture></div>
+          <div class="pbody">
+            <h3>لوحة التزام مندوبي التوصيل على Power BI</h3>
+            <p>لوحة على <bdi>Power BI</bdi> لمتابعة التزام مندوبي توصيل: نسبة القبول وساعات العمل وزمن التوصيل، والطلبات المقبولة والمكتملة والمرفوضة، ومعدل التحويل من الإشعار إلى الإكمال، ومخالفات الالتزام بحسب نوعها وتاريخها.</p>
+            <div class="chips"><span class="tag">Power BI</span><span class="tag tag--sector">العمليات</span></div>
+            <span class="more">تفاصيل المشروع <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+        <a class="card proj proj--shot proj--link" href="project-training-impact-dashboard.html">
+          <div class="shot"><picture><source type="image/webp" srcset="assets/projects/training-impact-dashboard-600.webp 600w, assets/projects/training-impact-dashboard-1200.webp 1200w" sizes="(min-width:760px) 45vw, 92vw"><img src="assets/projects/training-impact-dashboard.jpg" width="1200" height="836" alt="لوحة متابعة أثر التدريب: المستهدفون والدرجات قبل التدريب وبعده ونسبة التحسن، وترتيب المجموعات" loading="lazy" decoding="async"></picture></div>
+          <div class="pbody">
+            <h3>لوحة متابعة أثر التدريب على أداء الموظفين</h3>
+            <p>مبادرة تدريب شملت 274 موظفًا في ثماني مجموعات، ولوحة واحدة تجمع درجاتهم قبل التدريب وبعده وتقيس نسبة التحسن لكل مجموعة.</p>
+            <div class="chips"><span class="tag">Excel</span><span class="tag tag--sector">الموارد البشرية</span></div>
+            <span class="more">تفاصيل المشروع <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
       </div>
     </section>
 
@@ -454,59 +444,42 @@ html[data-theme="dark"] .blob{opacity:.34}
     <section class="section" id="en-projects">
       <h2>Selected projects</h2>
       <div class="projects">
-
-        <article class="card proj">
-          <h3>1. Cafe chain sales (<bdi>Excel</bdi>)</h3>
-          <p>Fifty branches in Saudi Arabia, and one dashboard that brings revenue, expense and profit together by region, with inventory, expiry, maintenance requests and visits.</p>
-          <div class="chips"><span class="ph">[Problem]</span><span class="chip-sep">·</span><span class="ph">[My role]</span><span class="chip-sep">·</span><span class="ph">[Result]</span></div>
-        </article>
-
-        <article class="card proj">
-          <h3>2. Virtual specialist consultations (<bdi>Looker Studio</bdi>, health)</h3>
-          <p>A dashboard for a health cluster showing consultants, doctors and centres, and classifying cases by diagnosis and specialty.</p>
-          <div class="chips"><span class="ph">[Problem]</span><span class="chip-sep">·</span><span class="ph">[My role]</span><span class="chip-sep">·</span><span class="ph">[Result]</span></div>
-        </article>
-
-        <article class="card proj">
-          <h3>3. Delivery rider compliance (<bdi>Power BI</bdi>)</h3>
-          <p>Tracking acceptance rate, working hours, delivery time and compliance violations.</p>
-          <div class="chips"><span class="ph">[Problem]</span><span class="chip-sep">·</span><span class="ph">[My role]</span><span class="chip-sep">·</span><span class="ph">[Result]</span></div>
-        </article>
-
-        <article class="card proj">
-          <h3>4. Training impact (<bdi>Excel</bdi>, HR)</h3>
-          <p>274 employees in eight groups, comparing their scores before and after the training and the improvement rate.</p>
-          <div class="chips"><span class="ph">[Problem]</span><span class="chip-sep">·</span><span class="ph">[My role]</span><span class="chip-sep">·</span><span class="ph">[Result]</span></div>
-        </article>
-
-      </div>
-
-      <p class="proj-sub">More work</p>
-      <div class="projects projects--feat">
-      <article class="card proj proj--shot">
-        <div class="shot"><picture><source type="image/webp" srcset="assets/projects/sales-performance-600.webp 600w, assets/projects/sales-performance-1200.webp 1200w" sizes="(min-width:1080px) 30vw, (min-width:760px) 46vw, 92vw"><img src="assets/projects/sales-performance.jpg" width="1200" height="615" alt="Sales performance and analytics dashboard with revenue and consultant rankings" loading="lazy" decoding="async"></picture></div>
-        <div class="pbody">
-          <h3>Sales performance and business analytics dashboard</h3>
-          <p>One dashboard for revenue, team performance and ad channels instead of separate reports.</p>
-          <div class="chips"><span class="tag">Excel</span></div>
-        </div>
-      </article>
-      <article class="card proj proj--shot">
-        <div class="shot"><picture><source type="image/webp" srcset="assets/projects/powerbi-financial-sales-report-600.webp 600w, assets/projects/powerbi-financial-sales-report-1200.webp 1200w" sizes="(min-width:1080px) 30vw, (min-width:760px) 46vw, 92vw"><img src="assets/projects/powerbi-financial-sales-report.jpg" width="1200" height="677" alt="The financial and sales report: units, sales, cost and profit, discounts, sales by product and segment, and the monthly movement" loading="lazy" decoding="async"></picture></div>
-        <div class="pbody">
-          <h3>Financial and sales report in <bdi>Power BI</bdi></h3>
-          <p>A financial report in <bdi>Power BI</bdi> that brings sales, cost and profit onto one screen, alongside products, segments, discounts and how the month moved.</p>
-          <div class="chips"><span class="tag">Power BI</span></div>
-        </div>
-      </article>
-      <article class="card proj proj--shot">
-        <div class="shot"><picture><source type="image/webp" srcset="assets/projects/laundry-sales-report-600.webp 600w, assets/projects/laundry-sales-report-1200.webp 1200w" sizes="(min-width:1080px) 30vw, (min-width:760px) 46vw, 92vw"><img src="assets/projects/laundry-sales-report.jpg" width="1200" height="751" alt="A laundry service's sales report: requests, revenue and quantity for each service, and how requests fall across days, months and years" loading="lazy" decoding="async"></picture></div>
-        <div class="pbody">
-          <h3>Sales report for a laundry service</h3>
-          <p>A <bdi>Looker Studio</bdi> report that reads a laundry service's sales: requests, revenue and quantity for each service, and how requests fall across days, months and years.</p>
-          <div class="chips"><span class="tag">Looker Studio</span></div>
-        </div>
-      </article>
+        <a class="card proj proj--shot proj--link" href="project-yamam-sales-dashboard.html">
+          <div class="shot"><picture><source type="image/webp" srcset="assets/projects/yamam-sales-dashboard-600.webp 600w, assets/projects/yamam-sales-dashboard-1200.webp 1200w" sizes="(min-width:760px) 45vw, 92vw"><img src="assets/projects/yamam-sales-dashboard.jpg" width="1200" height="651" alt="The chain sales dashboard: profit, revenue, expenses and stores, with profit by region and by month" loading="lazy" decoding="async"></picture></div>
+          <div class="pbody">
+            <h3>Sales dashboard for a coffee-shop chain</h3>
+            <p>Fifty stores across Saudi Arabia, and one dashboard that brings revenue, expenses and profit together by region, alongside stock, expiry, maintenance requests and periodic visits.</p>
+            <div class="chips"><span class="tag">Excel</span><span class="tag tag--sector">Sales</span></div>
+            <span class="more">Project details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+        <a class="card proj proj--shot proj--link" href="project-looker-virtual-consultations.html">
+          <div class="shot"><picture><source type="image/webp" srcset="assets/projects/looker-virtual-consultations-600.webp 600w, assets/projects/looker-virtual-consultations-1200.webp 1200w" sizes="(min-width:760px) 45vw, 92vw"><img src="assets/projects/looker-virtual-consultations.jpg" width="1200" height="1386" alt="The dashboard: consultants, doctors, centres and hours granted, the case mix by diagnosis and specialty, cases by nationality, age and gender and type of intervention, and the centres and sectors with the most demand" loading="lazy" decoding="async"></picture></div>
+          <div class="pbody">
+            <h3>Virtual specialist consultations dashboard in Looker Studio</h3>
+            <p>A Looker Studio dashboard for a virtual specialist-consultation service at a health cluster: consultants, doctors served, centres and hours granted, the case mix by diagnosis and specialty, cases by nationality, age group and gender, and the centres and sectors with the most demand.</p>
+            <div class="chips"><span class="tag">Looker Studio</span><span class="tag tag--sector">Health</span></div>
+            <span class="more">Project details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+        <a class="card proj proj--shot proj--link" href="project-powerbi-ajwal-compliance.html">
+          <div class="shot"><picture><source type="image/webp" srcset="assets/projects/powerbi-ajwal-1-600.webp 600w, assets/projects/powerbi-ajwal-1-1200.webp 1200w" sizes="(min-width:760px) 45vw, 92vw"><img src="assets/projects/powerbi-ajwal-1.jpg" width="1200" height="677" alt="Page one: the acceptance rate, working hours and delivery time, accepted and declined orders, active against inactive riders day by day, the conversion from notified to completed, the order status mix, notified against accepted, and the rider table" loading="lazy" decoding="async"></picture></div>
+          <div class="pbody">
+            <h3>Rider compliance dashboard in Power BI</h3>
+            <p>A Power BI dashboard for rider compliance: acceptance rate, working hours and delivery time, accepted, completed and declined orders, the conversion from notified to completed, and compliance cases by type and date.</p>
+            <div class="chips"><span class="tag">Power BI</span><span class="tag tag--sector">Operations</span></div>
+            <span class="more">Project details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
+        <a class="card proj proj--shot proj--link" href="project-training-impact-dashboard.html">
+          <div class="shot"><picture><source type="image/webp" srcset="assets/projects/training-impact-dashboard-600.webp 600w, assets/projects/training-impact-dashboard-1200.webp 1200w" sizes="(min-width:760px) 45vw, 92vw"><img src="assets/projects/training-impact-dashboard.jpg" width="1200" height="836" alt="Training impact dashboard: targets, scores before and after training, the improvement and each group ranked" loading="lazy" decoding="async"></picture></div>
+          <div class="pbody">
+            <h3>Employee performance dashboard for a training initiative</h3>
+            <p>A training initiative covering 274 employees in eight groups, and one dashboard that brings their scores before and after training together and measures how much each group improved.</p>
+            <div class="chips"><span class="tag">Excel</span><span class="tag tag--sector">Human resources</span></div>
+            <span class="more">Project details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+          </div>
+        </a>
       </div>
     </section>
 
