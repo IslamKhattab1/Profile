@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إسلام خطاب — محلل بيانات ومستشار ذكاء أعمال</title>
+<meta name="description" content="محلل بيانات ومستشار ذكاء أعمال، القاهرة (وأعمل عن بُعد).">
+<meta name="theme-color" content="#123a5e">
+<link rel="preload" href="assets/fonts/ibm-plex-sans-arabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+:root{
+  --bg:#f5f7fa;
+  --panel:#ffffff;
+  --ink:#111c28;
+  --muted:#5a6b7d;
+  --navy:#123a5e;
+  --navy-2:#1c5285;
+  --navy-soft:#eaf0f7;
+  --line:#e0e6ee;
+  --radius:14px;
+  --wrap:980px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  font-size:16px;
+  line-height:1.9;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--navy-2);text-decoration:none}
+a:hover{text-decoration:underline}
+.lat{unicode-bidi:isolate}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:20;
+  background:rgba(245,247,250,.92);
+  backdrop-filter:saturate(140%) blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.topbar__inner{
+  display:flex;align-items:center;flex-wrap:wrap;
+  gap:6px 14px;
+  min-height:54px;
+  padding-block:7px;
+}
+.brand{
+  font-weight:700;font-size:.98rem;color:var(--ink);
+  letter-spacing:0;white-space:nowrap;
+}
+.brand:hover{text-decoration:none;color:var(--navy)}
+.nav{
+  display:flex;align-items:center;flex-wrap:wrap;justify-content:flex-end;
+  gap:2px;
+  margin-inline-start:auto;
+}
+.nav a{
+  display:inline-block;
+  padding:5px 9px;
+  font-size:.79rem;
+  color:var(--muted);
+  white-space:nowrap;
+  border-radius:999px;
+  transition:color .2s ease,background-color .2s ease;
+}
+.nav a:hover{color:var(--navy);background:var(--navy-soft);text-decoration:none}
+.nav a.is-active{color:var(--navy);background:var(--navy-soft);font-weight:600}
+
+/* ---------- hero ---------- */
+.hero{
+  position:relative;
+  padding:46px 0 34px;
+  border-bottom:1px solid var(--line);
+  background:
+    radial-gradient(720px 260px at 88% -20%, rgba(18,58,94,.10), rgba(18,58,94,0) 70%),
+    linear-gradient(180deg,#fbfcfd 0%,rgba(251,252,253,0) 100%);
+  overflow:hidden;
+}
+.hero h1{
+  margin:0 0 10px;
+  font-size:clamp(2rem,7.6vw,2.9rem);
+  line-height:1.28;
+  font-weight:700;
+  letter-spacing:0;
+  padding-inline-start:14px;
+  border-inline-start:4px solid var(--navy);
+}
+.hero__role{
+  margin:0 0 26px;
+  color:var(--muted);
+  font-size:clamp(.98rem,3.6vw,1.1rem);
+  max-width:34ch;
+}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  gap:8px;
+  padding:11px 22px;
+  border-radius:999px;
+  font-size:.95rem;font-weight:600;
+  border:1px solid transparent;
+  transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,color .18s ease;
+}
+.btn:hover{text-decoration:none;transform:translateY(-1px)}
+.btn--primary{background:var(--navy);color:#fff;box-shadow:0 6px 16px rgba(18,58,94,.18)}
+.btn--primary:hover{background:#0e3050;box-shadow:0 8px 20px rgba(18,58,94,.24)}
+.btn--ghost{background:var(--panel);color:var(--navy);border-color:var(--line)}
+.btn--ghost:hover{border-color:var(--navy);background:var(--navy-soft)}
+
+/* ---------- sections ---------- */
+section{scroll-margin-top:64px}
+.sec{padding:38px 0 6px}
+.sec + .sec{padding-top:30px}
+.sec h2{
+  margin:0 0 18px;
+  font-size:1.22rem;
+  font-weight:600;
+  color:var(--ink);
+  display:flex;align-items:center;gap:10px;
+}
+.sec h2::before{
+  content:"";width:22px;height:3px;border-radius:2px;background:var(--navy);flex:none;
+}
+.lede{
+  margin:0;
+  font-size:1.02rem;
+  color:#26333f;
+  max-width:62ch;
+}
+.card{
+  background:var(--panel);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  box-shadow:0 1px 2px rgba(17,28,40,.04);
+}
+.project{transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease}
+.project:hover{border-color:#c3d3e4;box-shadow:0 8px 22px rgba(18,58,94,.07);transform:translateY(-2px)}
+
+/* ---------- stats ---------- */
+.stats{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  overflow:hidden;
+}
+.stat{
+  padding:20px 16px;
+  text-align:center;
+  border-bottom:1px solid var(--line);
+}
+.stat:nth-child(odd){border-inline-end:1px solid var(--line)}
+.stat:nth-last-child(-n+2){border-bottom:0}
+.stat .num{
+  display:block;
+  font-size:1.85rem;
+  font-weight:700;
+  color:var(--navy);
+  line-height:1.25;
+  font-variant-numeric:tabular-nums;
+}
+.stat .pre{
+  display:block;
+  font-size:.78rem;
+  color:var(--muted);
+  letter-spacing:.02em;
+}
+.stat .lab{
+  display:block;
+  font-size:.9rem;
+  color:var(--muted);
+}
+
+/* ---------- skills ---------- */
+.skills{overflow:hidden}
+.skill{
+  padding:16px 18px;
+  border-bottom:1px solid var(--line);
+}
+.skill:last-child{border-bottom:0}
+.skill h3{
+  margin:0 0 3px;
+  font-size:.96rem;
+  font-weight:600;
+  color:var(--ink);
+}
+.tools{
+  display:flex;flex-wrap:wrap;align-items:baseline;
+  gap:0 6px;
+  margin:0;
+  color:var(--muted);
+  font-size:.95rem;
+}
+.tools .cm{color:#a4b2c1;margin-inline-start:1px}
+.lat{white-space:nowrap}
+
+/* ---------- projects ---------- */
+.projects{
+  display:grid;
+  gap:14px;
+}
+.project{
+  padding:18px;
+  display:flex;flex-direction:column;
+}
+.project h3 .n{unicode-bidi:isolate;direction:ltr;display:inline-block;margin-inline-end:2px}
+.project h3{
+  margin:0 0 8px;
+  font-size:1.03rem;
+  font-weight:600;
+  color:var(--navy);
+  line-height:1.6;
+}
+.project p{
+  margin:0;
+  color:#39485a;
+  font-size:.96rem;
+}
+.ph-row{
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px;
+  margin-top:16px;padding-top:12px;
+  border-top:1px dashed var(--line);
+}
+.ph{
+  display:inline-block;
+  font-size:.82rem;
+  line-height:1.7;
+  color:#7b8b9c;
+  background:var(--navy-soft);
+  border:1px dashed #b9c9da;
+  border-radius:7px;
+  padding:0 7px;
+  white-space:nowrap;
+}
+.ph-sep{color:#a9b6c4;font-size:.8rem}
+
+/* ---------- experience ---------- */
+.exp{
+  margin:0;padding:0;list-style:none;
+}
+.exp li{
+  position:relative;
+  padding:12px 18px 12px 0;
+  border-bottom:1px solid var(--line);
+  font-size:.98rem;
+}
+.exp li:last-child{border-bottom:0}
+.exp li::before{
+  content:"";
+  position:absolute;inset-inline-start:2px;top:22px;
+  width:6px;height:6px;border-radius:50%;
+  background:var(--navy);opacity:.75;
+}
+.exp li{padding-inline-start:18px}
+.exp .ph{vertical-align:middle}
+
+/* ---------- contact ---------- */
+.contact{overflow:hidden}
+.contact a.row{
+  display:flex;align-items:center;gap:12px;
+  padding:15px 18px;
+  border-bottom:1px solid var(--line);
+  color:var(--ink);
+  font-size:.97rem;
+  transition:background-color .18s ease;
+}
+.contact a.row:last-child{border-bottom:0}
+.contact a.row:hover{background:var(--navy-soft);text-decoration:none}
+.contact .ico{
+  width:34px;height:34px;flex:none;
+  display:inline-flex;align-items:center;justify-content:center;
+  border-radius:9px;
+  background:var(--navy-soft);
+  color:var(--navy);
+}
+.contact .ico svg{width:18px;height:18px}
+.contact .label{color:var(--muted);font-size:.86rem;min-width:56px;flex:none}
+.contact .val{
+  margin-inline-start:auto;
+  min-width:0;
+  font-weight:500;
+  text-align:left;
+  overflow-wrap:anywhere;
+}
+.contact .val.num{direction:ltr;unicode-bidi:isolate}
+
+/* ---------- footer ---------- */
+.foot{
+  margin-top:44px;
+  padding:24px 0 40px;
+  border-top:1px solid var(--line);
+  color:var(--muted);
+  font-size:.88rem;
+}
+.foot p{margin:0}
+.foot a{word-break:break-word}
+
+/* ---------- desktop ---------- */
+@media (max-width:380px){
+  .nav a{font-size:.73rem;padding:5px 6px}
+}
+@media (max-width:599px){
+  .brand{display:none}
+  .nav{margin-inline-start:0;width:100%;justify-content:center}
+  .topbar__inner{padding-block:6px;min-height:0}
+}
+@media (min-width:720px){
+  body{font-size:16.5px}
+  .wrap{padding:0 28px}
+  .hero{padding:64px 0 46px}
+  .sec{padding:46px 0 8px}
+  .stats{grid-template-columns:repeat(4,1fr)}
+  .stat{border-bottom:0}
+  .stat:nth-child(odd){border-inline-end:0}
+  .stat + .stat{border-inline-start:1px solid var(--line)}
+  .projects{grid-template-columns:1fr 1fr;gap:16px}
+  .project{padding:22px}
+  .nav a{font-size:.9rem;padding:7px 12px}
+  .skill{display:flex;align-items:baseline;justify-content:space-between;gap:18px}
+  .skill h3{margin:0}
+  .contact{max-width:640px}
+}
+@media (min-width:900px){
+  .hero h1{font-size:3rem}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn{transition:none}
+  .project:hover{transform:none}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="brand" href="#top">إسلام خطاب</a>
+    <nav class="nav" aria-label="أقسام الصفحة">
+      <a href="#about">نبذة</a>
+      <a href="#numbers">الأرقام</a>
+      <a href="#skills">المهارات</a>
+      <a href="#projects">المشاريع</a>
+      <a href="#experience">الخبرات</a>
+      <a href="#contact">التواصل</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="top">
+    <div class="wrap">
+      <h1>إسلام خطاب</h1>
+      <p class="hero__role">محلل بيانات ومستشار ذكاء أعمال، القاهرة (وأعمل عن بُعد)</p>
+      <div class="actions">
+        <a class="btn btn--primary" href="https://islamkhattab1.github.io/Portfolio/assets/cv/Islam-Khattab-CV.pdf" target="_blank" rel="noopener">ملف الـCV</a>
+        <a class="btn btn--ghost" href="#contact">تواصل معي</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+
+    <section class="sec" id="about">
+      <h2>نبذة</h2>
+      <p class="lede">أحوّل بيانات الشركات المبعثرة إلى تقارير ولوحات معلومات تساعد على القرار. أعمل مع الشركات وأصحاب الأعمال باستخدام <span class="lat">Excel</span> و<span class="lat">Power BI</span> و<span class="lat">Looker Studio</span>، وأسلّم ملفات يستطيع الفريق تحديثها بنفسه.</p>
+    </section>
+
+    <section class="sec" id="numbers">
+      <h2>الأرقام</h2>
+      <div class="card stats">
+        <div class="stat"><span class="num">341</span><span class="lab">مشروعًا</span></div>
+        <div class="stat"><span class="num">156</span><span class="lab">عميلًا</span></div>
+        <div class="stat"><span class="num">12</span><span class="lab">دولة</span></div>
+        <div class="stat"><span class="pre">تقييم</span><span class="num">5.0</span><span class="lab">من 65 تقييمًا</span></div>
+      </div>
+    </section>
+
+    <section class="sec" id="skills">
+      <h2>المهارات</h2>
+      <div class="card skills">
+        <div class="skill">
+          <h3>التقارير ولوحات المعلومات</h3>
+          <p class="tools"><span class="lat">Excel<span class="cm">،</span></span><span class="lat">Power BI<span class="cm">،</span></span><span class="lat">Looker Studio</span></p>
+        </div>
+        <div class="skill">
+          <h3>تجهيز البيانات</h3>
+          <p class="tools"><span class="lat">Power Query<span class="cm">،</span></span><span class="lat">PivotTables</span></p>
+        </div>
+        <div class="skill">
+          <h3>إدارة البيانات</h3>
+          <p class="tools"><span class="lat">Master Data Management<span class="cm">،</span></span><span class="lat">Catalog Management</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="projects">
+      <h2>مشاريع مختارة</h2>
+      <div class="projects">
+
+        <article class="card project">
+          <h3><span class="n">1.</span> مبيعات سلسلة مقاهٍ (<span class="lat">Excel</span>)</h3>
+          <p>خمسون فرعًا في السعودية، ولوحة تجمع الإيراد والمصروف والربح على المناطق، مع المخزون والصلاحية وطلبات الصيانة والزيارات.</p>
+          <div class="ph-row">
+            <span class="ph">[المشكلة]</span><span class="ph-sep">·</span>
+            <span class="ph">[دوري]</span><span class="ph-sep">·</span>
+            <span class="ph">[النتيجة]</span>
+          </div>
+        </article>
+
+        <article class="card project">
+          <h3><span class="n">2.</span> الاستشارات التخصصية الافتراضية (<span class="lat">Looker Studio</span>، صحة)</h3>
+          <p>لوحة لتجمع صحي تعرض الاستشاريين والأطباء والمراكز، وتصنف الحالات بالتشخيص والتخصص.</p>
+          <div class="ph-row">
+            <span class="ph">[المشكلة]</span><span class="ph-sep">·</span>
+            <span class="ph">[دوري]</span><span class="ph-sep">·</span>
+            <span class="ph">[النتيجة]</span>
+          </div>
+        </article>
+
+        <article class="card project">
+          <h3><span class="n">3.</span> التزام مندوبي التوصيل (<span class="lat">Power BI</span>)</h3>
+          <p>متابعة نسبة القبول وساعات العمل وزمن التوصيل ومخالفات الالتزام.</p>
+          <div class="ph-row">
+            <span class="ph">[المشكلة]</span><span class="ph-sep">·</span>
+            <span class="ph">[دوري]</span><span class="ph-sep">·</span>
+            <span class="ph">[النتيجة]</span>
+          </div>
+        </article>
+
+        <article class="card project">
+          <h3><span class="n">4.</span> أثر التدريب (<span class="lat">Excel</span>، موارد بشرية)</h3>
+          <p>274 موظفًا في ثماني مجموعات، ومقارنة الدرجات قبل التدريب وبعده ونسبة التحسن.</p>
+          <div class="ph-row">
+            <span class="ph">[المشكلة]</span><span class="ph-sep">·</span>
+            <span class="ph">[دوري]</span><span class="ph-sep">·</span>
+            <span class="ph">[النتيجة]</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="sec" id="experience">
+      <h2>الخبرات والتعليم</h2>
+      <ul class="card exp">
+        <li>محلل بيانات، عمل حر: <span class="ph">[تاريخ البداية]</span></li>
+        <li><span class="ph">[الخبرات الأخرى بتواريخها]</span></li>
+        <li>تقديم دورات أونلاين في البيانات و<span class="lat">Excel</span></li>
+        <li>ليسانس حقوق</li>
+      </ul>
+    </section>
+
+    <section class="sec" id="contact">
+      <h2>التواصل</h2>
+      <div class="card contact">
+        <a class="row" href="https://wa.me/201146349905" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2c-5.46 0-9.9 4.44-9.9 9.9 0 1.75.46 3.45 1.32 4.95L2 22l5.3-1.39c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.9-4.44 9.9-9.9S17.5 2 12.04 2zm0 18.02c-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.19-.31a8.11 8.11 0 0 1-1.24-4.26c0-4.48 3.65-8.12 8.13-8.12 4.48 0 8.12 3.64 8.12 8.12s-3.64 8.12-8.13 8.12zm4.47-6.08c-.24-.12-1.45-.71-1.67-.79-.22-.08-.39-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.52.06-.24-.12-1.03-.38-1.96-1.21-.72-.65-1.21-1.45-1.35-1.69-.14-.24-.02-.37.11-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.75-1.81-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2 0 1.18.86 2.32.98 2.48.12.16 1.69 2.58 4.1 3.62.57.25 1.02.4 1.37.51.58.18 1.1.16 1.51.1.46-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28z"/></svg></span>
+          <span class="label">واتساب</span>
+          <span class="val num">+20 114 634 9905</span>
+        </a>
+        <a class="row" href="mailto:islaamkhattab@gmail.com">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></span>
+          <span class="label">الإيميل</span>
+          <span class="val">islaamkhattab@gmail.com</span>
+        </a>
+        <a class="row" href="https://www.linkedin.com/in/islaamkhattab" target="_blank" rel="noopener">
+          <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9.5 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.4c0-1.29-.02-2.95-1.8-2.95-1.8 0-2.08 1.4-2.08 2.85V21h-4z"/></svg></span>
+          <span class="label">LinkedIn</span>
+          <span class="val lat">islaamkhattab</span>
+        </a>
+      </div>
+    </section>
+
+  </div>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>خدمات العمل الحر: <a href="https://islamkhattab1.github.io/Portfolio/" target="_blank" rel="noopener" dir="ltr">https://islamkhattab1.github.io/Portfolio/</a></p>
+    </div>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a'));
+  var map = {};
+  links.forEach(function(a){
+    var id = a.getAttribute('href').slice(1);
+    var sec = document.getElementById(id);
+    if (sec) map[id] = a;
+  });
+  if (!('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      var a = map[e.target.id];
+      if (!a) return;
+      if (e.isIntersecting) {
+        links.forEach(function(l){ l.classList.remove('is-active'); });
+        a.classList.add('is-active');
+      }
+    });
+  }, {rootMargin:'-45% 0px -50% 0px', threshold:0});
+  Object.keys(map).forEach(function(id){ io.observe(document.getElementById(id)); });
+})();
+</script>
+</body>
+</html>
