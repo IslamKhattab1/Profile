@@ -86,6 +86,12 @@ html:not([data-theme="dark"]) .i-moon{display:none}
 html[data-theme="dark"] .blob{opacity:.34}
 .hero h1{font-size:clamp(2.1rem,6.2vw,3.5rem);letter-spacing:-.025em}
 .hero .role{margin-top:12px;color:var(--muted);font-size:clamp(1rem,2.3vw,1.16rem);font-weight:500;max-width:36ch}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(18px,3vw,34px);align-items:center}
+@media (min-width:900px){.hero-grid{grid-template-columns:minmax(0,max-content) auto;justify-content:center;column-gap:clamp(36px,5vw,76px)}}
+.portrait{position:relative;flex:none;width:clamp(150px,17vw,300px);aspect-ratio:1/1;border-radius:30px;padding:6px;background:linear-gradient(155deg,color-mix(in srgb,var(--brand) 90%,transparent),color-mix(in srgb,var(--brand-2) 85%,transparent));box-shadow:0 24px 52px color-mix(in srgb,var(--brand-2) 22%,transparent),0 3px 10px rgba(7,12,22,.07);justify-self:center}
+.portrait picture{display:block;width:100%;height:100%;border-radius:24px;overflow:hidden;background:var(--surface-2)}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block;border-radius:24px}
+@media (max-width:899px){.portrait{order:-1;width:clamp(140px,40vw,180px);justify-self:start}}
 .actions{margin-top:26px;display:flex;flex-wrap:wrap;gap:12px}
 .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:13px 24px;border-radius:14px;font:inherit;font-weight:700;font-size:1rem;border:1px solid transparent;cursor:pointer;transition:transform .25s var(--ease),box-shadow .3s var(--ease),background .3s var(--ease),color .2s var(--ease)}
 .btn svg{width:18px;height:18px;transition:transform .3s var(--ease)}
@@ -136,6 +142,18 @@ html[data-theme="dark"] .blob{opacity:.34}
 .ph{font-size:.8rem;font-weight:600;color:var(--muted);background:var(--bg-soft);border:1px dashed color-mix(in srgb,var(--brand) 28%,var(--line));border-radius:7px;padding:1px 9px;white-space:nowrap}
 .chip-sep{color:color-mix(in srgb,var(--muted) 55%,transparent);font-size:.8rem}
 .tag{font-size:.76rem;font-weight:700;color:var(--brand-ink);background:color-mix(in srgb,var(--brand) 12%,transparent);border:1px solid color-mix(in srgb,var(--brand) 22%,transparent);border-radius:999px;padding:2px 11px;line-height:1.6}
+.proj-sub{margin:30px 0 16px;display:flex;align-items:center;gap:12px;font-size:.86rem;font-weight:700;color:var(--muted)}
+.proj-sub::after{content:"";flex:1;height:1px;background:var(--line)}
+.projects--feat{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:760px){.projects--feat{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
+@media (min-width:1080px){.projects--feat{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.proj--shot{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.proj--shot .shot{background:var(--bg-soft);border-bottom:1px solid var(--line);line-height:0;aspect-ratio:16/9;overflow:hidden}
+.proj--shot .shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+.proj--shot .pbody{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.proj--shot h3{font-size:.99rem}
+.proj--shot p{font-size:.92rem}
+.proj--shot .chips{margin-top:auto}
 
 /* experience */
 .exp{overflow:hidden}
@@ -230,12 +248,20 @@ html[data-theme="dark"] .blob{opacity:.34}
 
   <section class="hero" id="top">
     <div class="hero-bg" aria-hidden="true"><span class="blob blob-1"></span><span class="blob blob-2"></span></div>
-    <div class="wrap">
-      <h1>إسلام خطاب</h1>
-      <p class="role">محلل بيانات ومستشار ذكاء أعمال، القاهرة (وأعمل عن بُعد)</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="https://islamkhattab1.github.io/Portfolio/assets/cv/Islam-Khattab-CV.pdf" target="_blank" rel="noopener">ملف الـCV<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
-        <a class="btn btn-ghost" href="#contact">تواصل معي</a>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1>إسلام خطاب</h1>
+        <p class="role">محلل بيانات ومستشار ذكاء أعمال، القاهرة (وأعمل عن بُعد)</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://islamkhattab1.github.io/Portfolio/assets/cv/Islam-Khattab-CV.pdf" target="_blank" rel="noopener">ملف الـCV<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
+          <a class="btn btn-ghost" href="#contact">تواصل معي</a>
+        </div>
+      </div>
+      <div class="portrait">
+        <picture>
+          <source type="image/webp" srcset="assets/img/islam-khattab-500.webp 500w, assets/img/islam-khattab.webp 1000w" sizes="(min-width:900px) 300px, 160px">
+          <img src="assets/img/islam-khattab.jpg" alt="إسلام خطاب" width="1000" height="1000" decoding="async" fetchpriority="high">
+        </picture>
       </div>
     </div>
   </section>
@@ -303,150 +329,34 @@ html[data-theme="dark"] .blob{opacity:.34}
           <div class="chips"><span class="ph">[المشكلة]</span><span class="chip-sep">·</span><span class="ph">[دوري]</span><span class="chip-sep">·</span><span class="ph">[النتيجة]</span></div>
         </article>
 
-        <article class="card proj proj--draft">
-          <h3>لوحة التحصيل والمالية</h3>
-          <p>لوحة تحصيل لشركة تعمل على ملفات <bdi>Excel</bdi>، تجمع المحصّل والمستحق والمتأخر في شاشة واحدة.</p>
-          <div class="chips"><span class="tag">Excel</span></div>
-        </article>
+      </div>
 
-        <article class="card proj proj--draft">
+      <p class="proj-sub">أعمال أخرى</p>
+      <div class="projects projects--feat">
+      <article class="card proj proj--shot">
+        <div class="shot"><picture><source type="image/webp" srcset="assets/projects/sales-performance-600.webp 600w, assets/projects/sales-performance-1200.webp 1200w" sizes="(min-width:1080px) 30vw, (min-width:760px) 46vw, 92vw"><img src="assets/projects/sales-performance.jpg" width="1200" height="615" alt="لوحة أداء المبيعات والتحليلات: الإيراد وأداء المستشارين وقنوات الإعلان" loading="lazy" decoding="async"></picture></div>
+        <div class="pbody">
           <h3>لوحة أداء المبيعات وتحليلات الأعمال</h3>
           <p>لوحة واحدة تجمع الإيراد وأداء الفريق وقنوات الإعلان بدل تقارير منفصلة.</p>
           <div class="chips"><span class="tag">Excel</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
-          <h3>لوحة سجل المخاطر وتحليل المخاطر</h3>
-          <p>سجل مخاطر المشاريع في صورة تُقرأ سريعًا، بدل جدول طويل يُفتح عند الحاجة فقط.</p>
-          <div class="chips"><span class="tag">Excel</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
-          <h3>لوحة تحليل المبيعات والتحصيل العقاري</h3>
-          <p>لوحة لإدارة المبيعات والتحصيل في شركة عقارية، بمرشّحات حسب المشروع والسنة والشهر والربع.</p>
-          <div class="chips"><span class="tag">Excel</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
-          <h3>لوحة الإشغال وإدارة العقارات</h3>
-          <p>لوحة تحليلية لمجمع سكني يضم 640 وحدة عقارية، تتابع الإشغال والإيراد والعقود.</p>
-          <div class="chips"><span class="tag">Excel</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
-          <h3>نظام متابعة المعاملات اليومية</h3>
-          <p>نظام على <bdi>Excel</bdi> لعميل في السعودية: سجل يومي لكل معاملة، وتذكرة متابعة تُنشأ لكل واحدة، ولوحة تجمع الحالة والأهمية ودرجة السريّة وجهة الورود.</p>
-          <div class="chips"><span class="tag">Excel</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
-          <h3>لوحة قرارات استيراد المنتجات الغذائية</h3>
-          <p>لوحة على <bdi>Looker Studio</bdi> تقرأ عشرين سنة من قرارات الاستيراد: الأسباب، والمنتجات، والجهة التي أصدرت القرار، والدول، مع خريطة عالمية بحجم القرارات.</p>
-          <div class="chips"><span class="tag">Looker Studio</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
+        </div>
+      </article>
+      <article class="card proj proj--shot">
+        <div class="shot"><picture><source type="image/webp" srcset="assets/projects/powerbi-financial-sales-report-600.webp 600w, assets/projects/powerbi-financial-sales-report-1200.webp 1200w" sizes="(min-width:1080px) 30vw, (min-width:760px) 46vw, 92vw"><img src="assets/projects/powerbi-financial-sales-report.jpg" width="1200" height="677" alt="تقرير مالي ومبيعات: الوحدات والمبيعات والتكلفة والربح، والخصومات، والمبيعات بحسب المنتج والقطاع، والحركة الشهرية" loading="lazy" decoding="async"></picture></div>
+        <div class="pbody">
           <h3>تقرير مالي ومبيعات على <bdi>Power BI</bdi></h3>
           <p>تقرير مالي على <bdi>Power BI</bdi> يجمع المبيعات والتكلفة والربح في شاشة واحدة، مع المنتجات والقطاعات والخصومات وحركة الشهر.</p>
           <div class="chips"><span class="tag">Power BI</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
+        </div>
+      </article>
+      <article class="card proj proj--shot">
+        <div class="shot"><picture><source type="image/webp" srcset="assets/projects/laundry-sales-report-600.webp 600w, assets/projects/laundry-sales-report-1200.webp 1200w" sizes="(min-width:1080px) 30vw, (min-width:760px) 46vw, 92vw"><img src="assets/projects/laundry-sales-report.jpg" width="1200" height="751" alt="تقرير مبيعات خدمة غسيل: الطلبات والإيراد والكمية لكل خدمة، وتوزيع الطلبات على الأيام والشهور والسنوات" loading="lazy" decoding="async"></picture></div>
+        <div class="pbody">
           <h3>تقرير مبيعات خدمة غسيل</h3>
           <p>تقرير على <bdi>Looker Studio</bdi> يقرأ مبيعات خدمة غسيل: الطلبات والإيراد والكمية لكل خدمة، وتوزيع الطلبات على الأيام والشهور والسنوات.</p>
           <div class="chips"><span class="tag">Looker Studio</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
-          <h3>لوحة متابعة أوامر الصيانة</h3>
-          <p>لوحة على <bdi>Looker Studio</bdi> لمتابعة أوامر الصيانة: الأوامر المفتوحة والفني المسؤول ونوع الصيانة والموقع، ونسبة الإنجاز، والزمن الفعلي مقابل الزمن المتوقع.</p>
-          <div class="chips"><span class="tag">Looker Studio</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
-          <h3>لوحة شحنات ومبيعات على <bdi>Excel</bdi></h3>
-          <p>لوحة على <bdi>Excel</bdi> لشركة شحن: الشهر الحالي مقابل السابق في المبيعات والدفع عند الاستلام والشحنات، مع سجلات العملاء وتكاليفهم، وتوزيع الدفع والحالة، وتكلفة الشحنة يومًا بيوم.</p>
-          <div class="chips"><span class="tag">Excel</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
-          <h3>لوحة مبيعات شهرية على <bdi>Excel</bdi></h3>
-          <p>لوحة على <bdi>Excel</bdi> تقرأ مبيعات متجر شهرًا بشهر: المبيعات والكميات والزيارات ومتوسط السلة، هذا العام مقابل العام الماضي، مع النمو على كل مستوى.</p>
-          <div class="chips"><span class="tag">Excel</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
-          <h3>لوحة تقارير الحوادث والانحرافات على <bdi>Excel</bdi></h3>
-          <p>لوحة على <bdi>Excel</bdi> مع <bdi>Power Pivot</bdi> لمجمع النور الطبي تقرأ تقارير الحوادث والانحرافات: عددها ونوع الضرر وحالة الخطر والأقسام المبلّغة، وحالة كل تقرير وتصنيفه، والمستهدف مقابل المتحقق.</p>
-          <div class="chips"><span class="tag">Excel</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
-          <h3>لوحة أدلة التركيز للمرحلة الابتدائية على <bdi>Excel</bdi></h3>
-          <p>لوحة على <bdi>Excel</bdi> تقرأ نموذج أدلة التركيز للمرحلة الابتدائية: عدد المقررات والوحدات والدروس والحصص والأهداف، وتوزيعها على الصفوف والفصول الدراسية والمواد.</p>
-          <div class="chips"><span class="tag">Excel</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
-          <h3>لوحة جدوى مالية لتطبيق جوال على <bdi>Excel</bdi></h3>
-          <p>لوحة على <bdi>Excel</bdi> تقرأ جدوى مشروع تطبيق جوال: رأس المال الثابت والتكاليف والرواتب، والإيراد المتوقع للسنوات الثلاث الأولى، وفترة الاسترداد والعائد على الاستثمار.</p>
-          <div class="chips"><span class="tag">Excel</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
-          <h3>تقرير قياس أداء المبيعات على <bdi>Excel</bdi></h3>
-          <p>تقرير على <bdi>Excel</bdi> لقياس أداء المبيعات: إجمالي المبيعات والأرباح وعدد المشاريع، وأعلى الشركات والمدن، وحالة المشاريع، والتحصيل مقابل المتأخر، بنسختين من التصميم، فاتحة وداكنة.</p>
-          <div class="chips"><span class="tag">Excel</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
-          <h3>تقرير شكاوى خدمة العملاء على <bdi>Excel</bdi></h3>
-          <p>تقرير على <bdi>Excel</bdi> لشكاوى خدمة العملاء: إجمالي الشكاوى والتكاليف لكل منطقة، ونسبة الشكاوى وأيام الحل ونسبة الرضا، وأكثر عشر فئات للشكاوى.</p>
-          <div class="chips"><span class="tag">Excel</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
-          <h3>لوحة أداء مبيعات على <bdi>Excel</bdi></h3>
-          <p>لوحة على <bdi>Excel</bdi> لأداء مبيعات خدمات: إجمالي المبيعات والأرباح والعمولة وعدد الخدمات، وأفضل شهر وأقل شهر، والطلبات والأرباح بحسب المصدر ونوع الخدمة، ومتوسط أيام الإنجاز.</p>
-          <div class="chips"><span class="tag">Excel</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
-          <h3>لوحة متابعة مهام على <bdi>Excel</bdi></h3>
-          <p>لوحة على <bdi>Excel</bdi> لمتابعة مهام فريق: عدد المهام المكتملة وقيد التنفيذ ولم تبدأ، وتوزيعها على الأقسام، وحالة المهام داخل كل قسم.</p>
-          <div class="chips"><span class="tag">Excel</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
-          <h3>لوحة متابعة المواد الخام على <bdi>Excel</bdi></h3>
-          <p>لوحة على <bdi>Excel</bdi> لمتابعة المواد الخام: عدد السجلات وحالة الانحراف لكل شحنة، والكميات الواردة والمستلمة والمتاحة، والسجلات بحسب النوع والحالة، والشحنات بحسب الوجهة والمورد وخط الشحن.</p>
-          <div class="chips"><span class="tag">Excel</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
-          <h3>التقرير السنوي لإدارة عامة على <bdi>Excel</bdi></h3>
-          <p>تقرير سنوي على <bdi>Excel</bdi> لإدارة عامة: الإنجازات والمشاريع ونسب إنجازها، والأنظمة الإلكترونية وعدد الطلبات عليها، والبرامج التطويرية والمبادرات، والمتعاملون والمخرجات العلمية والمناسبات.</p>
-          <div class="chips"><span class="tag">Excel</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
-          <h3>لوحة عمليات مندوبي التوصيل على <bdi>Power BI</bdi></h3>
-          <p>لوحة على <bdi>Power BI</bdi> لعمليات مندوبي توصيل: نسبة القبول والطلبات المسلّمة وغير المسلّمة، وأرباح التشغيل مقابل تكلفة المندوبين، والمكافآت والمدفوعات المستهدفة، وحركة الطلبات والمدفوعات على الشهور.</p>
-          <div class="chips"><span class="tag">Power BI</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
-          <h3>لوحة استراتيجية الابتكار والشراكة على <bdi>Looker Studio</bdi></h3>
-          <p>تقرير على <bdi>Looker Studio</bdi> في ثلاث صفحات لإدارة استراتيجية الابتكار والشراكة: نتائج استبيان الموظفين حول بيئة الابتكار، وخريطة محاور الاستراتيجية، ومتابعة المشاريع بعددها ونسب الإنجاز المتوقعة والفعلية وحالتها وتوزيعها على المستشفيات والمناطق.</p>
-          <div class="chips"><span class="tag">Looker Studio</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
-          <h3>تقرير المدفوعات والعمولات على <bdi>Looker Studio</bdi></h3>
-          <p>تقرير على <bdi>Looker Studio</bdi> لمتابعة المدفوعات والعمولات: إجمالي السجلات والمبالغ، ونصيب كل طرف، وجدول الشبكات الست بعدد السجلات وقيمة كل شبكة وأعلى قيمة وأدناها ومتوسطها، والمبالغ على الشهور والأرباع والأيام والسنوات.</p>
-          <div class="chips"><span class="tag">Looker Studio</span></div>
-        </article>
-
+        </div>
+      </article>
       </div>
     </section>
 
@@ -488,12 +398,20 @@ html[data-theme="dark"] .blob{opacity:.34}
 
   <section class="hero" id="en-top">
     <div class="hero-bg" aria-hidden="true"><span class="blob blob-1"></span><span class="blob blob-2"></span></div>
-    <div class="wrap">
-      <h1>Islam Khattab</h1>
-      <p class="role">Data Analyst &amp; Business Intelligence Consultant, Cairo (working remotely)</p>
-      <div class="actions">
-        <a class="btn btn-primary" href="https://islamkhattab1.github.io/Portfolio/assets/cv/Islam-Khattab-CV.pdf" target="_blank" rel="noopener">CV<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
-        <a class="btn btn-ghost" href="#en-contact">Get in touch</a>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1>Islam Khattab</h1>
+        <p class="role">Data Analyst &amp; Business Intelligence Consultant, Cairo (working remotely)</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="https://islamkhattab1.github.io/Portfolio/assets/cv/Islam-Khattab-CV.pdf" target="_blank" rel="noopener">CV<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></a>
+          <a class="btn btn-ghost" href="#en-contact">Get in touch</a>
+        </div>
+      </div>
+      <div class="portrait">
+        <picture>
+          <source type="image/webp" srcset="assets/img/islam-khattab-500.webp 500w, assets/img/islam-khattab.webp 1000w" sizes="(min-width:900px) 300px, 160px">
+          <img src="assets/img/islam-khattab.jpg" alt="Islam Khattab" width="1000" height="1000" decoding="async" fetchpriority="high">
+        </picture>
       </div>
     </div>
   </section>
@@ -561,150 +479,34 @@ html[data-theme="dark"] .blob{opacity:.34}
           <div class="chips"><span class="ph">[Problem]</span><span class="chip-sep">·</span><span class="ph">[My role]</span><span class="chip-sep">·</span><span class="ph">[Result]</span></div>
         </article>
 
-        <article class="card proj proj--draft">
-          <h3>Financial and collections dashboard</h3>
-          <p>A collections dashboard for a company working in <bdi>Excel</bdi>, bringing collected, outstanding and overdue amounts into one view.</p>
-          <div class="chips"><span class="tag">excel</span></div>
-        </article>
+      </div>
 
-        <article class="card proj proj--draft">
+      <p class="proj-sub">More work</p>
+      <div class="projects projects--feat">
+      <article class="card proj proj--shot">
+        <div class="shot"><picture><source type="image/webp" srcset="assets/projects/sales-performance-600.webp 600w, assets/projects/sales-performance-1200.webp 1200w" sizes="(min-width:1080px) 30vw, (min-width:760px) 46vw, 92vw"><img src="assets/projects/sales-performance.jpg" width="1200" height="615" alt="Sales performance and analytics dashboard with revenue and consultant rankings" loading="lazy" decoding="async"></picture></div>
+        <div class="pbody">
           <h3>Sales performance and business analytics dashboard</h3>
           <p>One dashboard for revenue, team performance and ad channels instead of separate reports.</p>
-          <div class="chips"><span class="tag">excel</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
-          <h3>Project risk register and risk analysis dashboard</h3>
-          <p>A project risk register in a form that reads quickly, instead of a long sheet opened only when needed.</p>
-          <div class="chips"><span class="tag">excel</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
-          <h3>Real estate sales and collections analysis dashboard</h3>
-          <p>A dashboard for sales and collections at a real estate company, with filters for project, year, month and quarter.</p>
-          <div class="chips"><span class="tag">excel</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
-          <h3>Occupancy and property management dashboard</h3>
-          <p>An analytics dashboard for a residential compound of 640 units, tracking occupancy, revenue and contracts.</p>
-          <div class="chips"><span class="tag">excel</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
-          <h3>Daily transaction follow-up system</h3>
-          <p>An <bdi>Excel</bdi> system for a client in Saudi Arabia: a daily log for every transaction, a follow-up card generated for each one, and a dashboard that brings status, priority, confidentiality and origin together.</p>
-          <div class="chips"><span class="tag">excel</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
-          <h3>Food import decisions dashboard</h3>
-          <p>A <bdi>Looker Studio</bdi> dashboard that reads twenty years of import decisions: the causes, the products, which body issued each decision, and the countries, with a world map shaded by volume.</p>
-          <div class="chips"><span class="tag">looker</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
+          <div class="chips"><span class="tag">Excel</span></div>
+        </div>
+      </article>
+      <article class="card proj proj--shot">
+        <div class="shot"><picture><source type="image/webp" srcset="assets/projects/powerbi-financial-sales-report-600.webp 600w, assets/projects/powerbi-financial-sales-report-1200.webp 1200w" sizes="(min-width:1080px) 30vw, (min-width:760px) 46vw, 92vw"><img src="assets/projects/powerbi-financial-sales-report.jpg" width="1200" height="677" alt="The financial and sales report: units, sales, cost and profit, discounts, sales by product and segment, and the monthly movement" loading="lazy" decoding="async"></picture></div>
+        <div class="pbody">
           <h3>Financial and sales report in <bdi>Power BI</bdi></h3>
           <p>A financial report in <bdi>Power BI</bdi> that brings sales, cost and profit onto one screen, alongside products, segments, discounts and how the month moved.</p>
-          <div class="chips"><span class="tag">powerbi</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
+          <div class="chips"><span class="tag">Power BI</span></div>
+        </div>
+      </article>
+      <article class="card proj proj--shot">
+        <div class="shot"><picture><source type="image/webp" srcset="assets/projects/laundry-sales-report-600.webp 600w, assets/projects/laundry-sales-report-1200.webp 1200w" sizes="(min-width:1080px) 30vw, (min-width:760px) 46vw, 92vw"><img src="assets/projects/laundry-sales-report.jpg" width="1200" height="751" alt="A laundry service's sales report: requests, revenue and quantity for each service, and how requests fall across days, months and years" loading="lazy" decoding="async"></picture></div>
+        <div class="pbody">
           <h3>Sales report for a laundry service</h3>
           <p>A <bdi>Looker Studio</bdi> report that reads a laundry service's sales: requests, revenue and quantity for each service, and how requests fall across days, months and years.</p>
-          <div class="chips"><span class="tag">looker</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
-          <h3>Maintenance orders dashboard</h3>
-          <p>A <bdi>Looker Studio</bdi> dashboard for maintenance orders: the orders in play, the technician responsible, the maintenance type and zone, completion percentage, and actual time against the expected time.</p>
-          <div class="chips"><span class="tag">looker</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
-          <h3>Shipments and sales dashboard in <bdi>Excel</bdi></h3>
-          <p>An <bdi>Excel</bdi> dashboard for a shipping company: this month against last in sales, cash on delivery and shipments, with client records and their cost, the payment and status split, and the shipment cost day by day.</p>
-          <div class="chips"><span class="tag">excel</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
-          <h3>Monthly sales dashboard in <bdi>Excel</bdi></h3>
-          <p>An <bdi>Excel</bdi> dashboard that reads a store's sales month by month: sales, quantities, visits and average basket, this year against last, with growth at every level.</p>
-          <div class="chips"><span class="tag">excel</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
-          <h3>Occurrence variance reports dashboard in <bdi>Excel</bdi></h3>
-          <p>An <bdi>Excel</bdi> dashboard with <bdi>Power Pivot</bdi> for Al-Noor Medical Complex that reads occurrence variance reports: how many there are, the harm type, the risk status, the departments reporting, each report's status and category, and the target against what was achieved.</p>
-          <div class="chips"><span class="tag">excel</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
-          <h3>Primary-stage curriculum guides dashboard in <bdi>Excel</bdi></h3>
-          <p>An <bdi>Excel</bdi> dashboard that reads a primary-stage curriculum model: how many courses, units, lessons, class hours and objectives, and how they fall across grades, semesters and subjects.</p>
-          <div class="chips"><span class="tag">excel</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
-          <h3>Financial feasibility dashboard for a mobile app in <bdi>Excel</bdi></h3>
-          <p>An <bdi>Excel</bdi> dashboard that reads the feasibility of a mobile app venture: fixed capital, costs and salaries, the revenue expected over the first three years, the payback period and the return on investment.</p>
-          <div class="chips"><span class="tag">excel</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
-          <h3>Sales performance report in <bdi>Excel</bdi></h3>
-          <p>An <bdi>Excel</bdi> report that measures sales performance: total sales, profit and project count, the top companies and cities, project status, and collected against outstanding, in both a light and a dark theme.</p>
-          <div class="chips"><span class="tag">excel</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
-          <h3>Customer service complaints report in <bdi>Excel</bdi></h3>
-          <p>An <bdi>Excel</bdi> report for customer service complaints: total tickets and cost per region, complaint and satisfaction ratios, resolution days, and the top ten complaint categories.</p>
-          <div class="chips"><span class="tag">excel</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
-          <h3>Sales performance dashboard in <bdi>Excel</bdi></h3>
-          <p>An <bdi>Excel</bdi> dashboard for service sales: total sales, profit, commission and the number of services, the best and worst month, requests and profit by source and by service type, and the average completion days.</p>
-          <div class="chips"><span class="tag">excel</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
-          <h3>Tasks dashboard in <bdi>Excel</bdi></h3>
-          <p>An <bdi>Excel</bdi> dashboard for tracking a team's tasks: how many are completed, in progress and not started, how they spread across departments, and the status mix inside each department.</p>
-          <div class="chips"><span class="tag">excel</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
-          <h3>Raw materials follow-up dashboard in <bdi>Excel</bdi></h3>
-          <p>An <bdi>Excel</bdi> dashboard for following raw materials: the number of records and each shipment's deviation status, incoming against arrived quantities, available stock, records by type and status, and shipments by destination, supplier and shipping line.</p>
-          <div class="chips"><span class="tag">excel</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
-          <h3>Annual report for a government department in <bdi>Excel</bdi></h3>
-          <p>An <bdi>Excel</bdi> annual report for a government department: achievements and projects with their completion, the electronic systems and the requests they take, development programmes and initiatives, customers, scientific output and events.</p>
-          <div class="chips"><span class="tag">excel</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
-          <h3>Rider operations dashboard in <bdi>Power BI</bdi></h3>
-          <p>A <bdi>Power BI</bdi> dashboard for rider operations: the acceptance rate and delivered against undelivered orders, operating profit against riders' cost, bonuses and target payments, and how orders and payments move across the months.</p>
-          <div class="chips"><span class="tag">powerbi</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
-          <h3>Innovation and partnership strategy in <bdi>Looker Studio</bdi></h3>
-          <p>A three-page <bdi>Looker Studio</bdi> report for an innovation and partnership strategy department: the staff survey on the innovation environment, a map of the strategy’s tracks, and project follow-up with counts, expected against actual completion, status, and distribution across hospitals and zones.</p>
-          <div class="chips"><span class="tag">looker</span></div>
-        </article>
-
-        <article class="card proj proj--draft">
-          <h3>Payments and commission report in <bdi>Looker Studio</bdi></h3>
-          <p>A <bdi>Looker Studio</bdi> report for tracking payments and commissions: the record count and totals, each party’s share, a table of the six networks with their record counts, totals, highest, lowest and average values, and the amounts by month, quarter, day and year.</p>
-          <div class="chips"><span class="tag">looker</span></div>
-        </article>
-
+          <div class="chips"><span class="tag">Looker Studio</span></div>
+        </div>
+      </article>
       </div>
     </section>
 
