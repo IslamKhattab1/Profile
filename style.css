@@ -1536,7 +1536,7 @@ body[lang="ar"] .company-note p { line-height: 1.95; }
 /* Core focus areas: an aligned capability grid on the same container as the cards,
    instead of a ragged cloud of pills. One icon slot per tile, one text column,
    equal heights, and an accent-yellow hover so the tile reads as part of the system. */
-.focus-strip {
+body .focus-strip {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 14px;
@@ -1582,10 +1582,10 @@ body[lang="ar"] .company-note p { line-height: 1.95; }
 }
 .focus-strip .focus-chip:hover i { background: rgba(43, 45, 66, 0.12); color: var(--btn-ink); }
 @media (max-width: 900px) {
-    .focus-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 5%; gap: 12px; }
+    body .focus-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 0 5%; gap: 12px; }
 }
 @media (max-width: 560px) {
-    .focus-strip { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    body .focus-strip { grid-template-columns: minmax(0, 1fr); gap: 10px; }
     .focus-strip .focus-chip { min-height: 56px; padding: 10px 14px; font-size: 13px; }
 }
 
