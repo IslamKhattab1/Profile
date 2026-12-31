@@ -1500,3 +1500,16 @@ body[lang="ar"] .company-note p { line-height: 1.95; }
 /* Skills block: same container and gutters as the cards above it, so the two
    rows line up edge to edge instead of the skills row sitting inset */
 #skills .skills-groups { max-width: 1120px; padding: 0; margin: 0 auto; }
+
+/* Contact page: the info panel needs its own gutter, and even spacing between
+   the heading, the paragraph and the contact rows */
+.contact-info-panel { padding: 30px 28px; }
+.contact-info-panel h3 { margin-bottom: 14px; }
+.contact-info-panel p { margin-bottom: 22px; }
+.contact-info-panel li { margin-bottom: 14px; }
+.contact-info-panel li:last-child { margin-bottom: 0; }
+@media (max-width: 768px) {
+    .contact-info-panel { padding: 24px 20px; }
+    .contact-info-panel p { margin-bottom: 18px; }
+    .contact-info-panel li { margin-bottom: 12px; }
+}
