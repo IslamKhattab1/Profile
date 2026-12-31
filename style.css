@@ -1449,3 +1449,19 @@ body[lang="ar"] .metric-card h3 { line-height: 1.3; }
 @media (min-width: 769px) {
     .floating-socials { display: none; }
 }
+
+/* Companies section: commitments row */
+.company-notes {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 18px; max-width: 1180px; margin: 26px auto 0;
+}
+.company-note {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 20px 22px; border-radius: 16px;
+    background: var(--second-bg-color); border: 1px solid var(--card-border);
+    box-shadow: var(--card-shadow);
+}
+.company-note > i { color: var(--main-color); font-size: 18px; margin-top: 3px; }
+.company-note h4 { color: var(--heading-color); font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+.company-note p { color: var(--text-muted); font-size: 14.5px; line-height: 1.7; }
+body[lang="ar"] .company-note p { line-height: 1.95; }

@@ -289,6 +289,143 @@ window.PROJECTS_DATA = [
         "Health Analytics"
     ]
 }
+,
+{
+    "id": "powerbi-rider-compliance",
+    "featured": false,
+    "categories": [
+        "operations"
+    ],
+    "img": "images/projects/powerbi-ajwal-compliance.jpg",
+    "type": "images",
+    "images": [
+        "images/projects/powerbi-ajwal-compliance.jpg"
+    ],
+    "titleEn": "Rider Compliance Dashboard",
+    "titleAr": "لوحة التزام مندوبي التوصيل",
+    "shortEn": "Acceptance rate, working hours, delivery time and compliance cases across three report pages.",
+    "shortAr": "نسبة القبول وساعات العمل وزمن التوصيل ومخالفات الالتزام على ثلاث صفحات.",
+    "problemEn": "The daily rider records carried acceptance, working hours, delivery time and compliance cases, but nothing read them together, so the reasons behind declined or late orders were not visible in one place.",
+    "problemAr": "كان سجل المندوبين اليومي يحمل نسبة القبول وساعات العمل وزمن التوصيل ومخالفات الالتزام، لكن لا شيء يقرأها معًا، فلم تكن أسباب رفض الطلبات أو تأخرها واضحة في مكان واحد.",
+    "objEn": "Track the acceptance rate, working hours and delivery time, accepted, completed and declined orders, the conversion from notified to accepted to completed, the order status mix, normal against stacked orders, and compliance cases by type, count and date.",
+    "objAr": "متابعة نسبة القبول وساعات العمل وزمن التوصيل، والطلبات المقبولة والمكتملة والمرفوضة، ومعدل التحويل من الإشعار إلى القبول إلى الإكمال، وحالة الطلبات، والطلبات العادية والمكدّسة، ومخالفات الالتزام بحسب النوع والعدد والتاريخ.",
+    "dataEn": "The daily order record: notified, accepted, completed and declined, working hours and delivery time, and the compliance cases with their type and date.",
+    "dataAr": "سجل الطلبات اليومي: الإشعار والقبول والإكمال والرفض، وساعات العمل وزمن التوصيل، ومخالفات الالتزام ونوعها وتاريخها.",
+    "approachEn": "Power BI with KPI cards, lines, bars and donuts, and a date-range filter, laid out as three report pages.",
+    "approachAr": "Power BI مع بطاقات مؤشرات وخطوط وأعمدة ودونات ومرشّح للفترة، موزّعة على ثلاث صفحات.",
+    "insightEn": "Where acceptance or completion slips, which days delivery runs long, and which compliance types repeat.",
+    "insightAr": "أين تتراجع نسبة القبول أو الإكمال، وأي الأيام يطول فيها التوصيل، وأي أنواع المخالفات تتكرر.",
+    "impactEn": "Delivered as three pages: performance, compliance detail, and stacked-order and payment behaviour per rider.",
+    "impactAr": "سُلّمت في ثلاث صفحات: الأداء، وتفصيل المخالفات، وسلوك الطلبات المكدّسة والمدفوعات لكل مندوب.",
+    "tags": [
+        "Power BI",
+        "Operations",
+        "Delivery",
+        "KPI"
+    ]
+},
+{
+    "id": "powerbi-rider-operations",
+    "featured": false,
+    "categories": [
+        "operations"
+    ],
+    "img": "images/projects/powerbi-kont-operations.jpg",
+    "type": "images",
+    "images": [
+        "images/projects/powerbi-kont-operations.jpg"
+    ],
+    "titleEn": "Rider Operations Dashboard",
+    "titleAr": "لوحة عمليات مندوبي التوصيل",
+    "shortEn": "Acceptance and delivery against operating profit, rider cost, bonuses and payments.",
+    "shortAr": "القبول والتسليم مقابل ربح التشغيل وتكلفة المندوبين والمكافآت والمدفوعات.",
+    "problemEn": "Order volume, rider cost and platform bonuses lived in different files, so operating profit per rider and the room left for cost had to be judged by hand.",
+    "problemAr": "كان حجم الطلبات وتكلفة المندوبين ومكافآت المنصة في ملفات مختلفة، فكان ربح التشغيل لكل مندوب والمساحة المتاحة للتكلفة يُقدَّران يدويًا.",
+    "objEn": "Track the acceptance rate, total orders and delivered against undelivered, the operating profit percentage, the platform bonus, the riders' cost and the orders profit, the basic, target and bonus payments, and the platform bonus against the riders' cost.",
+    "objAr": "متابعة نسبة القبول وإجمالي الطلبات والمسلّمة وغير المسلّمة، ونسبة ربح التشغيل ومكافأة المنصة وتكلفة المندوبين وأرباح الطلبات، ومدفوعات الأساس والمستهدف والمكافأة، ومكافأة المنصة مقابل تكلفة المندوبين.",
+    "dataEn": "The order and payment record per rider and month, with bonuses, costs and delivery status.",
+    "dataAr": "سجل الطلبات والمدفوعات لكل مندوب ولكل شهر، مع المكافآت والتكاليف وحالة التسليم.",
+    "approachEn": "Power BI with KPI cards, lines, stacked columns and donuts, and a year filter, across three report pages.",
+    "approachAr": "Power BI مع بطاقات مؤشرات وخطوط وأعمدة مكدّسة ودونات ومرشّح للسنة، على ثلاث صفحات.",
+    "insightEn": "Whether acceptance and delivery hold steady or slip, whether the riders' cost leaves room for profit, and where payments drift from the target.",
+    "insightAr": "هل يستقر القبول والتسليم أم يتراجع، وهل تترك تكلفة المندوبين مساحة للربح، وأين تنحرف المدفوعات عن المستهدف.",
+    "impactEn": "Delivered as three pages: deliveries and payments, profit against cost, and the rider table with the top earners.",
+    "impactAr": "سُلّمت في ثلاث صفحات: التسليم والمدفوعات، والربح مقابل التكلفة، وجدول المندوبين وأعلى المحققين للأرباح.",
+    "tags": [
+        "Power BI",
+        "Operations",
+        "Profitability",
+        "Delivery"
+    ]
+},
+{
+    "id": "powerbi-financial-sales-report",
+    "featured": false,
+    "categories": [
+        "finance"
+    ],
+    "img": "images/projects/powerbi-financial-sales-report.jpg",
+    "type": "images",
+    "images": [
+        "images/projects/powerbi-financial-sales-report.jpg"
+    ],
+    "titleEn": "Financial & Sales Report",
+    "titleAr": "تقرير مالي ومبيعات",
+    "shortEn": "Sales, cost and profit on one screen, with products, segments, discounts and monthly movement.",
+    "shortAr": "المبيعات والتكلفة والربح في شاشة واحدة، مع المنتجات والقطاعات والخصومات وحركة الشهور.",
+    "problemEn": "Sales, cost and discount records were reviewed in separate sheets, so profit by product and by segment had to be worked out by hand before each review.",
+    "problemAr": "كانت المبيعات والتكلفة والخصومات تُراجع في جداول منفصلة، فكان الربح بحسب المنتج والقطاع يُحسب يدويًا قبل كل مراجعة.",
+    "objEn": "Track units sold, sales, cost, profit and gross sales, units by product and by segment, discounts across three bands, sales by product and segment, a map, and monthly sales, cost and profit.",
+    "objAr": "متابعة الوحدات المبيعة والمبيعات والتكلفة والربح وإجمالي المبيعات، والوحدات بحسب المنتج والقطاع، والخصومات على ثلاث درجات، والمبيعات بحسب المنتج والقطاع، والخريطة، والمبيعات والتكلفة والربح شهريًا.",
+    "dataEn": "The sales record: product, segment, country, month, units, sale price, cost and discount.",
+    "dataAr": "سجل المبيعات: المنتج والقطاع والبلد والشهر والوحدات وسعر البيع والتكلفة والخصم.",
+    "approachEn": "Power BI with year and country filters, KPI cards across the top, bars, lines and a map.",
+    "approachAr": "Power BI مع مرشّحات السنة والبلد، وبطاقات مؤشرات أعلى الصفحة، وأعمدة وخطوط وخريطة.",
+    "insightEn": "Which products and segments sell the most, where the discounts pile up, and which month profit rises or slips.",
+    "insightAr": "أي المنتجات والقطاعات تحقق أعلى مبيعات، وأين تتكدّس الخصومات، وأي شهر يرتفع فيه الربح أو يتراجع.",
+    "impactEn": "One report replaced the separate sales and cost sheets used in the periodic review.",
+    "impactAr": "تقرير واحد حلّ محل جداول المبيعات والتكلفة المنفصلة التي كانت تُستخدم في المراجعة الدورية.",
+    "tags": [
+        "Power BI",
+        "Finance",
+        "Sales",
+        "Profit"
+    ]
+},
+{
+    "id": "food-import-decisions",
+    "featured": false,
+    "categories": [
+        "finance"
+    ],
+    "img": "images/projects/food-import-decisions.jpg",
+    "type": "images",
+    "images": [
+        "images/projects/food-import-decisions.jpg"
+    ],
+    "titleEn": "Food Import Decisions Dashboard",
+    "titleAr": "لوحة قرارات استيراد المنتجات الغذائية",
+    "shortEn": "Twenty years of import decisions: causes, products, issuing bodies and countries on a world map.",
+    "shortAr": "عشرون سنة من قرارات الاستيراد: الأسباب والمنتجات والجهات المُصدِرة والدول على خريطة عالمية.",
+    "problemEn": "Two decades of import decisions were kept as one long record, with no view of which causes, products or countries kept coming back.",
+    "problemAr": "كانت قرارات الاستيراد على مدى عشرين سنة محفوظة في سجل طويل، دون رؤية توضّح أي الأسباب أو المنتجات أو الدول تتكرر.",
+    "objEn": "Track the total decisions with how many were bans and how many were lifted, the split by cause and by product, the share each issuing body holds, decisions by year, and a world map shaded by volume.",
+    "objAr": "متابعة عدد القرارات الكلية والمقيَّدة والمرفوعة، وتوزيع الأسباب والمنتجات، ونسبة القرارات لكل جهة، وعدد القرارات بحسب السنة، وخريطة الدول بحجم القرارات.",
+    "dataEn": "The import decision record: country, region, year, month, status, cause, product and the body that issued the decision.",
+    "dataAr": "سجل قرارات الاستيراد: الدولة والمنطقة والسنة والشهر والحالة والسبب والمنتج والجهة التي أصدرت القرار.",
+    "approachEn": "Looker Studio with country, year, month, status and product filters, summary tables and a map.",
+    "approachAr": "Looker Studio مع مرشّحات الدولة والسنة والشهر والحالة والمنتجات، وجداول ملخّص وخريطة.",
+    "insightEn": "Which causes and products keep recurring, which countries need following up, and how the volume of decisions moved year by year.",
+    "insightAr": "أي الأسباب والمنتجات تتكرر، وأي الدول تحتاج متابعة، وكيف تغيّر حجم القرارات سنة بعد سنة.",
+    "impactEn": "A twenty-year paper trail became one filterable view with a map, instead of a record read by hand.",
+    "impactAr": "سجل ورقي لعشرين سنة أصبح رؤية واحدة قابلة للتصفية مع خريطة، بدل قراءة السجل يدويًا.",
+    "tags": [
+        "Looker Studio",
+        "Import",
+        "Decisions",
+        "Map"
+    ]
+}
 ];
 
 /* Filter groups used by projects.html */
