@@ -56,6 +56,9 @@
         body.setAttribute("lang", lang);
         document.documentElement.setAttribute("lang", lang);
         document.documentElement.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+        const titleEn = document.documentElement.getAttribute("data-title-en");
+        const titleAr = document.documentElement.getAttribute("data-title-ar");
+        if (titleEn && titleAr) document.title = lang === "ar" ? titleAr : titleEn;
         localStorage.setItem("lang", lang);
         if (langBtn) {
             langBtn.textContent = lang === "ar" ? "E" : "ع";

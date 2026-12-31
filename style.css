@@ -1387,7 +1387,14 @@ body, p, li, .section-subtitle, .bio-block p, .timeline-content p,
 }
 
 /* The WhatsApp label keeps semibold: white on the brand green needs the weight */
-.btn-whatsapp, .btn-whatsapp i { font-weight: 600; }
+.btn-whatsapp, .btn-whatsapp i, .btn-group a.btn-whatsapp { font-weight: 600; }
+
+/* Hero name: first name in the heading colour, family name in the accent */
+.home-text h1 .name-accent {
+    background: var(--grad-text);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+}
 
 /* One size scale */
 .home-text h1 { font-size: var(--fs-hero); }
