@@ -32,7 +32,7 @@
 }
 .spotlight-label {
     display: inline-flex; align-items: center; gap: 8px;
-    background: var(--main-gradient); color: #fff; padding: 6px 14px;
+    background: var(--main-gradient); color: var(--btn-ink); padding: 6px 14px;
     border-radius: 999px; font-size: 12.5px; font-weight: 700; margin-bottom: 16px;
 }
 .diploma-spotlight h2 { font-size: 32px; color: var(--heading-color); line-height: 1.35; margin-bottom: 14px; }
@@ -121,7 +121,7 @@ body[lang="ar"] .search-box input { padding: 11px 42px 11px 16px; }
     border: 1px solid var(--card-border); color: var(--text-muted); font-size: 12.5px;
     font-weight: 600; cursor: pointer; font-family: inherit; transition: 0.25s;
 }
-.mr-tab-btn.active, .mr-tab-btn:hover { background: var(--main-gradient); color: #fff; border-color: transparent; }
+.mr-tab-btn.active, .mr-tab-btn:hover { background: var(--main-gradient); color: var(--btn-ink); border-color: transparent; }
 
 .mr-kpi-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 22px; }
 .mr-kpi {
@@ -145,7 +145,7 @@ body[lang="ar"] .search-box input { padding: 11px 42px 11px 16px; }
     min-height: 12px;
 }
 .mr-bar-col:hover .mr-bar-fill { filter: brightness(1.25); }
-.mr-bar-col.highlight-bar .mr-bar-fill { background: linear-gradient(180deg, #10b981, #059669); }
+.mr-bar-col.highlight-bar .mr-bar-fill { background: var(--main-gradient); }
 .mr-bar-lbl { font-size: 11px; color: var(--text-muted); font-weight: 600; white-space: nowrap; }
 .mr-chart-hint {
     margin-top: 14px; font-size: 12.5px; color: var(--text-muted);
@@ -179,7 +179,7 @@ body[lang="ar"] .search-box input { padding: 11px 42px 11px 16px; }
 .lecture-head-main { display: flex; align-items: center; gap: 16px; flex: 1; }
 .lecture-num {
     width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
-    background: var(--main-gradient); color: #fff; font-weight: 800; font-size: 18px;
+    background: var(--main-gradient); color: var(--btn-ink); font-weight: 800; font-size: 18px;
     display: flex; align-items: center; justify-content: center;
 }
 .lecture-titles h3 { color: var(--heading-color); font-size: 18.5px; margin-bottom: 4px; }
@@ -189,7 +189,7 @@ body[lang="ar"] .search-box input { padding: 11px 42px 11px 16px; }
     background: var(--accent-soft); color: var(--main-color);
     display: flex; align-items: center; justify-content: center; transition: transform 0.3s;
 }
-.lecture-card.open .lecture-chevron { transform: rotate(180deg); background: var(--main-gradient); color: #fff; }
+.lecture-card.open .lecture-chevron { transform: rotate(180deg); background: var(--main-gradient); color: var(--btn-ink); }
 
 .lecture-body {
     display: none; padding: 0 22px 22px; border-top: 1px solid var(--card-border);
@@ -335,8 +335,8 @@ body[lang="ar"] .search-box input { padding: 11px 42px 11px 16px; }
     flex-grow: 1;
 }
 .quick-card .btn-outline i { color: #22c55e; }
-.quick-card .btn-outline:hover { background: var(--main-gradient); color: #fff; border-color: transparent; }
-.quick-card .btn-outline:hover i { color: #fff; }
+.quick-card .btn-outline:hover { background: var(--main-gradient); color: var(--btn-ink); border-color: transparent; }
+.quick-card .btn-outline:hover i { color: var(--btn-ink); }
 .quick-card:hover { transform: translateY(-6px); border-color: var(--main-color); box-shadow: var(--glow-shadow); }
 .quick-card > i {
     font-size: 34px;
@@ -362,7 +362,7 @@ body[lang="ar"] .search-box input { padding: 11px 42px 11px 16px; }
 .lightbox-modal img { max-width: 92vw; max-height: 85vh; border-radius: 14px; border: 1px solid var(--card-border); }
 .lightbox-close {
     position: absolute; top: 24px; right: 28px; width: 44px; height: 44px; border-radius: 50%;
-    background: var(--main-gradient); color: #fff; font-size: 24px; cursor: pointer;
+    background: var(--main-gradient); color: var(--btn-ink); font-size: 24px; cursor: pointer;
 }
 
 @media (max-width: 991px) {
@@ -481,7 +481,7 @@ body[lang="ar"] .search-box input { padding: 11px 42px 11px 16px; }
 .freelance-head { display: flex; flex-wrap: wrap; gap: 22px; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; }
 .role-tag {
     display: inline-block; padding: 5px 13px; border-radius: 999px;
-    background: var(--main-gradient); color: #fff;
+    background: var(--main-gradient); color: var(--btn-ink);
     font-size: 12px; font-weight: 700; margin-bottom: 10px;
 }
 .freelance-head h3 { font-size: 24px; color: var(--heading-color); margin-bottom: 8px; }
@@ -507,7 +507,7 @@ body[lang="ar"] .search-box input { padding: 11px 42px 11px 16px; }
 .step-n {
     display: inline-flex; align-items: center; justify-content: center;
     width: 30px; height: 30px; border-radius: 50%;
-    background: var(--main-gradient); color: #fff; font-weight: 700; font-size: 14px;
+    background: var(--main-gradient); color: var(--btn-ink); font-weight: 700; font-size: 14px;
     margin-bottom: 12px;
 }
 .step h4 { font-size: 15.5px; color: var(--heading-color); margin-bottom: 6px; }
