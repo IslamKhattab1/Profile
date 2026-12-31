@@ -74,15 +74,17 @@
             return;
         }
 
-        grid.innerHTML = list.map(p => {
+        grid.innerHTML = list.map((p, i) => {
             const viewBtn = `<button class="open-dashboard-btn" data-project-id="${p.id}">
                         <i class="fas fa-images"></i>
                         <span class="lang-en">View Case Study</span><span class="lang-ar">دراسة الحالة</span>
                    </button>`;
+            // First row loads immediately; the rest lazy-load as they approach the viewport.
+            const loadingMode = i < 3 ? "eager" : "lazy";
             return `
                 <article class="project-card">
                     <div class="card-img">
-                        <img src="${p.img}" alt="${l === "ar" ? p.titleAr : p.titleEn}" loading="lazy" decoding="async">
+                        <img src="${p.img}" alt="${l === "ar" ? p.titleAr : p.titleEn}" loading="${loadingMode}" decoding="async" fetchpriority="${i === 0 ? "high" : "auto"}">
                         ${viewBtn}
                     </div>
                     <div class="project-info">
@@ -95,6 +97,19 @@
                 </article>
             `;
         }).join("");
+
+        // A card must never stay a blank box: if an image fails, show its title instead.
+        grid.querySelectorAll(".card-img img").forEach(img => {
+            const fail = () => {
+                const box = img.parentElement;
+                if (!box || box.classList.contains("card-img--fallback")) return;
+                img.style.display = "none";
+                box.classList.add("card-img--fallback");
+                box.setAttribute("data-fallback", img.alt || "");
+            };
+            if (img.complete && img.naturalWidth === 0) { fail(); return; }
+            img.addEventListener("error", fail);
+        });
 
         grid.querySelectorAll(".open-dashboard-btn").forEach(btn => {
             btn.addEventListener("click", () => {
