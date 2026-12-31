@@ -3,7 +3,6 @@ const CORE_ASSETS = [
     "./",
     "./index.html",
     "./projects.html",
-    "./services.html",
     "./about.html",
     "./contact.html",
     "./offline.html",
