@@ -110,7 +110,7 @@
 
     <!-- Shared Multi-Page Navbar -->
     <nav class="navbar" aria-label="Primary Navigation">
-        <a href="index.html" class="logo">Islam<span> Khattab</span></a>
+        <a href="index.html" class="logo" aria-label="Islam Khattab — إسلام خطاب"><span class="lang-en">Islam<span class="logo-accent"> Khattab</span></span><span class="lang-ar">إسلام<span class="logo-accent"> خطاب</span></span></a>
         <ul class="nav-links">
             <li><a href="index.html" class="lang-en active-nav">Home</a><a href="index.html" class="lang-ar active-nav">الرئيسية</a></li>
             <li><a href="projects.html" class="lang-en">Projects</a><a href="projects.html" class="lang-ar">المشاريع</a></li>
@@ -124,7 +124,7 @@
                 <span class="lang-ar">تثبيت</span>
             </button>
             <button id="theme-toggle" title="Toggle Theme" aria-label="Toggle Dark/Light Mode"><i class="fas fa-moon"></i></button>
-            <button id="lang-toggle" title="Switch Language">English</button>
+            <button id="lang-toggle" class="lang-toggle" lang="en" title="Switch to English" aria-label="Switch to English">E</button>
             <button class="menu-btn" aria-label="Open Navigation Menu"><i class="fas fa-bars"></i></button>
         </div>
     </nav>
@@ -459,7 +459,7 @@
     <footer class="site-footer">
         <div class="footer-grid">
             <div class="footer-brand">
-                <a href="index.html" class="logo">Islam<span> Khattab</span></a>
+                <a href="index.html" class="logo" aria-label="Islam Khattab — إسلام خطاب"><span class="lang-en">Islam<span class="logo-accent"> Khattab</span></span><span class="lang-ar">إسلام<span class="logo-accent"> خطاب</span></span></a>
                 <p class="lang-en">Data Analyst &amp; Business Intelligence Specialist. Turning business data into actionable insights: data modeling, KPI development, dashboards and reporting.</p>
                 <p class="lang-ar">محلل بيانات ومتخصص ذكاء أعمال. أحوّل بيانات الأعمال إلى رؤى قابلة للتنفيذ: نمذجة بيانات وبناء مؤشرات ولوحات وتقارير.</p>
                 <div class="footer-socials">
@@ -472,11 +472,11 @@
             <div class="footer-links-col">
                 <h4 class="lang-en">Navigation</h4>
                 <h4 class="lang-ar">روابط سريعة</h4>
-                <ul>
-                    <li><a href="index.html"><span class="lang-en">Home</span><span class="lang-ar">الرئيسية</span></a></li>
-                    <li><a href="projects.html"><span class="lang-en">Projects & Case Studies</span><span class="lang-ar">المشاريع ودراسات الحالة</span></a></li>
-                    <li><a href="about.html"><span class="lang-en">About, Experience & Certs</span><span class="lang-ar">عني والخبرات والشهادات</span></a></li>
-                    <li><a href="contact.html"><span class="lang-en">Contact</span><span class="lang-ar">التواصل</span></a></li>
+                <ul class="footer-link-icons">
+                    <li><a href="index.html" data-label-en="Home" data-label-ar="الرئيسية" title="Home" aria-label="Home"><i class="fas fa-house" aria-hidden="true"></i></a></li>
+                    <li><a href="projects.html" data-label-en="Projects & Case Studies" data-label-ar="المشاريع ودراسات الحالة" title="Projects & Case Studies" aria-label="Projects & Case Studies"><i class="fas fa-diagram-project" aria-hidden="true"></i></a></li>
+                    <li><a href="about.html" data-label-en="About, Experience & Certs" data-label-ar="عني والخبرات والشهادات" title="About, Experience & Certs" aria-label="About, Experience & Certs"><i class="fas fa-user-tie" aria-hidden="true"></i></a></li>
+                    <li><a href="contact.html" data-label-en="Contact" data-label-ar="التواصل" title="Contact" aria-label="Contact"><i class="fas fa-envelope-open-text" aria-hidden="true"></i></a></li>
                 </ul>
             </div>
 

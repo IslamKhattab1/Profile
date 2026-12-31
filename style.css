@@ -159,7 +159,7 @@ body[lang="ar"] { font-family: var(--font-ar); direction: rtl; }
     z-index: 1000; transition: background-color 0.35s, border-color 0.35s;
 }
 .logo { font-size: 24px; font-weight: 700; color: var(--heading-color); white-space: nowrap; }
-.logo span { background: var(--grad-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.logo .logo-accent { background: var(--grad-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 
 .nav-links { display: flex; list-style: none; align-items: center; gap: 8px; }
 .nav-links li a {
@@ -1020,7 +1020,7 @@ body[lang="ar"] .close-btn { right: auto; left: -14px; }
 .img-box img { border: 6px solid var(--bg-color); }
 
 /* Headings: one accent colour, no gradient text */
-.logo span {
+.logo .logo-accent {
     background: var(--grad-text);
     -webkit-background-clip: text; background-clip: text;
     -webkit-text-fill-color: transparent; color: transparent;
@@ -1201,3 +1201,44 @@ section { padding: 88px 7% 56px; }
 [data-theme="light"] .footer-links-col ul a,
 [data-theme="light"] .footer-contact-list li,
 [data-theme="light"] .footer-bottom { color: var(--text-color); }
+
+/* ==========================================================================
+   Header controls and footer quick links (Dec 31 2026)
+   ========================================================================== */
+/* Language toggle matches the theme toggle: one square button, one letter */
+#theme-toggle, #lang-toggle {
+    width: 38px; height: 34px; min-width: 38px;
+    padding: 0 !important;
+    justify-content: center;
+    font-size: 14.5px;
+    font-weight: 700;
+    line-height: 1;
+}
+#lang-toggle { letter-spacing: 0; }
+
+/* Footer quick links: a row of accent icon buttons */
+.footer-links-col ul.footer-link-icons {
+    display: flex; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 12px;
+    list-style: none; margin: 4px 0 0; padding: 0;
+}
+.footer-links-col ul.footer-link-icons a,
+[data-theme="light"] .footer-links-col ul.footer-link-icons a {
+    width: 44px; height: 44px; min-width: 44px;
+    display: inline-flex; align-items: center; justify-content: center;
+    border-radius: 12px; font-size: 17px;
+    background: var(--accent-soft);
+    color: var(--main-color);
+    border: 1px solid var(--accent-border);
+    transition: background 0.3s, color 0.3s, transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+[data-theme="light"] .footer-links-col ul.footer-link-icons a { color: var(--heading-color); }
+.footer-links-col ul.footer-link-icons a:hover,
+.footer-links-col ul.footer-link-icons a:focus-visible,
+[data-theme="light"] .footer-links-col ul.footer-link-icons a:hover,
+[data-theme="light"] .footer-links-col ul.footer-link-icons a:focus-visible {
+    background: var(--accent-fill);
+    color: var(--on-accent);
+    border-color: transparent;
+    transform: translateY(-2px);
+    box-shadow: var(--card-shadow);
+}

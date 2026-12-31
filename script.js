@@ -58,8 +58,16 @@
         document.documentElement.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
         localStorage.setItem("lang", lang);
         if (langBtn) {
-            langBtn.textContent = lang === "ar" ? "English" : "عربي";
+            langBtn.textContent = lang === "ar" ? "E" : "ع";
+            langBtn.setAttribute("lang", lang === "ar" ? "en" : "ar");
+            const switchLabel = lang === "ar" ? "Switch to English" : "التبديل إلى العربية";
+            langBtn.setAttribute("title", switchLabel);
+            langBtn.setAttribute("aria-label", switchLabel);
         }
+        document.querySelectorAll(".footer-link-icons a[data-label-en]").forEach(function (a) {
+            const label = lang === "ar" ? a.getAttribute("data-label-ar") : a.getAttribute("data-label-en");
+            if (label) { a.setAttribute("title", label); a.setAttribute("aria-label", label); }
+        });
         if (typeof window.renderQuote === "function") window.renderQuote();
         window.dispatchEvent(new CustomEvent("matter:langchange", { detail: { lang } }));
     }
@@ -109,6 +117,8 @@
         const textsEn = ["Data Analyst", "Business Intelligence Specialist", "Specialising in dashboards and reports"];
         const textsAr = ["محلل بيانات", "متخصص ذكاء أعمال", "متخصص لوحات معلومات وتقارير"];
         let count = 0, idx = 0;
+        // Restart the line from the beginning when the language changes
+        window.addEventListener("matter:langchange", function () { count = 0; idx = 0; });
         (function type() {
             const lang = body.getAttribute("lang") || "en";
             const arr = lang === "ar" ? textsAr : textsEn;
