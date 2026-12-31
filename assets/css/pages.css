@@ -589,3 +589,5 @@ body[lang="ar"] .search-box input { padding: 11px 42px 11px 16px; }
     .filter-btn { flex: 0 0 auto; font-size: 13px; padding: 8px 16px; }
     .freelance-stats strong { direction: ltr; unicode-bidi: isolate; }
 }
+.nowrap { white-space: nowrap; }
+.role-meta { row-gap: 4px; }
