@@ -1,4 +1,4 @@
-const CACHE_NAME = "islam-khattab-profile-v33";
+const CACHE_NAME = "islam-khattab-profile-v34";
 const CORE_ASSETS = [
     "./",
     "./index.html",
@@ -20,17 +20,21 @@ const CORE_ASSETS = [
     "./assets/fonts/plex-arabic-700.woff2"
 ];
 
+// A new worker installs, skips the waiting phase and claims open pages, so a
+// visitor holding an older copy is moved onto the new one without a hard reload.
 self.addEventListener("install", (event) => {
+    self.skipWaiting();
     event.waitUntil(
-        caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS)).then(() => self.skipWaiting())
+        caches.open(CACHE_NAME).then((cache) => cache.addAll(CORE_ASSETS))
     );
 });
 
+// Activation drops every cache from an earlier version.
 self.addEventListener("activate", (event) => {
     event.waitUntil(
-        caches.keys().then((keys) =>
-            Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
-        ).then(() => self.clients.claim())
+        caches.keys()
+            .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+            .then(() => self.clients.claim())
     );
 });
 
@@ -39,7 +43,13 @@ self.addEventListener("fetch", (event) => {
     const url = new URL(event.request.url);
     if (url.origin !== self.location.origin) return;
 
-    if (event.request.mode === "navigate") {
+    const path = url.pathname;
+    const isFresh = event.request.mode === "navigate" ||
+        path.endsWith(".html") || path.endsWith(".css") || path.endsWith(".js") ||
+        path.endsWith(".webmanifest") || path.endsWith("/");
+
+    // Pages, styles and scripts: network first, cache only as an offline fallback
+    if (isFresh) {
         event.respondWith(
             fetch(event.request)
                 .then((res) => {
@@ -47,11 +57,13 @@ self.addEventListener("fetch", (event) => {
                     caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
                     return res;
                 })
-                .catch(() => caches.match(event.request).then((m) => m || caches.match("./offline.html")))
+                .catch(() => caches.match(event.request).then((m) => m ||
+                    (event.request.mode === "navigate" ? caches.match("./offline.html") : undefined)))
         );
         return;
     }
 
+    // Fonts and images: cache first
     event.respondWith(
         caches.match(event.request).then((cached) =>
             cached || fetch(event.request).then((res) => {
