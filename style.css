@@ -220,13 +220,6 @@ section { padding: 105px 7% 60px; position: relative; z-index: 1; }
     box-shadow: none;
 }
 .btn-outline:hover { background: var(--accent-soft); border-color: var(--main-color); color: var(--heading-color); box-shadow: var(--card-shadow); }
-.btn-whatsapp {
-    background: var(--surface-elevated);
-    box-shadow: none;
-}
-.btn-whatsapp:hover {
-    box-shadow: var(--card-shadow);
-}
 .btn-group { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
 
 /* ==========================================================================
@@ -1016,10 +1009,18 @@ body[lang="ar"] .close-btn { right: auto; left: -14px; }
     box-shadow: none;
     transform: translateY(-2px);
 }
-/* WhatsApp: palette secondary surface with the accent icon, no off-palette green */
-.btn-whatsapp, .btn-whatsapp:hover { background: var(--surface-elevated); color: var(--heading-color); border: 1px solid var(--accent-border); box-shadow: none; }
-.btn-whatsapp i { color: var(--main-color); }
-.btn-whatsapp:hover { background: var(--accent-soft); border-color: var(--main-color); box-shadow: var(--card-shadow); }
+
+/* WhatsApp: official brand green with the navy label, identical in both themes */
+.btn-whatsapp {
+    background: #25D366; border: 1px solid #25D366; color: #2B2D42;
+    box-shadow: none;
+}
+.btn-whatsapp i { color: #2B2D42; }
+.btn-whatsapp:hover {
+    background: #1EBE5B; border-color: #1EBE5B; color: #2B2D42;
+    box-shadow: var(--card-shadow);
+}
+.btn-whatsapp:hover i { color: #2B2D42; }
 .btn-group { gap: 10px; }
 
 /* The photo ring: accent gradient, blue-grey into yellow */

@@ -620,14 +620,4 @@ body[lang="ar"] .search-box input { padding: 11px 42px 11px 16px; }
 .skill-group:hover { box-shadow: var(--card-shadow); }
 .cert-card { padding: 24px; }
 .cert-issuer { color: var(--main-color); }
-/* WhatsApp button: navy secondary in light mode, palette only, no off-palette green */
-[data-theme="light"] .btn-whatsapp {
-    background: #2B2D42; border-color: #2B2D42; color: #FFFFFF;
-    box-shadow: 0 6px 16px rgba(43, 45, 66, 0.18);
-}
-[data-theme="light"] .btn-whatsapp i { color: #FFFFFF; }
-[data-theme="light"] .btn-whatsapp:hover {
-    background: #000000; border-color: #000000; color: #FFFFFF;
-    box-shadow: 0 10px 22px rgba(43, 45, 66, 0.26);
-}
-[data-theme="light"] .btn-whatsapp:hover i { color: #FFFFFF; }
+/* WhatsApp button colour is set once, for both themes, in style.css */
