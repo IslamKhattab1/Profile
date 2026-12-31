@@ -1,4 +1,60 @@
 /* ==========================================================================
+   Typography: Inter for Latin, IBM Plex Sans Arabic for Arabic.
+   Self-hosted woff2 in assets/fonts/, swap-loaded so text never blocks.
+   Every face is restricted to its own script, so Arabic always resolves to
+   IBM Plex Sans Arabic and Latin (including Latin words inside Arabic
+   sentences) always resolves to Inter. Nothing falls through to a third face.
+   ========================================================================== */
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url('assets/fonts/inter-latin-var.woff2') format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400 700;
+    font-display: swap;
+    src: url('assets/fonts/inter-latin-ext-var.woff2') format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+    font-family: 'IBM Plex Sans Arabic';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('assets/fonts/plex-arabic-400.woff2') format('woff2');
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+    font-family: 'IBM Plex Sans Arabic';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url('assets/fonts/plex-arabic-500.woff2') format('woff2');
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+    font-family: 'IBM Plex Sans Arabic';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url('assets/fonts/plex-arabic-600.woff2') format('woff2');
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+@font-face {
+    font-family: 'IBM Plex Sans Arabic';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('assets/fonts/plex-arabic-700.woff2') format('woff2');
+    unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}
+
+/* ==========================================================================
    Islam Khattab — Profile theme: navy #2B2D42 base, blue-grey #8D99AE, yellow #F8F32B accent
    ========================================================================== */
 /* ==========================================================================
@@ -44,8 +100,10 @@
     --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 26px rgba(0, 0, 0, 0.30);
     --glow-shadow: 0 8px 22px rgba(248, 243, 43, 0.12);
     --btn-hover-shadow: 0 10px 24px rgba(248, 243, 43, 0.20);
-    --font-en: 'Manrope', sans-serif;
-    --font-ar: 'Manrope', 'Tajawal', sans-serif;
+    --font-latin: 'Inter', 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-arabic: 'IBM Plex Sans Arabic', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-en: var(--font-latin);
+    --font-ar: var(--font-arabic);
 }
 
 [data-theme="light"] {
@@ -434,7 +492,7 @@ body[lang="ar"] .timeline-item:nth-child(even) .timeline-dot { right: -9px; left
 .timeline-list { margin-top: 10px; padding-left: 18px; list-style: none; }
 body[lang="ar"] .timeline-list { padding-left: 0; padding-right: 18px; }
 .timeline-list li { color: var(--text-muted); margin-bottom: 8px; font-size: 14px; line-height: 1.6; position: relative; }
-.timeline-list li::before { content: '▹'; position: absolute; left: -18px; color: var(--main-color); font-weight: bold; }
+.timeline-list li::before { content: '▹'; position: absolute; left: -18px; color: var(--main-color); font-weight: 700; }
 body[lang="ar"] .timeline-list li::before { left: auto; right: -18px; content: '◃'; }
 
 /* Testimonials & Feedback Slider */
@@ -923,7 +981,7 @@ body[lang="ar"] .close-btn { right: auto; left: -14px; }
 .pkg-name { color: var(--heading-color); font-size: 21px; }
 .pkg-for { color: var(--text-muted); font-size: 14px; line-height: 1.7; }
 .pkg-price { display: flex; align-items: baseline; gap: 10px; }
-.pkg-price .now { color: var(--main-color); font-size: 34px; font-weight: 800; }
+.pkg-price .now { color: var(--main-color); font-size: 34px; font-weight: 700; }
 .pkg-price .was { color: var(--text-muted); text-decoration: line-through; font-size: 17px; }
 .pkg-meta { display: flex; gap: 16px; flex-wrap: wrap; color: var(--text-color); font-size: 13.5px; }
 .pkg-meta i { color: var(--main-color); margin-inline-end: 5px; }
@@ -1267,3 +1325,104 @@ section { padding: 88px 7% 56px; }
     transform: translateY(-2px);
     box-shadow: var(--card-shadow);
 }
+
+
+/* ==========================================================================
+   Typography system (Dec 31 2026)
+   One scale, both languages. Inter for Latin, IBM Plex Sans Arabic for Arabic.
+   Weights: 700 hero and section titles, 600 smaller headings, 400 body,
+   500 navigation links and buttons.
+   ========================================================================== */
+:root {
+    --fs-hero: clamp(34px, 5.4vw, 50px);
+    --fs-page-title: clamp(30px, 4.8vw, 42px);
+    --fs-h2: clamp(26px, 4.2vw, 36px);
+    --fs-h3: clamp(18px, 2.4vw, 23px);
+    --fs-body: 16.5px;
+    --fs-small: 13.5px;
+    --fs-btn: 14.5px;
+    --lh-latin-body: 1.7;
+    --lh-arabic-body: 1.95;
+    --lh-arabic-heading: 1.45;
+}
+
+/* Form controls inherit the page stack instead of the browser default */
+button, input, select, textarea { font-family: inherit; }
+
+/* The root element carries the stack too, so nothing can inherit a UA default */
+html { font-family: var(--font-latin); }
+html[lang="ar"], html[dir="rtl"] { font-family: var(--font-arabic); }
+
+/* Body copy: regular weight, calm leading */
+body, p, li, .section-subtitle, .bio-block p, .timeline-content p,
+.pillar-box p, .pillar-box li, .path-card p, .project-card p,
+.testi-card p, .review-card p, .faq-item p, .step p {
+    font-weight: 400;
+    line-height: var(--lh-latin-body);
+}
+
+/* Level 1: hero and section titles */
+.home-text h1, .page-hero h1, .diploma-hero h1, .heading,
+.diploma-spotlight h2, .final-cta-box h2, .metric-card h3,
+.brand-box h3, .contact-info-panel h3, .bio-block h4, .skill-info h4,
+.modal-info-container h3, .logo {
+    font-weight: 700;
+}
+
+/* Level 2: smaller headings */
+.home-text h3, .about-headline h3, .service-card h3, .project-info h3,
+.cert-info h3, .timeline-content h3, .feedback-gallery h3, .testi-author h4,
+.footer-links-col h4, .case-study-block h4, .step h4, .faq-item h4,
+.course-sidebar h3, .quick-card h3, .lecture-titles h3, .pillar-box h4,
+.deliverable-card h4, .sidebar-audience h4, .mr-chart-title h3,
+.path-card h3, .hero-badge, .focus-chip, .tag {
+    font-weight: 600;
+}
+
+/* Navigation links and buttons */
+.nav-links li a, .btn, .btn-outline, .filter-btn, .cert-btn,
+.nav-controls button, .f-slider-btn, .open-dashboard-btn, .github-link-btn,
+.quote-form button, .btn-group a {
+    font-weight: 500;
+}
+
+/* The WhatsApp label keeps semibold: white on the brand green needs the weight */
+.btn-whatsapp, .btn-whatsapp i { font-weight: 600; }
+
+/* One size scale */
+.home-text h1 { font-size: var(--fs-hero); }
+.page-hero h1, .diploma-hero h1 { font-size: var(--fs-page-title); }
+.heading, .diploma-spotlight h2, .final-cta-box h2 { font-size: var(--fs-h2); }
+.home-text h3, .about-headline h3 { font-size: var(--fs-h3); }
+.home-text p, .section-subtitle { font-size: var(--fs-body); }
+.btn { font-size: var(--fs-btn); }
+.metric-card h3 { font-variant-numeric: tabular-nums; }
+
+/* Arabic: more leading, never tracked out, no clipped diacritics or descenders */
+body[lang="ar"] { line-height: var(--lh-arabic-body); letter-spacing: 0; }
+body[lang="ar"] p, body[lang="ar"] li, body[lang="ar"] .section-subtitle,
+body[lang="ar"] .home-text p, body[lang="ar"] .bio-block p,
+body[lang="ar"] .path-card p, body[lang="ar"] .project-card p,
+body[lang="ar"] .testi-card p, body[lang="ar"] .review-card p,
+body[lang="ar"] .faq-item p, body[lang="ar"] .step p {
+    line-height: var(--lh-arabic-body);
+    letter-spacing: 0;
+}
+body[lang="ar"] h1, body[lang="ar"] h2, body[lang="ar"] h3, body[lang="ar"] h4,
+body[lang="ar"] .heading, body[lang="ar"] .home-text h1, body[lang="ar"] .home-text h3,
+body[lang="ar"] .page-hero h1, body[lang="ar"] .diploma-hero h1,
+body[lang="ar"] .section-subtitle, body[lang="ar"] .logo,
+body[lang="ar"] .nav-links li a, body[lang="ar"] .btn {
+    letter-spacing: 0;
+}
+body[lang="ar"] h1, body[lang="ar"] h2, body[lang="ar"] .heading,
+body[lang="ar"] .home-text h1, body[lang="ar"] .page-hero h1,
+body[lang="ar"] .diploma-hero h1 {
+    line-height: var(--lh-arabic-heading);
+    padding-block: 0.06em;
+}
+body[lang="ar"] h3, body[lang="ar"] h4, body[lang="ar"] .home-text h3,
+body[lang="ar"] .about-headline h3 {
+    line-height: 1.6;
+}
+body[lang="ar"] .metric-card h3 { line-height: 1.3; }

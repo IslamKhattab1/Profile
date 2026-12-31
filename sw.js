@@ -1,4 +1,4 @@
-const CACHE_NAME = "islam-khattab-profile-v15";
+const CACHE_NAME = "islam-khattab-profile-v16";
 const CORE_ASSETS = [
     "./",
     "./index.html",
@@ -11,7 +11,13 @@ const CORE_ASSETS = [
     "./script.js",
     "./assets/js/projects.js",
     "./assets/data/projects-data.js",
-    "./manifest.webmanifest"
+    "./manifest.webmanifest",
+    "./assets/fonts/inter-latin-var.woff2",
+    "./assets/fonts/inter-latin-ext-var.woff2",
+    "./assets/fonts/plex-arabic-400.woff2",
+    "./assets/fonts/plex-arabic-500.woff2",
+    "./assets/fonts/plex-arabic-600.woff2",
+    "./assets/fonts/plex-arabic-700.woff2"
 ];
 
 self.addEventListener("install", (event) => {
