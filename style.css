@@ -1180,13 +1180,13 @@ section { padding: 88px 7% 56px; }
     color: var(--text-color);
 }
 
-/* Light mode: star rows keep the accent fill but get a thin dark outline so they read on white */
+/* Light mode: stars become solid gold-amber with a soft warm shadow so they read on white */
 [data-theme="light"] .review-stars,
 [data-theme="light"] .star-rating label,
 [data-theme="light"] .star-rating input:checked ~ label {
-    color: var(--accent-amber);
-    -webkit-text-stroke: 0.9px #8A8600;
-    text-shadow: 0 1px 2px rgba(43, 45, 66, 0.22);
+    color: #E0A106;
+    -webkit-text-stroke: 0;
+    text-shadow: 0 2px 6px rgba(200, 140, 10, 0.35);
 }
 
 /* Yellow never sits as text on white */
