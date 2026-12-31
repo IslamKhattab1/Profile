@@ -16,9 +16,9 @@
     const themeBtn = document.getElementById("theme-toggle");
     function syncDarkMatterThemeExtras(theme) {
         const isLight = theme === "light";
-        const pColor = isLight ? "#4F46E5" : "#818CF8";
+        const pColor = isLight ? "#9A9700" : "#C8F751";
         const tcMeta = document.querySelector('meta[name="theme-color"]');
-        if (tcMeta) tcMeta.setAttribute("content", isLight ? "#FAFAFC" : "#0B0D14");
+        if (tcMeta) tcMeta.setAttribute("content", isLight ? "#FBFAF4" : "#08090A");
         if (window.pJSDom && window.pJSDom.length > 0) {
             try {
                 const pJS = window.pJSDom[0].pJS;
@@ -425,11 +425,11 @@
         particlesJS("particles-js", {
             particles: {
                 number: { value: 40, density: { enable: true, value_area: 900 } },
-                color: { value: (body.getAttribute("data-theme") === "light" ? "#4F46E5" : "#818CF8") },
+                color: { value: (body.getAttribute("data-theme") === "light" ? "#9A9700" : "#C8F751") },
                 shape: { type: "circle" },
                 opacity: { value: 0.28 },
                 size: { value: 3, random: true },
-                line_linked: { enable: true, distance: 150, color: (body.getAttribute("data-theme") === "light" ? "#4F46E5" : "#818CF8"), opacity: 0.18, width: 1.2 },
+                line_linked: { enable: true, distance: 150, color: (body.getAttribute("data-theme") === "light" ? "#9A9700" : "#C8F751"), opacity: 0.14, width: 1.1 },
                 move: { enable: true, speed: 1.3, random: true, out_mode: "out" }
             },
             interactivity: {
