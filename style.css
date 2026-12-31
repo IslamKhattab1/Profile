@@ -1588,3 +1588,13 @@ body[lang="ar"] .company-note p { line-height: 1.95; }
     .focus-strip { grid-template-columns: minmax(0, 1fr); gap: 10px; }
     .focus-strip .focus-chip { min-height: 56px; padding: 10px 14px; font-size: 13px; }
 }
+
+/* Contact info rows: one icon weight and one icon size across email, WhatsApp,
+   location and LinkedIn, each on the same 22px icon column */
+.contact-info-panel li i {
+    font-size: 16px;
+    width: 22px;
+    min-width: 22px;
+    text-align: center;
+    line-height: 1;
+}
