@@ -61,12 +61,16 @@
         if (titleEn && titleAr) document.title = lang === "ar" ? titleAr : titleEn;
         localStorage.setItem("lang", lang);
         if (langBtn) {
-            langBtn.textContent = lang === "ar" ? "E" : "ع";
+            langBtn.textContent = lang === "ar" ? "EN" : "ع";
             langBtn.setAttribute("lang", lang === "ar" ? "en" : "ar");
             const switchLabel = lang === "ar" ? "Switch to English" : "التبديل إلى العربية";
             langBtn.setAttribute("title", switchLabel);
             langBtn.setAttribute("aria-label", switchLabel);
         }
+        document.querySelectorAll("[data-ph-en]").forEach(function (el) {
+            const ph = lang === "ar" ? el.getAttribute("data-ph-ar") : el.getAttribute("data-ph-en");
+            if (ph) el.setAttribute("placeholder", ph);
+        });
         document.querySelectorAll(".footer-link-icons a[data-label-en]").forEach(function (a) {
             const label = lang === "ar" ? a.getAttribute("data-label-ar") : a.getAttribute("data-label-en");
             if (label) { a.setAttribute("title", label); a.setAttribute("aria-label", label); }
