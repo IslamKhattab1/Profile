@@ -222,10 +222,10 @@ section { padding: 105px 7% 60px; position: relative; z-index: 1; }
 .btn-outline:hover { background: var(--accent-soft); border-color: var(--main-color); color: var(--heading-color); box-shadow: var(--card-shadow); }
 .btn-whatsapp {
     background: var(--surface-elevated);
-    box-shadow: 0 8px 20px rgba(16, 185, 129, 0.22);
+    box-shadow: none;
 }
 .btn-whatsapp:hover {
-    box-shadow: 0 10px 26px rgba(16, 185, 129, 0.36);
+    box-shadow: var(--card-shadow);
 }
 .btn-group { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
 
