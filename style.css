@@ -71,7 +71,7 @@
     --accent-amber: #F8F32B;
     --accent-rose: #8D99AE;
     --main-gradient: linear-gradient(135deg, #8D99AE 0%, #F8F32B 100%);
-    --grad-text: linear-gradient(115deg, #2B2D42 0%, #8D99AE 100%);
+    --grad-text: linear-gradient(115deg, #2B2D42 0%, #5C6378 100%);
     --panel-gradient: linear-gradient(150deg, rgba(43, 45, 66, 0.06) 0%, rgba(141, 153, 174, 0.10) 100%);
     --btn-bg: #F8F32B;
     --btn-bg-hover: #EFEA12;
@@ -159,7 +159,7 @@ body[lang="ar"] { font-family: var(--font-ar); direction: rtl; }
     z-index: 1000; transition: background-color 0.35s, border-color 0.35s;
 }
 .logo { font-size: 24px; font-weight: 700; color: var(--heading-color); white-space: nowrap; }
-.logo span { background: var(--main-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.logo span { background: var(--grad-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 
 .nav-links { display: flex; list-style: none; align-items: center; gap: 8px; }
 .nav-links li a {
@@ -202,7 +202,7 @@ body[lang="ar"] { font-family: var(--font-ar); direction: rtl; }
    ========================================================================== */
 section { padding: 105px 7% 60px; position: relative; z-index: 1; }
 .heading { text-align: center; font-size: 42px; margin-bottom: 50px; font-weight: 700; color: var(--heading-color); }
-.heading span { background: var(--main-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.heading span { background: var(--grad-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 .section-subtitle {
     text-align: center; max-width: 680px; margin: -35px auto 45px;
     color: var(--text-muted); font-size: 16px; line-height: 1.7;
@@ -295,7 +295,7 @@ body[lang="ar"] .home-text p { max-width: 100%; }
 .about-headline { text-align: center; margin-bottom: 42px; padding: 0 16px; }
 .about-headline h3 {
     font-size: 25px; line-height: 1.65; font-weight: 600; font-style: italic;
-    background: var(--main-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    background: var(--grad-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent;
 }
 .about-bio { display: flex; gap: 26px; margin-bottom: 42px; }
 .bio-block {
@@ -478,7 +478,7 @@ body[lang="ar"] .timeline-list li::before { left: auto; right: -18px; content: '
 /* Community & YouTube */
 .community-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; max-width: 1120px; margin: 0 auto; align-items: center; }
 .brand-box { background: var(--second-bg-color); padding: 42px; border-radius: 20px; border: 1px solid var(--card-border); box-shadow: var(--card-shadow); }
-.brand-box h3 { background: var(--main-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 16px; font-size: 27px; }
+.brand-box h3 { background: var(--grad-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 16px; font-size: 27px; }
 .brand-box p { color: var(--text-muted); line-height: 1.8; }
 .video-grid { display: flex; flex-direction: column; gap: 20px; }
 .video-wrapper { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; border-radius: 16px; border: 1px solid var(--card-border); box-shadow: var(--card-shadow); }
