@@ -1068,34 +1068,25 @@ body[lang="ar"] .close-btn { right: auto; left: -14px; }
     transform: translateY(-2px);
 }
 
-/* WhatsApp: the site's secondary button in the accent family. It sits next to a
-   solid accent primary in every card it appears in, so it takes the same shape,
-   padding, radius and weight and only changes treatment, never colour family. */
+/* WhatsApp: the official brand green, solid, with a white label and a white icon.
+   Only the fill is brand-specific: shape, padding, radius, font size, weight, icon
+   size and label position stay those of the button system, so it sits level with
+   its neighbour and keeps the same width in a card pair. */
 .btn-whatsapp {
-    background: rgba(248, 243, 43, 0.26);
-    border: 1px solid rgba(248, 243, 43, 0.42);
-    color: var(--heading-color);
+    background: #25D366;
+    border: 1px solid #25D366;
+    color: #FFFFFF;
     box-shadow: none;
     text-shadow: none;
 }
-.btn-whatsapp i { color: var(--main-color); }
+.btn-whatsapp i { color: #FFFFFF; }
 .btn-whatsapp:hover {
-    background: rgba(248, 243, 43, 0.38);
-    border-color: rgba(248, 243, 43, 0.65);
-    color: var(--heading-color);
+    background: #1DA851;
+    border-color: #1DA851;
+    color: #FFFFFF;
     box-shadow: var(--card-shadow);
 }
-.btn-whatsapp:hover i { color: var(--main-color); }
-/* On white a yellow hairline disappears, so the light theme keeps the same pale
-   yellow fill and lets a neutral hairline do the edging */
-[data-theme="light"] .btn-whatsapp {
-    background: rgba(248, 243, 43, 0.30);
-    border-color: rgba(43, 45, 66, 0.16);
-}
-[data-theme="light"] .btn-whatsapp:hover {
-    background: rgba(248, 243, 43, 0.45);
-    border-color: rgba(43, 45, 66, 0.28);
-}
+.btn-whatsapp:hover i { color: #FFFFFF; }
 .btn-group { gap: 10px; }
 
 /* The photo ring: accent gradient, blue-grey into yellow */
