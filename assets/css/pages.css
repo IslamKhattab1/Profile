@@ -603,7 +603,11 @@ body[lang="ar"] .search-box input { padding: 11px 42px 11px 16px; }
 /* ==========================================================================
    Theme refresh on sub-pages: one lime accent, calmer surfaces
    ========================================================================== */
-.page-hero h1 span { background: none; -webkit-text-fill-color: currentColor; color: var(--main-color); }
+.page-hero h1 span {
+    background: var(--grad-text);
+    -webkit-background-clip: text; background-clip: text;
+    -webkit-text-fill-color: transparent; color: transparent;
+}
 .page-hero-badge { background: var(--accent-soft); border-color: var(--accent-border); color: var(--main-color); }
 .role-tag { background: var(--btn-bg); color: var(--btn-ink); }
 .step-n { background: var(--btn-bg); color: var(--btn-ink); }
@@ -616,5 +620,4 @@ body[lang="ar"] .search-box input { padding: 11px 42px 11px 16px; }
 .skill-group:hover { box-shadow: var(--card-shadow); }
 .cert-card { padding: 24px; }
 .cert-issuer { color: var(--main-color); }
-[data-theme="light"] .page-hero h1 span { color: #6E6C00; }
 [data-theme="light"] .btn-whatsapp { background: #0E7A41; }

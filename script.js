@@ -16,9 +16,9 @@
     const themeBtn = document.getElementById("theme-toggle");
     function syncDarkMatterThemeExtras(theme) {
         const isLight = theme === "light";
-        const pColor = isLight ? "#9A9700" : "#C8F751";
+        const pColor = isLight ? "#0891B2" : "#38BDF8";
         const tcMeta = document.querySelector('meta[name="theme-color"]');
-        if (tcMeta) tcMeta.setAttribute("content", isLight ? "#FBFAF4" : "#08090A");
+        if (tcMeta) tcMeta.setAttribute("content", isLight ? "#F6F8FB" : "#0B1017");
         if (window.pJSDom && window.pJSDom.length > 0) {
             try {
                 const pJS = window.pJSDom[0].pJS;
@@ -106,7 +106,7 @@
     // 5. Typewriter Effect (Home Page)
     const typewriterEl = document.getElementById("typewriter");
     if (typewriterEl) {
-        const textsEn = ["Data Analyst", "Business Intelligence Specialist", "Dashboard & Reporting Specialist"];
+        const textsEn = ["Data Analyst", "Business Intelligence Specialist", "Specialising in dashboards and reports"];
         const textsAr = ["محلل بيانات", "متخصص ذكاء أعمال", "متخصص لوحات معلومات وتقارير"];
         let count = 0, idx = 0;
         (function type() {
@@ -425,11 +425,11 @@
         particlesJS("particles-js", {
             particles: {
                 number: { value: 40, density: { enable: true, value_area: 900 } },
-                color: { value: (body.getAttribute("data-theme") === "light" ? "#9A9700" : "#C8F751") },
+                color: { value: (body.getAttribute("data-theme") === "light" ? "#0891B2" : "#38BDF8") },
                 shape: { type: "circle" },
                 opacity: { value: 0.28 },
                 size: { value: 3, random: true },
-                line_linked: { enable: true, distance: 150, color: (body.getAttribute("data-theme") === "light" ? "#9A9700" : "#C8F751"), opacity: 0.14, width: 1.1 },
+                line_linked: { enable: true, distance: 150, color: (body.getAttribute("data-theme") === "light" ? "#0891B2" : "#38BDF8"), opacity: 0.14, width: 1.1 },
                 move: { enable: true, speed: 1.3, random: true, out_mode: "out" }
             },
             interactivity: {

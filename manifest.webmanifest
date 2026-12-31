@@ -4,8 +4,8 @@
   "description": "Data Analyst & Business Intelligence Specialist — dashboards, data preparation and performance reporting.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#08090A",
-  "theme_color": "#C8F751",
+  "background_color": "#0B1017",
+  "theme_color": "#1D4ED8",
   "icons": [
     {
       "src": "images/icon-192.png",
