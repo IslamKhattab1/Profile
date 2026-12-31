@@ -1194,7 +1194,7 @@ section { padding: 88px 7% 56px; }
 [data-theme="light"] .img-box { box-shadow: 0 0 0 1px var(--accent-border), 0 10px 24px rgba(43, 45, 66, 0.10); }
 [data-theme="light"] .btn-outline:hover { background: var(--accent-soft); }
 .grad-text { background: var(--grad-text); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
-::selection { background: var(--main-gradient); color: var(--btn-ink); }
+::selection { background: var(--btn-bg); color: var(--btn-ink); }
 
 /* ==========================================================================
    Palette v4 (Dec 31 2026): #2B2D42 base, #8D99AE secondary, #F8F32B accent
@@ -1487,3 +1487,10 @@ body[lang="ar"] .company-note p { line-height: 1.95; }
         margin: 0;
     }
 }
+
+/* Text selection: one solid accent highlight in both themes, with the dark ink
+   the buttons use, so a selection reads at a glance on the dark background and
+   the selected text stays legible. The old rule painted a gradient, which
+   ::selection ignores, so it fell back to the browser default. */
+::selection { background: var(--btn-bg); color: var(--btn-ink); text-shadow: none; }
+::-moz-selection { background: var(--btn-bg); color: var(--btn-ink); text-shadow: none; }
