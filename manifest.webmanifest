@@ -1,0 +1,23 @@
+{
+  "name": "Islam Khattab | Data Analyst & BI Specialist",
+  "short_name": "Islam Khattab",
+  "description": "Data Analyst & Business Intelligence Specialist — dashboards, data preparation and performance reporting.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0B0D14",
+  "theme_color": "#818CF8",
+  "icons": [
+    {
+      "src": "images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
