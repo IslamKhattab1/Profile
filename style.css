@@ -1529,26 +1529,9 @@ body[lang="ar"] .company-note p { line-height: 1.95; }
 .dual-path .path-card { display: flex; flex-direction: column; padding-bottom: 38px; }
 .dual-path .path-card > .btn-group { margin-top: auto; padding-top: 6px; }
 
-/* WhatsApp everywhere carries the official brand green with a white icon: the
-   card buttons, the floating side rail and the social circles in the hero and
-   footer. Nothing else in those icon sets changes. */
-.social-links a[aria-label="WhatsApp"],
-.footer-socials a[aria-label="WhatsApp"],
-.social-icon.whatsapp {
-    background: #25D366;
-    border-color: #25D366;
-    color: #FFFFFF;
-}
-.social-links a[aria-label="WhatsApp"]:hover,
-.footer-socials a[aria-label="WhatsApp"]:hover,
-.social-icon.whatsapp:hover {
-    background: #1DA851;
-    border-color: #1DA851;
-    color: #FFFFFF;
-}
-.social-links a[aria-label="WhatsApp"] i,
-.footer-socials a[aria-label="WhatsApp"] i,
-.social-icon.whatsapp i { color: #FFFFFF; }
+/* Round contact-icon rows stay one set: every icon circle keeps the neutral fill,
+   border, icon colour, size and hover. Brand green belongs to the WhatsApp action
+   button only, never to the icon circles. */
 
 /* Core focus areas: an aligned capability grid on the same container as the cards,
    instead of a ragged cloud of pills. One icon slot per tile, one text column,
