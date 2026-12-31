@@ -1211,7 +1211,9 @@ section { padding: 88px 7% 56px; }
     color: var(--on-accent);
     border-color: transparent;
 }
-[data-theme="light"] .filter-btn { background: #FFFFFF; }
+/* Light theme: only the idle chips are white; the active chip keeps the accent
+   fill it has in dark mode, so a selected filter never reads as unstyled */
+[data-theme="light"] .filter-btn:not(.active):not(:hover) { background: #FFFFFF; }
 
 /* Light mode: body copy in navy so it stays readable on white,
    #8D99AE is kept for labels, meta and captions */
