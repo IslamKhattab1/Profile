@@ -1180,6 +1180,15 @@ section { padding: 88px 7% 56px; }
     color: var(--text-color);
 }
 
+/* Light mode: star rows keep the accent fill but get a thin dark outline so they read on white */
+[data-theme="light"] .review-stars,
+[data-theme="light"] .star-rating label,
+[data-theme="light"] .star-rating input:checked ~ label {
+    color: var(--accent-amber);
+    -webkit-text-stroke: 0.9px #8A8600;
+    text-shadow: 0 1px 2px rgba(43, 45, 66, 0.22);
+}
+
 /* Yellow never sits as text on white */
 [data-theme="light"] .highlight,
 [data-theme="light"] span.highlight { color: var(--heading-color); background: linear-gradient(transparent 62%, rgba(248, 243, 43, 0.55) 62%); }
