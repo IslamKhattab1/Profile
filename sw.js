@@ -1,4 +1,4 @@
-const CACHE_NAME = "islam-khattab-profile-v28";
+const CACHE_NAME = "islam-khattab-profile-v29";
 const CORE_ASSETS = [
     "./",
     "./index.html",

@@ -1496,3 +1496,7 @@ body[lang="ar"] .company-note p { line-height: 1.95; }
    ::selection ignores, so it fell back to the browser default. */
 ::selection { background: var(--btn-bg); color: var(--btn-ink); text-shadow: none; }
 ::-moz-selection { background: var(--btn-bg); color: var(--btn-ink); text-shadow: none; }
+
+/* Skills block: same container and gutters as the cards above it, so the two
+   rows line up edge to edge instead of the skills row sitting inset */
+#skills .skills-groups { max-width: 1120px; padding: 0; margin: 0 auto; }
