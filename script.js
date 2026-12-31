@@ -16,6 +16,12 @@
     const themeBtn = document.getElementById("theme-toggle");
     function syncDarkMatterThemeExtras(theme) {
         const isLight = theme === "light";
+        const heroPortrait = document.getElementById("hero-portrait");
+        if (heroPortrait) {
+            const next = isLight ? heroPortrait.getAttribute("data-src-light")
+                                 : heroPortrait.getAttribute("data-src-dark");
+            if (next && heroPortrait.getAttribute("src") !== next) heroPortrait.setAttribute("src", next);
+        }
         const pColor = isLight ? "#8D99AE" : "#F8F32B";
         const tcMeta = document.querySelector('meta[name="theme-color"]');
         if (tcMeta) tcMeta.setAttribute("content", isLight ? "#FFFFFF" : "#2B2D42");

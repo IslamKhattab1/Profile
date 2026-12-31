@@ -174,8 +174,16 @@
 
             <div class="home-img" data-aos="fade-left">
                 <div class="img-box">
-                    <img class="portrait portrait-dark" src="images/islam-khattab-dark.jpg" alt="Islam Khattab, Data Analyst and Business Intelligence Specialist" width="360" height="360" decoding="async">
-                    <img class="portrait portrait-light" src="images/islam-khattab-light.jpg" alt="" aria-hidden="true" width="360" height="360" decoding="async">
+                    <img id="hero-portrait" src="images/islam-khattab-dark.jpg"
+                         data-src-dark="images/islam-khattab-dark.jpg"
+                         data-src-light="images/islam-khattab-light.jpg"
+                         alt="Islam Khattab, Data Analyst and Business Intelligence Specialist" width="360" height="360" decoding="async">
+                    <script>
+                        (function () {
+                            var el = document.getElementById("hero-portrait");
+                            try { if ((localStorage.getItem("theme") || "dark") === "light") el.src = el.getAttribute("data-src-light"); } catch (e) {}
+                        })();
+                    </script>
                 </div>
             </div>
         </section>
