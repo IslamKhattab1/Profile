@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>المشاريع ودراسات الحالة | إسلام خطاب</title>
-    <meta name="description" content="مشاريع إسلام خطاب: لوحات معلومات ودراسات حالة في المبيعات والعمليات ومتابعة الخدمة وأثر التدريب، بـ Excel وPower BI وLooker Studio.">
+    <title>Projects &amp; Case Studies | Islam Khattab — Data Analyst &amp; BI Specialist</title>
+    <meta name="description" content="Case studies by Islam Khattab, Data Analyst and BI Specialist: sales analytics, HR analytics, operational dashboards, residential occupancy, business performance reporting and service monitoring in Excel, Power BI and Looker Studio. Each one with the business problem, the data, the approach and the impact.">
     <meta name="author" content="Islam Khattab">
     <meta name="theme-color" content="#0B0D14">
     <link rel="canonical" href="https://islamkhattab1.github.io/Profile/projects.html">
@@ -12,7 +12,7 @@
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://islamkhattab1.github.io/Profile/projects.html">
     <meta property="og:title" content="Projects & Case Studies | Islam Khattab">
-    <meta property="og:description" content="Dashboards and case studies across sales, operations, service monitoring and training impact.">
+    <meta property="og:description" content="Case studies across sales analytics, HR analytics, operations, residential occupancy, business performance reporting and service monitoring.">
     <meta property="og:image" content="https://islamkhattab1.github.io/Profile/images/islam-khattab.jpg">
     <meta name="twitter:card" content="summary_large_image">
 
@@ -73,26 +73,21 @@
         <header class="page-hero">
             <span class="page-hero-badge">
                 <i class="fas fa-layer-group"></i>
-                <span class="lang-en">Excel · Power BI · Looker Studio</span>
-                <span class="lang-ar">إكسيل · Power BI · Looker Studio</span>
+                <span class="lang-en">Sales · HR · Operations · Real Estate · Service</span>
+                <span class="lang-ar">مبيعات · موارد بشرية · عمليات · عقارات · خدمة</span>
             </span>
             <h1><span class="lang-en">Projects & <span>Case Studies</span></span><span class="lang-ar">المشاريع و<span>دراسات الحالة</span></span></h1>
-            <p class="lang-en">Filter by tool or search by skill (e.g. Power Query, DAX, KPI, dashboard) to open each project and read the problem, what was built, and what changed.</p>
-            <p class="lang-ar">فلتر المشاريع حسب الأداة أو ابحث بالمهارة (مثل Power Query أو DAX أو KPI) لتفتح المشروع وتقرأ المشكلة وما تم بناؤه والنتيجة.</p>
+            <p class="lang-en">Every project is a full case study: the business problem, the objective, the data and tools, the analytical approach, the dashboard, the key insights and the impact. Filter by area or search by tool.</p>
+            <p class="lang-ar">كل مشروع دراسة حالة كاملة: مشكلة العمل، والهدف، والبيانات والأدوات، والمنهج التحليلي، واللوحة، وأهم الرؤى، والأثر. فلتر بحسب المجال أو ابحث بالأداة.</p>
         </header>
 
         <section style="padding-top: 20px;">
             <div class="projects-toolbar">
-                <div class="filter-buttons" style="margin-bottom: 0;">
-                    <button class="filter-btn active" data-filter="all">All</button>
-                    <button class="filter-btn" data-filter="excel">Excel</button>
-                    <button class="filter-btn" data-filter="powerbi">Power BI</button>
-                    <button class="filter-btn" data-filter="looker">Looker Studio</button>
-                </div>
+                <div class="filter-buttons" id="projects-filters" style="margin-bottom: 0;"></div>
 
                 <div class="search-box">
                     <i class="fas fa-search"></i>
-                    <input type="text" id="projects-search" placeholder="Search projects, DAX, KPI..." aria-label="Search projects">
+                    <input type="text" id="projects-search" placeholder="Search projects, tools, KPIs..." aria-label="Search projects">
                 </div>
             </div>
 
@@ -134,15 +129,27 @@
                 <div class="modal-info-container">
                     <h3><span class="lang-en" id="modal-title-en">Project Title</span><span class="lang-ar" id="modal-title-ar">عنوان المشروع</span></h3>
                     <div class="case-study-block">
-                        <h4><i class="fas fa-exclamation-triangle"></i> <span class="lang-en">The Problem</span><span class="lang-ar">المشكلة</span></h4>
+                        <h4><i class="fas fa-exclamation-triangle"></i> <span class="lang-en">Business Problem</span><span class="lang-ar">مشكلة العمل</span></h4>
                         <p><span class="lang-en" id="modal-prob-en"></span><span class="lang-ar" id="modal-prob-ar"></span></p>
                     </div>
                     <div class="case-study-block">
-                        <h4><i class="fas fa-lightbulb"></i> <span class="lang-en">The Solution</span><span class="lang-ar">الحل</span></h4>
-                        <p><span class="lang-en" id="modal-sol-en"></span><span class="lang-ar" id="modal-sol-ar"></span></p>
+                        <h4><i class="fas fa-bullseye"></i> <span class="lang-en">Project Objective</span><span class="lang-ar">هدف المشروع</span></h4>
+                        <p><span class="lang-en" id="modal-obj-en"></span><span class="lang-ar" id="modal-obj-ar"></span></p>
                     </div>
                     <div class="case-study-block">
-                        <h4><i class="fas fa-chart-line"></i> <span class="lang-en">The Impact</span><span class="lang-ar">النتيجة والأثر</span></h4>
+                        <h4><i class="fas fa-database"></i> <span class="lang-en">Data & Tools</span><span class="lang-ar">البيانات والأدوات</span></h4>
+                        <p><span class="lang-en" id="modal-data-en"></span><span class="lang-ar" id="modal-data-ar"></span></p>
+                    </div>
+                    <div class="case-study-block">
+                        <h4><i class="fas fa-diagram-project"></i> <span class="lang-en">Analytical Approach</span><span class="lang-ar">المنهج التحليلي</span></h4>
+                        <p><span class="lang-en" id="modal-appr-en"></span><span class="lang-ar" id="modal-appr-ar"></span></p>
+                    </div>
+                    <div class="case-study-block">
+                        <h4><i class="fas fa-lightbulb"></i> <span class="lang-en">Key Insights</span><span class="lang-ar">أهم الرؤى</span></h4>
+                        <p><span class="lang-en" id="modal-ins-en"></span><span class="lang-ar" id="modal-ins-ar"></span></p>
+                    </div>
+                    <div class="case-study-block">
+                        <h4><i class="fas fa-chart-line"></i> <span class="lang-en">Business Impact</span><span class="lang-ar">الأثر على العمل</span></h4>
                         <p><span class="lang-en" id="modal-imp-en"></span><span class="lang-ar" id="modal-imp-ar"></span></p>
                     </div>
                     <a href="#" download id="modal-download-btn" class="btn" style="display: none; margin-top: 20px; width: 100%; text-align: center; justify-content: center; gap: 10px;">
@@ -159,8 +166,8 @@
         <div class="footer-grid">
             <div class="footer-brand">
                 <a href="index.html" class="logo">Islam<span> Khattab</span></a>
-                <p class="lang-en">Data Analyst & Business Intelligence Specialist. Turning raw business data into structured datasets, clear reports and interactive dashboards.</p>
-                <p class="lang-ar">محلل بيانات ومتخصص ذكاء أعمال. أحوّل بيانات الأعمال الخام إلى بيانات منظمة وتقارير واضحة ولوحات معلومات تفاعلية.</p>
+                <p class="lang-en">Data Analyst &amp; Business Intelligence Specialist. Turning business data into actionable insights: data modeling, KPI development, dashboards and reporting.</p>
+                <p class="lang-ar">محلل بيانات ومتخصص ذكاء أعمال. أحوّل بيانات الأعمال إلى رؤى قابلة للتنفيذ: نمذجة بيانات وبناء مؤشرات ولوحات وتقارير.</p>
                 <div class="footer-socials">
                     <a href="https://www.linkedin.com/in/islaamkhattab" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
                     <a href="https://github.com/islamkhattab1" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
@@ -191,7 +198,7 @@
         </div>
         <div class="footer-bottom">
             <p class="lang-en">&copy; 2026 Islam Khattab. All Rights Reserved.</p>
-            <p class="lang-ar">&copy; 2026 إسلام خطاب. جميع الحقوق محفوظة.</p>
+            <p class="lang-ar">&⁦copy⁩; ⁦2026⁩ إسلام خطاب. جميع الحقوق محفوظة.</p>
         </div>
         <button id="back-to-top" title="Go to top" aria-label="Back to top"><i class="fas fa-arrow-up"></i></button>
     </footer>
