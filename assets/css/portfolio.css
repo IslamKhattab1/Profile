@@ -1,0 +1,107 @@
+/* ==========================================================================
+   Work library and client-facing pages.
+   Everything here is built on the site's own tokens; nothing new is invented.
+   ========================================================================== */
+.pf-empty {
+    grid-column: 1 / -1; text-align: center; padding: 48px 20px;
+    color: var(--text-muted); font-size: 15px;
+}
+
+/* Project modal: one readable column, screenshots first, then the case notes */
+.pf-modal-content { max-width: 980px; padding: 0; overflow: hidden; }
+.pf-modal-body { height: 100%; overflow-y: auto; padding: 30px 30px 34px; }
+.pf-modal-head h3 { color: var(--heading-color); font-size: 24px; margin-bottom: 10px; }
+.pf-modal-head .tags-wrap { margin-bottom: 12px; }
+.pf-modal-summary { color: var(--text-muted); font-size: 15px; line-height: 1.8; margin-bottom: 22px; }
+.pf-modal-gallery { display: grid; gap: 16px; margin-bottom: 24px; }
+.pf-shot { margin: 0; }
+.pf-shot img {
+    width: 100%; display: block; border-radius: 14px;
+    border: 1px solid var(--card-border); background: var(--surface-elevated);
+}
+.pf-shot figcaption { color: var(--text-muted); font-size: 13px; line-height: 1.6; margin-top: 8px; }
+.pf-modal-case .case-study-block { margin-bottom: 16px; }
+.pf-modal-cta {
+    display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
+    border-top: 1px solid var(--card-border); padding-top: 20px; margin-top: 8px;
+}
+
+/* Reviews: equal cards, full text, paged by the arrows */
+.pf-review-head { display: flex; align-items: center; gap: 11px; margin-bottom: 12px; }
+.pf-avatar {
+    width: 38px; height: 38px; border-radius: 50%; object-fit: cover;
+    border: 1px solid var(--card-border); background: var(--surface-elevated); flex: none;
+}
+.pf-review-name { color: var(--heading-color); font-weight: 600; font-size: 14.5px; }
+.pf-stars { color: var(--accent-amber); font-size: 12.5px; letter-spacing: 2px; line-height: 1.4; }
+[data-theme="light"] .pf-stars { color: #E0A800; }
+.pf-review-text { color: var(--text-muted); font-size: 14px; line-height: 1.85; }
+.testi-card .pf-review-text { margin-bottom: 0; }
+.pf-review-nav { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 26px; }
+.pf-review-btn {
+    width: 42px; height: 42px; border-radius: 50%; cursor: pointer;
+    border: 1px solid var(--card-border); background: var(--second-bg-color);
+    color: var(--heading-color); display: inline-flex; align-items: center; justify-content: center;
+    transition: background 0.25s, color 0.25s, border-color 0.25s;
+}
+.pf-review-btn:hover:not(:disabled) { background: var(--accent-fill); color: var(--on-accent); border-color: transparent; }
+.pf-review-btn:disabled { opacity: 0.35; cursor: default; }
+.pf-review-count { color: var(--text-muted); font-size: 14px; min-width: 84px; text-align: center; }
+.pf-reviews-note { text-align: center; color: var(--text-muted); font-size: 13.5px; margin-top: 14px; }
+
+/* Packages: equal height with the button pinned to the bottom */
+.pkg-card .btn { margin-top: auto; justify-content: center; }
+.pkg-grid { align-items: stretch; }
+.pf-pkg-note { text-align: center; color: var(--text-muted); font-size: 13.5px; margin-top: 18px; }
+
+/* Small print rows (payment terms, what I need) */
+.pf-terms { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; max-width: 1180px; margin: 0 auto; }
+.pf-term { background: var(--second-bg-color); border: 1px solid var(--card-border); border-radius: 16px; padding: 18px 20px; box-shadow: var(--card-shadow); }
+.pf-term h4 { color: var(--heading-color); font-size: 15px; margin-bottom: 6px; display: flex; align-items: center; gap: 9px; }
+.pf-term h4 i { color: var(--main-color); font-size: 14px; }
+.pf-term p { color: var(--text-muted); font-size: 14px; line-height: 1.75; }
+
+@media (max-width: 640px) {
+    .pf-modal-body { padding: 22px 18px 26px; }
+    .pf-modal-head h3 { font-size: 20px; }
+    .pf-modal-cta .btn { width: 100%; justify-content: center; }
+}
+
+/* One panel, one row per item: keeps five-item groups from leaving an orphan card */
+.pf-panel {
+    max-width: 940px; margin: 0 auto; background: var(--second-bg-color);
+    border: 1px solid var(--card-border); border-radius: 20px;
+    box-shadow: var(--card-shadow); overflow: hidden;
+}
+.pf-row {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 20px 24px; border-top: 1px solid var(--card-border);
+}
+.pf-row:first-child { border-top: none; }
+.pf-row-icon {
+    width: 38px; height: 38px; border-radius: 12px; flex: none;
+    background: var(--accent-soft); border: 1px solid var(--accent-border);
+    color: var(--main-color); display: inline-flex; align-items: center; justify-content: center;
+    font-size: 15px;
+}
+.pf-row h4 { color: var(--heading-color); font-size: 15.5px; margin-bottom: 4px; }
+.pf-row p { color: var(--text-muted); font-size: 14px; line-height: 1.75; }
+.pf-row-price { margin-inline-start: auto; color: var(--main-color); font-weight: 700; font-size: 15px; white-space: nowrap; }
+@media (max-width: 560px) {
+    .pf-row { padding: 16px 18px; gap: 12px; }
+}
+
+/* Review cards align to the reading edge, whatever the section around them does */
+.testi-card { text-align: start; }
+.pf-review-head { justify-content: flex-start; }
+
+/* Work library: three cards per row at desktop, with a lone leftover card
+   centred instead of hugging one edge. Same treatment as the case-study grid. */
+@media (min-width: 1000px) {
+    #portfolio-grid { display: flex; flex-wrap: wrap; justify-content: center; align-items: stretch; }
+    #portfolio-grid > .project-card { flex: 0 0 calc((100% - 56px) / 3); max-width: calc((100% - 56px) / 3); }
+}
+/* Reviews pager: the chevrons follow the reading direction, so "back" always
+   points to the side the previous page came from. */
+body[lang="ar"] .pf-review-btn i { transform: scaleX(-1); }
+.pf-review-count { font-variant-numeric: tabular-nums; }
