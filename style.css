@@ -452,26 +452,36 @@ body[lang="ar"] .timeline-list li::before { left: auto; right: -18px; content: '
 }
 .testi-card:hover { transform: translateY(-6px); box-shadow: var(--glow-shadow); border-color: var(--accent-border); }
 .testi-card .quote-icon { font-size: 28px; color: var(--main-color); opacity: 0.5; margin-bottom: 16px; }
-.testi-card p { font-style: italic; color: var(--heading-color); line-height: 1.75; margin-bottom: 22px; font-size: 14.5px; flex-grow: 1; }
+.testi-card p { font-style: normal; font-weight: 400; color: var(--heading-color); line-height: 1.75; margin-bottom: 22px; font-size: 14.5px; flex-grow: 1; }
 .testi-author h4 { color: var(--main-color); font-size: 17px; margin-bottom: 4px; }
 .testi-author span { color: var(--text-muted); font-size: 13.5px; }
 
 .feedback-gallery { max-width: 780px; margin: 0 auto; text-align: center; }
 .feedback-gallery h3 { color: var(--heading-color); font-size: 23px; margin-bottom: 24px; }
+.feedback-slider { width: 100%; }
+/* The card itself sets the height (tallest review wins) so no line of text can ever be
+   clipped or covered, at any width. Arrows and dots live in their own row below it. */
 .feedback-slider-container {
-    position: relative; width: 100%; height: 420px; background: var(--second-bg-color);
+    position: relative; width: 100%; display: grid;
+    background: var(--second-bg-color);
     border: 1px solid var(--card-border); border-radius: 20px; box-shadow: var(--card-shadow); overflow: hidden;
 }
-.f-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; padding: 14px; opacity: 0; transition: opacity 0.45s ease; z-index: 1; }
-.f-slide.active { opacity: 1; z-index: 2; }
-.f-slider-btn {
-    position: absolute; top: 50%; transform: translateY(-50%); background: var(--main-gradient); color: var(--btn-ink);
-    width: 40px; height: 40px; border-radius: 50%; cursor: pointer; font-size: 16px; z-index: 10; transition: 0.3s;
+.f-slide { grid-area: 1 / 1; width: 100%; padding: 14px; opacity: 0; visibility: hidden; transition: opacity 0.45s ease; z-index: 1; }
+.f-slide.active { opacity: 1; visibility: visible; z-index: 2; }
+.f-controls {
+    display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 12px;
+    margin-top: 18px;
 }
-.f-slider-btn:hover { transform: translateY(-50%) scale(1.1); }
-.f-prev { left: 14px; }
-.f-next { right: 14px; }
-.f-dots { position: absolute; bottom: 14px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; z-index: 10; }
+.f-slider-btn {
+    position: static; transform: none; background: var(--main-gradient); color: var(--btn-ink);
+    width: 44px; height: 44px; border-radius: 50%; cursor: pointer; font-size: 16px; z-index: 1;
+    display: inline-flex; align-items: center; justify-content: center; transition: 0.3s;
+}
+.f-slider-btn:hover { transform: scale(1.08); }
+.f-prev { justify-self: start; }
+.f-next { justify-self: end; }
+body[lang="ar"] .f-prev i, body[lang="ar"] .f-next i { transform: scaleX(-1); }
+.f-dots { position: static; transform: none; display: flex; justify-content: center; align-items: center; gap: 8px; z-index: 1; }
 .f-dot { width: 11px; height: 11px; border-radius: 50%; background: var(--text-muted); opacity: 0.4; cursor: pointer; transition: 0.3s; }
 .f-dot.active, .f-dot:hover { background: var(--main-color); opacity: 1; transform: scale(1.2); }
 
@@ -859,7 +869,8 @@ body[lang="ar"] .close-btn { right: auto; left: -14px; }
     .contact-info-panel, .contact-form { min-width: 0; width: 100%; }
     .contact-info-panel li { word-break: break-word; font-size: 14.5px; }
     .brand-box { padding: 24px 18px; }
-    .feedback-slider-container { height: 250px; }
+    .f-slide.review-card { padding: 24px 20px; }
+    .f-controls { margin-top: 16px; }
 
     /* إخفاء الأشرطة الجانبية وتقليص الأزرار العائمة على الموبايل */
     .floating-socials { display: none; }
@@ -883,7 +894,7 @@ body[lang="ar"] .close-btn { right: auto; left: -14px; }
    Review cards inside the feedback slider (text reviews, no screenshots)
    ========================================================================== */
 .f-slide.review-card {
-    display: none;
+    display: flex;
     flex-direction: column;
     justify-content: center;
     gap: 14px;
@@ -899,7 +910,7 @@ body[lang="ar"] .close-btn { right: auto; left: -14px; }
 .review-stars { color: var(--accent-amber); letter-spacing: 3px; font-size: 17px; }
 .review-text { color: var(--text-color); font-size: 15.5px; line-height: 1.9; }
 .review-name { color: var(--main-color); font-weight: 700; font-size: 14px; }
-.review-note { display: block; margin-top: 6px; color: var(--text-muted); font-size: 12.5px; font-style: italic; }
+.review-note { display: block; margin-top: 6px; color: var(--text-muted); font-size: 12.5px; font-style: normal; }
 
 /* ==========================================================================
    Services page: packages, add-ons, steps and FAQ

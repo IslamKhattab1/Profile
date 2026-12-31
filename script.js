@@ -327,7 +327,11 @@
         };
         if (fNext) fNext.addEventListener("click", () => { idx = (idx + 1) % fSlides.length; show(idx); });
         if (fPrev) fPrev.addEventListener("click", () => { idx = (idx - 1 + fSlides.length) % fSlides.length; show(idx); });
-        fDots.forEach(d => d.addEventListener("click", () => { idx = parseInt(d.getAttribute("data-index"), 10); show(idx); }));
+        fDots.forEach(d => {
+            const go = () => { idx = parseInt(d.getAttribute("data-index"), 10); show(idx); };
+            d.addEventListener("click", go);
+            d.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } });
+        });
     }
 
     // 11. Certificates Issuer Filter (About Page)
