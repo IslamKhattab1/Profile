@@ -1,4 +1,4 @@
-const CACHE_NAME = "islam-khattab-profile-v43";
+const CACHE_NAME = "islam-khattab-profile-v45";
 const CORE_ASSETS = [
     "./",
     "./index.html",
@@ -19,7 +19,12 @@ const CORE_ASSETS = [
     "./images/islam-khattab-dark.jpg",
     "./images/islam-khattab-light.jpg",
     "./assets/vendor/aos.css",
+    "./assets/vendor/fontawesome/css/all.min.css",
+    "./assets/vendor/fontawesome/webfonts/fa-solid-900.woff2",
+    "./assets/vendor/fontawesome/webfonts/fa-brands-400.woff2",
+    "./assets/vendor/fontawesome/webfonts/fa-regular-400.woff2",
     "./assets/vendor/aos.js",
+    "./assets/vendor/particles.min.js",
     "./manifest.webmanifest",
     "./assets/fonts/inter-latin-var.woff2",
     "./assets/fonts/inter-latin-ext-var.woff2",
