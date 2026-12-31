@@ -1072,20 +1072,30 @@ body[lang="ar"] .close-btn { right: auto; left: -14px; }
    solid accent primary in every card it appears in, so it takes the same shape,
    padding, radius and weight and only changes treatment, never colour family. */
 .btn-whatsapp {
-    background: var(--accent-soft);
-    border: 1px solid var(--accent-border);
+    background: rgba(248, 243, 43, 0.26);
+    border: 1px solid rgba(248, 243, 43, 0.42);
     color: var(--heading-color);
     box-shadow: none;
     text-shadow: none;
 }
 .btn-whatsapp i { color: var(--main-color); }
 .btn-whatsapp:hover {
-    background: var(--accent-soft-strong);
-    border-color: var(--main-color);
+    background: rgba(248, 243, 43, 0.38);
+    border-color: rgba(248, 243, 43, 0.65);
     color: var(--heading-color);
     box-shadow: var(--card-shadow);
 }
 .btn-whatsapp:hover i { color: var(--main-color); }
+/* On white a yellow hairline disappears, so the light theme keeps the same pale
+   yellow fill and lets a neutral hairline do the edging */
+[data-theme="light"] .btn-whatsapp {
+    background: rgba(248, 243, 43, 0.30);
+    border-color: rgba(43, 45, 66, 0.16);
+}
+[data-theme="light"] .btn-whatsapp:hover {
+    background: rgba(248, 243, 43, 0.45);
+    border-color: rgba(43, 45, 66, 0.28);
+}
 .btn-group { gap: 10px; }
 
 /* The photo ring: accent gradient, blue-grey into yellow */
