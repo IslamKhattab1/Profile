@@ -274,7 +274,7 @@ section { padding: 105px 7% 60px; position: relative; z-index: 1; }
 }
 .btn:hover { transform: translateY(-3px) scale(1.02); box-shadow: var(--btn-hover-shadow); background: var(--btn-bg-hover); color: var(--btn-ink); }
 .btn-outline {
-    background: transparent; color: var(--heading-color); border: 1.5px solid var(--accent-border);
+    background: transparent; color: var(--heading-color); border: 1px solid var(--accent-border);
     box-shadow: none;
 }
 .btn-outline:hover { background: var(--accent-soft); border-color: var(--main-color); color: var(--heading-color); box-shadow: var(--card-shadow); }
@@ -1068,21 +1068,24 @@ body[lang="ar"] .close-btn { right: auto; left: -14px; }
     transform: translateY(-2px);
 }
 
-/* WhatsApp: official brand green with a white label, identical in both themes.
-   White on #25D366 is low contrast, so the label keeps semibold weight and gets a
-   very light dark shadow instead of a darker fill. */
+/* WhatsApp: the site's secondary button in the accent family. It sits next to a
+   solid accent primary in every card it appears in, so it takes the same shape,
+   padding, radius and weight and only changes treatment, never colour family. */
 .btn-whatsapp {
-    background: #25D366; border: 1px solid #25D366; color: #FFFFFF;
-    font-weight: 600; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-border);
+    color: var(--heading-color);
     box-shadow: none;
+    text-shadow: none;
 }
-.btn-whatsapp i { color: #FFFFFF; }
+.btn-whatsapp i { color: var(--main-color); }
 .btn-whatsapp:hover {
-    background: #1EBE5B; border-color: #1EBE5B; color: #FFFFFF;
-    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+    background: var(--accent-soft-strong);
+    border-color: var(--main-color);
+    color: var(--heading-color);
     box-shadow: var(--card-shadow);
 }
-.btn-whatsapp:hover i { color: #FFFFFF; }
+.btn-whatsapp:hover i { color: var(--main-color); }
 .btn-group { gap: 10px; }
 
 /* The photo ring: accent gradient, blue-grey into yellow */
@@ -1388,8 +1391,6 @@ body, p, li, .section-subtitle, .bio-block p, .timeline-content p,
     font-weight: 500;
 }
 
-/* The WhatsApp label keeps semibold: white on the brand green needs the weight */
-.btn-whatsapp, .btn-whatsapp i, .btn-group a.btn-whatsapp { font-weight: 600; }
 
 /* Hero name: first name in the heading colour, family name in the accent */
 .home-text h1 .name-accent {
@@ -1512,4 +1513,11 @@ body[lang="ar"] .company-note p { line-height: 1.95; }
     .contact-info-panel { padding: 24px 20px; }
     .contact-info-panel p { margin-bottom: 18px; }
     .contact-info-panel li { margin-bottom: 12px; }
+}
+
+/* Dual-path cards: the two actions share one width, so the pair reads as a row of
+   two matched buttons rather than two differently sized ones. */
+@media (min-width: 601px) {
+    .path-card .btn-group { flex-wrap: nowrap; }
+    .path-card .btn-group > a { flex: 1 1 0; min-width: 0; justify-content: center; white-space: nowrap; }
 }
