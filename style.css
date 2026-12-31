@@ -1522,3 +1522,9 @@ body[lang="ar"] .company-note p { line-height: 1.95; }
     .path-card .btn-group { flex-wrap: nowrap; }
     .path-card .btn-group > a { flex: 1 1 0; min-width: 0; justify-content: center; white-space: nowrap; }
 }
+
+/* Dual-path cards: equal height in the pair, and the button row pinned to the
+   bottom so the two actions line up whatever the copy length in either language */
+.dual-path { align-items: stretch; }
+.dual-path .path-card { display: flex; flex-direction: column; padding-bottom: 38px; }
+.dual-path .path-card > .btn-group { margin-top: auto; padding-top: 6px; }
