@@ -77,10 +77,6 @@
             const ph = lang === "ar" ? el.getAttribute("data-ph-ar") : el.getAttribute("data-ph-en");
             if (ph) el.setAttribute("placeholder", ph);
         });
-        document.querySelectorAll(".footer-link-icons a[data-label-en]").forEach(function (a) {
-            const label = lang === "ar" ? a.getAttribute("data-label-ar") : a.getAttribute("data-label-en");
-            if (label) { a.setAttribute("title", label); a.setAttribute("aria-label", label); }
-        });
         if (typeof window.renderQuote === "function") window.renderQuote();
         window.dispatchEvent(new CustomEvent("matter:langchange", { detail: { lang } }));
     }
