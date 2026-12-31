@@ -1,78 +1,82 @@
 /* ==========================================================================
-   Ahmed Matter — Production Theme: Dark Matter Pro (Refined Indigo)
-   Dark Mode + Crisp Light Mode (Zero Hardcoded Accents)
-   To lock this theme permanently: copy this file over root style.css
+   Islam Khattab — Profile theme: near-black + lime (dark), off-white + lemon (light)
    ========================================================================== */
 :root {
-    /* === Palette 3: Dark Matter Pro — Refined Carbon & Indigo (Dark Mode) === */
-    --bg-color: #0B0D14;
-    --second-bg-color: #131622;
-    --surface-elevated: #1C2033;
-    --nav-bg: rgba(11, 13, 20, 0.86);
-    --modal-overlay: rgba(7, 9, 15, 0.88);
-    --bg-gradient: radial-gradient(circle at 15% 0%, rgba(99, 102, 241, 0.11), transparent 44%),
-                   radial-gradient(circle at 86% 10%, rgba(139, 92, 246, 0.08), transparent 40%),
-                   #0B0D14;
+    /* === Near-black + lime: his Portfolio palette === */
+    --bg-color: #08090A;
+    --second-bg-color: #0E1012;
+    --surface-elevated: #16191C;
+    --nav-bg: rgba(8, 9, 10, 0.86);
+    --modal-overlay: rgba(4, 5, 6, 0.90);
+    --bg-gradient: radial-gradient(circle at 14% -4%, rgba(200, 247, 81, 0.07), transparent 46%),
+                   radial-gradient(circle at 88% 6%, rgba(200, 247, 81, 0.035), transparent 42%),
+                   #08090A;
 
-    --heading-color: #F8FAFC;
-    --text-color: #CBD5E1;
-    --text-muted: #94A3B8;
+    --heading-color: #F5F7EF;
+    --text-color: #C2CABD;
+    --text-muted: #8A938A;
 
-    --main-color: #818CF8;
-    --accent-secondary: #A78BFA;
-    --accent-emerald: #10B981;
-    --accent-amber: #F59E0B;
-    --accent-rose: #FB7185;
-    --main-gradient: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%);
+    --main-color: #C8F751;
+    --accent-secondary: #A8E22F;
+    --accent-emerald: #35D07F;
+    --accent-amber: #E9B949;
+    --accent-rose: #F2685F;
+    --main-gradient: linear-gradient(135deg, #D8FF6E 0%, #A8E22F 100%);
+    --btn-bg: #C8F751;
+    --btn-bg-hover: #D8FF6E;
+    --btn-ink: #0A0C07;
 
-    --accent-soft: rgba(129, 140, 248, 0.12);
-    --accent-soft-strong: rgba(129, 140, 248, 0.20);
-    --accent-border: rgba(129, 140, 248, 0.36);
-    --accent-focus: rgba(129, 140, 248, 0.25);
-    --dot-ring: rgba(129, 140, 248, 0.22);
-    --spotlight-gradient: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(139, 92, 246, 0.11));
+    --accent-soft: rgba(200, 247, 81, 0.10);
+    --accent-soft-strong: rgba(200, 247, 81, 0.17);
+    --accent-border: rgba(200, 247, 81, 0.28);
+    --accent-focus: rgba(200, 247, 81, 0.22);
+    --dot-ring: rgba(200, 247, 81, 0.20);
+    --spotlight-gradient: linear-gradient(135deg, rgba(200, 247, 81, 0.07), rgba(200, 247, 81, 0.02));
 
-    --card-border: rgba(255, 255, 255, 0.09);
-    --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.42);
-    --glow-shadow: 0 10px 28px rgba(99, 102, 241, 0.26);
-    --btn-hover-shadow: 0 14px 34px rgba(99, 102, 241, 0.44);
+    --card-border: rgba(255, 255, 255, 0.075);
+    --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 10px 26px rgba(0, 0, 0, 0.30);
+    --glow-shadow: 0 8px 22px rgba(200, 247, 81, 0.12);
+    --btn-hover-shadow: 0 10px 24px rgba(200, 247, 81, 0.20);
     --font-en: 'Poppins', sans-serif;
     --font-ar: 'Cairo', sans-serif;
 }
 
 [data-theme="light"] {
-    /* === Palette 3: Dark Matter Pro — Refined Indigo (Light Mode) === */
-    --bg-color: #FAFAFC;
+    /* === Off-white + lemon === */
+    --bg-color: #FBFAF4;
     --second-bg-color: #FFFFFF;
-    --surface-elevated: #F1F5F9;
-    --nav-bg: rgba(255, 255, 255, 0.90);
-    --modal-overlay: rgba(15, 23, 42, 0.65);
-    --bg-gradient: radial-gradient(circle at 14% 0%, rgba(79, 70, 229, 0.06), transparent 45%),
-                   radial-gradient(circle at 86% 10%, rgba(124, 58, 237, 0.05), transparent 40%),
-                   #FAFAFC;
+    --surface-elevated: #F3F2E7;
+    --nav-bg: rgba(251, 250, 244, 0.90);
+    --modal-overlay: rgba(20, 22, 15, 0.55);
+    --bg-gradient: radial-gradient(circle at 12% -4%, rgba(214, 214, 0, 0.12), transparent 46%),
+                   radial-gradient(circle at 88% 6%, rgba(214, 214, 0, 0.05), transparent 42%),
+                   #FBFAF4;
 
-    --heading-color: #0F172A;
-    --text-color: #334155;
-    --text-muted: #64748B;
+    --heading-color: #14160F;
+    --text-color: #333A2E;
+    --text-muted: #6C7366;
 
-    --main-color: #4F46E5;
-    --accent-secondary: #7C3AED;
-    --accent-emerald: #059669;
-    --accent-amber: #D97706;
-    --accent-rose: #E11D48;
-    --main-gradient: linear-gradient(135deg, #4F46E5 0%, #7C3AED 100%);
+    --main-color: #6E6C00;
+    --accent-secondary: #8A8800;
+    --accent-emerald: #0F8A4C;
+    --accent-amber: #B4780A;
+    --accent-rose: #C0392B;
+    --main-gradient: linear-gradient(135deg, #E4E200 0%, #C9C700 100%);
+    --btn-bg: #E4E200;
+    --btn-bg-hover: #F0EE00;
+    --btn-ink: #14160F;
 
-    --accent-soft: rgba(79, 70, 229, 0.09);
-    --accent-soft-strong: rgba(79, 70, 229, 0.15);
-    --accent-border: rgba(79, 70, 229, 0.28);
-    --accent-focus: rgba(79, 70, 229, 0.20);
-    --dot-ring: rgba(79, 70, 229, 0.18);
-    --spotlight-gradient: linear-gradient(135deg, rgba(79, 70, 229, 0.09), rgba(124, 58, 237, 0.07));
+    --accent-soft: rgba(214, 214, 0, 0.18);
+    --accent-soft-strong: rgba(214, 214, 0, 0.28);
+    --accent-border: rgba(140, 138, 0, 0.34);
+    --accent-focus: rgba(140, 138, 0, 0.24);
+    --dot-ring: rgba(140, 138, 0, 0.22);
+    --spotlight-gradient: linear-gradient(135deg, rgba(214, 214, 0, 0.12), rgba(214, 214, 0, 0.04));
 
-    --card-border: rgba(15, 23, 42, 0.09);
-    --card-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
-    --glow-shadow: 0 10px 26px rgba(79, 70, 229, 0.18);
-    --btn-hover-shadow: 0 14px 30px rgba(79, 70, 229, 0.28);
+    --card-border: rgba(20, 22, 15, 0.10);
+    --card-shadow: 0 1px 2px rgba(20, 22, 15, 0.05), 0 10px 26px rgba(20, 22, 15, 0.06);
+    --glow-shadow: 0 8px 20px rgba(140, 138, 0, 0.16);
+    --btn-hover-shadow: 0 10px 22px rgba(140, 138, 0, 0.20);
 }
 
 * {
@@ -942,3 +946,148 @@ body[lang="ar"] .close-btn { right: auto; left: -14px; }
     .contact-info-panel h3 { font-size: 22px; }
 }
 .card-img img { object-position: top center; }
+
+/* ==========================================================================
+   Theme refresh (Dec 31 2026): near-black + lime / off-white + lemon
+   Calmer surfaces, one accent, consistent radii and spacing.
+   ========================================================================== */
+
+/* Text sitting on a lime fill is near-black, never white */
+::selection { background: var(--btn-bg); color: var(--btn-ink); }
+.skip-link { background: var(--btn-bg); color: var(--btn-ink); }
+.nav-links li a.nav-diploma-pill:hover,
+.nav-links li a.nav-diploma-pill.active-nav { background: var(--btn-bg); color: var(--btn-ink); border-color: transparent; }
+.social-links a:hover,
+.footer-socials a:hover { background: var(--btn-bg); color: var(--btn-ink); border-color: transparent; }
+.skill-card:hover .skill-icon { background: var(--btn-bg); color: var(--btn-ink); }
+.filter-btn.active, .filter-btn:hover { background: var(--btn-bg); color: var(--btn-ink); border-color: transparent; box-shadow: none; }
+.cert-btn:hover { background: var(--btn-bg); color: var(--btn-ink); }
+.back-to-top, #back-to-top, .toggle-quote-btn, .f-slider-btn { color: var(--btn-ink); }
+
+/* Buttons: solid accent, no gradient, quiet shadow */
+.btn {
+    background: var(--btn-bg);
+    color: var(--btn-ink);
+    border: 1px solid transparent;
+    border-radius: 12px;
+    padding: 12px 22px;
+    font-size: 14.5px;
+    font-weight: 700;
+    box-shadow: none;
+}
+.btn:hover {
+    background: var(--btn-bg-hover);
+    color: var(--btn-ink);
+    transform: translateY(-2px);
+    box-shadow: var(--btn-hover-shadow);
+}
+.btn-outline {
+    background: transparent;
+    color: var(--heading-color);
+    border: 1px solid var(--card-border);
+    box-shadow: none;
+}
+.btn-outline:hover {
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+    color: var(--heading-color);
+    box-shadow: none;
+    transform: translateY(-2px);
+}
+/* WhatsApp keeps its own green so it does not read as the lime accent */
+.btn-whatsapp, .btn-whatsapp:hover { background: #128C4A; color: #fff; }
+.btn-whatsapp:hover { background: #0F7A40; box-shadow: 0 8px 20px rgba(18, 140, 74, 0.28); }
+.btn-group { gap: 10px; }
+
+/* The photo ring: one lime ring instead of a gradient */
+.img-box {
+    background: var(--main-color);
+    padding: 3px;
+    box-shadow: 0 0 0 1px var(--accent-border), var(--glow-shadow);
+}
+.img-box img { border: 6px solid var(--bg-color); }
+
+/* Headings: one accent colour, no gradient text */
+.logo span { background: none; -webkit-text-fill-color: currentColor; color: var(--main-color); }
+.heading {
+    font-size: clamp(26px, 4.2vw, 36px);
+    letter-spacing: -0.01em;
+    margin-bottom: 34px;
+}
+.heading span { background: none; -webkit-text-fill-color: currentColor; color: var(--main-color); }
+.about-headline h3 {
+    background: none;
+    -webkit-text-fill-color: currentColor;
+    color: var(--heading-color);
+    font-size: clamp(18px, 2.4vw, 23px);
+    font-style: normal;
+    line-height: 1.6;
+}
+.section-subtitle { margin: -14px auto 34px; font-size: 15px; }
+
+/* Section rhythm */
+section { padding: 88px 7% 56px; }
+.page-hero { padding: 120px 7% 38px; }
+.page-hero h1 { font-size: clamp(28px, 5vw, 40px); letter-spacing: -0.01em; }
+
+/* Type scale in the hero */
+.home { padding: 116px 7% 48px; gap: 40px; }
+.home-text h1 { font-size: clamp(34px, 5.4vw, 50px); letter-spacing: -0.02em; }
+.home-text h3 { font-size: clamp(18px, 2.6vw, 24px); }
+.home-text p { font-size: 16.5px; }
+
+/* Cards: same radius, same quiet hover */
+.bio-block, .metric-card, .skill-card, .skill-group, .cert-card,
+.testi-card, .path-card, .project-card, .contact-info-panel,
+.freelance-spotlight, .step, .review-card {
+    border-radius: 16px;
+}
+.metric-card:hover, .bio-block:hover, .skill-group:hover, .path-card:hover,
+.cert-card:hover, .project-card:hover, .step:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--card-shadow);
+    border-color: var(--accent-border);
+}
+.bio-block, .skill-group, .path-card { padding: 26px; }
+.metric-card { padding: 24px 18px; }
+.metric-card h3 { font-size: 28px; letter-spacing: -0.01em; }
+.metric-card i { font-size: 26px; margin-bottom: 10px; }
+
+/* Nav */
+.nav-links li a { font-size: 14.5px; margin: 0 8px; }
+.navbar { padding: 14px 7%; }
+.logo { font-size: 22px; }
+
+/* Chips and pills */
+.focus-chip, .skill-list li, .tag, .marquee-item { border-radius: 999px; }
+.focus-chip { padding: 8px 14px; font-size: 13px; }
+
+/* Light mode: keep lemon readable on white */
+[data-theme="light"] .logo span,
+[data-theme="light"] .heading span { color: #6E6C00; }
+[data-theme="light"] .img-box { box-shadow: 0 0 0 1px var(--accent-border), 0 10px 24px rgba(20, 22, 15, 0.10); }
+[data-theme="light"] .navbar { box-shadow: 0 1px 0 rgba(20, 22, 15, 0.06); }
+[data-theme="light"] .btn-outline:hover { background: rgba(214, 214, 0, 0.22); }
+
+@media (max-width: 768px) {
+    section { padding: 74px 5% 44px; }
+    .page-hero { padding: 104px 5% 30px; }
+    .home { padding: 104px 5% 40px; }
+    .heading { margin-bottom: 26px; }
+    .bio-block, .skill-group, .path-card { padding: 20px; }
+}
+
+/* Cards / buttons that carry the accent as a fill */
+.open-dashboard-btn, .github-link-btn { background: var(--btn-bg); color: var(--btn-ink); border-radius: 10px; }
+.open-dashboard-btn:hover, .github-link-btn:hover { background: var(--btn-bg-hover); color: var(--btn-ink); transform: translateY(-2px); box-shadow: var(--btn-hover-shadow); }
+.img-box { background: var(--btn-bg); }
+
+/* Nav, floating socials and timeline meta: one calm palette */
+.nav-controls button { background: transparent; border: 1px solid var(--card-border); color: var(--text-color); }
+.nav-controls button:hover { color: var(--main-color); border-color: var(--accent-border); }
+.nav-controls .pwa-install-btn { background: var(--btn-bg) !important; color: var(--btn-ink) !important; border: 1px solid transparent !important; }
+.nav-controls .pwa-install-btn:hover { background: var(--btn-bg-hover) !important; color: var(--btn-ink) !important; }
+.social-icon { background: var(--surface-elevated) !important; color: var(--main-color) !important; border: 1px solid var(--card-border); box-shadow: none; }
+.social-icon:hover { background: var(--btn-bg) !important; color: var(--btn-ink) !important; border-color: transparent; transform: translateY(-2px); }
+.role-meta { color: var(--text-muted) !important; }
+.role-meta i { color: var(--main-color); margin-inline-end: 6px; }

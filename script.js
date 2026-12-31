@@ -16,9 +16,9 @@
     const themeBtn = document.getElementById("theme-toggle");
     function syncDarkMatterThemeExtras(theme) {
         const isLight = theme === "light";
-        const pColor = isLight ? "#4F46E5" : "#818CF8";
+        const pColor = isLight ? "#9A9700" : "#C8F751";
         const tcMeta = document.querySelector('meta[name="theme-color"]');
-        if (tcMeta) tcMeta.setAttribute("content", isLight ? "#FAFAFC" : "#0B0D14");
+        if (tcMeta) tcMeta.setAttribute("content", isLight ? "#FBFAF4" : "#08090A");
         if (window.pJSDom && window.pJSDom.length > 0) {
             try {
                 const pJS = window.pJSDom[0].pJS;
@@ -106,8 +106,8 @@
     // 5. Typewriter Effect (Home Page)
     const typewriterEl = document.getElementById("typewriter");
     if (typewriterEl) {
-        const textsEn = ["Data Analyst", "BI Specialist", "Dashboard Developer"];
-        const textsAr = ["محلل بيانات", "متخصص ذكاء أعمال", "مطوّر لوحات معلومات"];
+        const textsEn = ["Data Analyst", "Business Intelligence Specialist", "Dashboard & Reporting Specialist"];
+        const textsAr = ["محلل بيانات", "متخصص ذكاء أعمال", "متخصص لوحات معلومات وتقارير"];
         let count = 0, idx = 0;
         (function type() {
             const lang = body.getAttribute("lang") || "en";
@@ -144,38 +144,57 @@
     }
 
     // 7. Animated Number Counters
-    const aboutMetrics = document.querySelector(".about-metrics");
-    if (aboutMetrics) {
-        const startCounting = (counter) => {
-            const target = +counter.getAttribute("data-target");
-            let val = 0;
-            const steps = 45;
-            const inc = Math.max(1, Math.ceil(target / steps));
-            const stepMs = Math.max(25, Math.floor(1400 / (target / inc)));
-            const tick = () => {
-                val += inc;
-                if (val < target) {
-                    counter.textContent = val;
-                    setTimeout(tick, stepMs);
-                } else {
-                    counter.textContent = target;
-                }
+    // The final value is already printed in the HTML, so the numbers stay correct
+    // even if JavaScript or the observer never runs. Animation only replays them.
+    (function initCounters() {
+        const counters = document.querySelectorAll(".counter");
+        if (!counters.length) return;
+
+        const animate = (c) => {
+            if (c.dataset.counted === "1") return;
+            c.dataset.counted = "1";
+            const target = parseFloat(c.getAttribute("data-target")) || 0;
+            const dec = parseInt(c.getAttribute("data-decimals") || "0", 10);
+            const write = (v) => { c.textContent = dec ? v.toFixed(dec) : String(Math.round(v)); };
+            if (!window.requestAnimationFrame || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+                write(target);
+                return;
+            }
+            const dur = 1300;
+            const t0 = performance.now();
+            const step = (now) => {
+                const p = Math.min(1, (now - t0) / dur);
+                const eased = 1 - Math.pow(1 - p, 3);
+                write(target * eased);
+                if (p < 1) requestAnimationFrame(step); else write(target);
             };
-            tick();
+            requestAnimationFrame(step);
         };
-        const observer = new IntersectionObserver((entries, obs) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.querySelectorAll(".counter").forEach(c => {
-                        c.textContent = "0";
-                        startCounting(c);
-                    });
-                    obs.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.25 });
-        observer.observe(aboutMetrics);
-    }
+
+        const blocks = document.querySelectorAll(".about-metrics, .metric-card");
+        const inView = (el) => {
+            const r = el.getBoundingClientRect();
+            const h = window.innerHeight || document.documentElement.clientHeight;
+            return r.top < h * 0.92 && r.bottom > 0;
+        };
+        const check = () => {
+            blocks.forEach(b => { if (inView(b)) b.querySelectorAll(".counter").forEach(animate); });
+        };
+
+        if ("IntersectionObserver" in window) {
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) e.target.querySelectorAll(".counter").forEach(animate);
+                });
+            }, { threshold: 0.05, rootMargin: "0px 0px -5% 0px" });
+            blocks.forEach(b => io.observe(b));
+        }
+        window.addEventListener("scroll", check, { passive: true });
+        window.addEventListener("resize", check);
+        window.addEventListener("load", check);
+        document.addEventListener("visibilitychange", check);
+        setTimeout(check, 600);
+    })();
 
     // 8. Global Case Study Modal Controller (Exposed for projects.js too)
     const modal = document.getElementById("dashboard-modal");
@@ -221,12 +240,18 @@
         const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val || ""; };
         setTxt("modal-title-en", cfg.titleEn);
         setTxt("modal-title-ar", cfg.titleAr);
-        setTxt("modal-prob-en", cfg.probEn);
-        setTxt("modal-prob-ar", cfg.probAr);
-        setTxt("modal-sol-en", cfg.solEn);
-        setTxt("modal-sol-ar", cfg.solAr);
-        setTxt("modal-imp-en", cfg.impEn);
-        setTxt("modal-imp-ar", cfg.impAr);
+        setTxt("modal-prob-en", cfg.problemEn);
+        setTxt("modal-prob-ar", cfg.problemAr);
+        setTxt("modal-obj-en", cfg.objEn);
+        setTxt("modal-obj-ar", cfg.objAr);
+        setTxt("modal-data-en", cfg.dataEn);
+        setTxt("modal-data-ar", cfg.dataAr);
+        setTxt("modal-appr-en", cfg.approachEn);
+        setTxt("modal-appr-ar", cfg.approachAr);
+        setTxt("modal-ins-en", cfg.insightEn);
+        setTxt("modal-ins-ar", cfg.insightAr);
+        setTxt("modal-imp-en", cfg.impactEn);
+        setTxt("modal-imp-ar", cfg.impactAr);
 
         if (modalDownloadBtn) {
             if (cfg.download) {
@@ -400,11 +425,11 @@
         particlesJS("particles-js", {
             particles: {
                 number: { value: 40, density: { enable: true, value_area: 900 } },
-                color: { value: (body.getAttribute("data-theme") === "light" ? "#4F46E5" : "#818CF8") },
+                color: { value: (body.getAttribute("data-theme") === "light" ? "#9A9700" : "#C8F751") },
                 shape: { type: "circle" },
                 opacity: { value: 0.28 },
                 size: { value: 3, random: true },
-                line_linked: { enable: true, distance: 150, color: (body.getAttribute("data-theme") === "light" ? "#4F46E5" : "#818CF8"), opacity: 0.18, width: 1.2 },
+                line_linked: { enable: true, distance: 150, color: (body.getAttribute("data-theme") === "light" ? "#9A9700" : "#C8F751"), opacity: 0.14, width: 1.1 },
                 move: { enable: true, speed: 1.3, random: true, out_mode: "out" }
             },
             interactivity: {
