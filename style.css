@@ -1010,17 +1010,21 @@ body[lang="ar"] .close-btn { right: auto; left: -14px; }
     transform: translateY(-2px);
 }
 
-/* WhatsApp: official brand green with the navy label, identical in both themes */
+/* WhatsApp: official brand green with a white label, identical in both themes.
+   White on #25D366 is low contrast, so the label keeps semibold weight and gets a
+   very light dark shadow instead of a darker fill. */
 .btn-whatsapp {
-    background: #25D366; border: 1px solid #25D366; color: #2B2D42;
+    background: #25D366; border: 1px solid #25D366; color: #FFFFFF;
+    font-weight: 600; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
     box-shadow: none;
 }
-.btn-whatsapp i { color: #2B2D42; }
+.btn-whatsapp i { color: #FFFFFF; }
 .btn-whatsapp:hover {
-    background: #1EBE5B; border-color: #1EBE5B; color: #2B2D42;
+    background: #1EBE5B; border-color: #1EBE5B; color: #FFFFFF;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
     box-shadow: var(--card-shadow);
 }
-.btn-whatsapp:hover i { color: #2B2D42; }
+.btn-whatsapp:hover i { color: #FFFFFF; }
 .btn-group { gap: 10px; }
 
 /* The photo ring: accent gradient, blue-grey into yellow */
